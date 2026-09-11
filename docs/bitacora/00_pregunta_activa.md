@@ -53,8 +53,8 @@ estimador que ha sobrevivido a su propia objeción. Con él, en esta corrida:
 
 ## Estado — 2026-09-11
 
-**El discriminador está a un comando de distancia, y ese comando no se ha
-corrido.**
+**El discriminador está medido. Da la dirección de H1 pero no cruza el umbral:
+τ_th ∝ v^(−0.66 ± 0.30), es decir 2.20 σ. Falta UNA velocidad.**
 
 Las tres velocidades existen desde el 2026-08-12/13 (batch `_zfull`, 22 GB,
 5 h 37 min de cómputo), y las tres están analizadas. Nada de esto estaba en la
@@ -82,10 +82,26 @@ el frente — **sí** depende de v (2.38 → 4.14 → 3.97 σ). La semivida de l
 efecto que H1 predice sobre este rango de v es del mismo orden que ese bin. **No
 es una medición de τ_th(v); es una lectura que no puede distinguir H1 de H0.**
 
-`scripts/ajustar_tau_th.py` (escrito el 13-ago, commiteado el 31-ago en 7ad33b8)
-hace el ajuste real sobre los `.npz` que ya existen, y además imprime
-pendiente/error de τ_th(v) con el criterio |pendiente/σ| < 2 ⇒ no distinguible
-de cero. **Nunca se ejecutó:** no hay ninguna salida suya en el árbol.
+### Lo que se midió el 2026-09-11 (post-proceso, sin MD nueva)
+
+`ajustar_tau_th.py` se ejecutó por primera vez y sus tres defectos se corrigieron
+en `ajustar_tau_th_robusto.py` + `ajustar_tau_th_censurado.py`:
+
+| h0 | v_imp | τ_th [τ] | ξ₀ [σ] | σ del ajuste |
+|---|---|---|---|---|
+| 28.15 | 1.140 | **1.76 ± 0.24** | 2.69 | 0.303 |
+| 56.93 | 1.672 | **1.29 ± 0.12** | 5.03 | 0.722 |
+| 79.03 | 1.986 | **1.22 ± 0.11** | 4.89 | 0.592 |
+
+| forma funcional | ajuste | signif. | χ² (1 gdl) |
+|---|---|---|---|
+| lineal en v | τ = −0.567(±0.302)·v + 2.31 | −1.88 σ | 0.553 |
+| **ley de potencias** | **τ = 1.88·v^(−0.660 ± 0.300)** | **−2.20 σ** | **0.196** |
+
+En densidad de energía (ε ∝ v²): **τ_th ∝ ε^(−0.33 ± 0.15)**.
+
+**Potencia del test: 73.3 %. Falsos positivos: 4.9 %.** (Con el estimador viejo
+de mínimos cuadrados era 28.2 % y 10.1 % — además de ciego, descalibrado.)
 
 ---
 
@@ -179,13 +195,56 @@ t−t_imp ≈ 8.75 τ, y ahí ξ_frente sube (h56.93: 4.69 → 5.20) antes de ca
 frames son frente reflejado, no frente. Hay que verificar que el ajuste los
 excluye o que su exclusión no mueve τ_th.
 
-**Objeción 12 — ABIERTA. Las tres no se analizaron sobre la misma ventana.**
+**Objeción 12 — CERRADA el 2026-09-11.** Re-ajustadas sobre ventana común. El
+resultado es estable entre 4, 5, 6, 7 τ y sin límite: τ idénticos dentro del
+error y pendiente entre −1.6 y −2.0 σ. La ventana no fabrica el resultado.
+Redacción original abajo.
+
+**Objeción 12 (original). Las tres no se analizaron sobre la misma ventana.**
 tmax fue 10 / 13 / 10 τ para h28.15 / h56.93 / h79.03, y el eco vuelve a 11.2 /
 14.0 / 10.5 τ. La corrida más rápida es la de ventana más corta. Si τ_th
 resultara decrecer con v, **la ventana también decrece con v**: es la primera
 forma en que el resultado que confirma H1 podría ser artefacto. La segunda es la
 objeción 11. Ambas se descartan hoy, sin cómputo nuevo, re-ajustando las tres
 sobre una ventana común (edad ≤ 6 τ, que es donde hay datos en las tres).
+
+**Objeción 11 — CERRADA el 2026-09-11.** Frames con r_f saturado en 61.75 σ
+excluidos del ajuste. Cambia la pendiente de +0.05 a −0.82: era contaminación
+real, no paranoia.
+
+**Objeción 10 — CERRADA el 2026-09-11 por Monte Carlo.** Sí: con el estimador
+Tobit, un cambio de ×1.74 en τ_th se detectaría el 73 % de las veces. Con el
+estimador viejo, sólo el 28 % — por eso el resultado plano inicial no era
+evidencia de H0.
+
+**Objeción 13 — CERRADA el 2026-09-11. La recta del frente estaba sesgada.**
+`medir_coherencia_frente_estela.py` ajusta r_f = c·t + inter con TODOS los
+frames, incluidos los saturados. En h56.93, 18 de 46, lo que tiraba c de 5.83 a
+4.44 (−31 %) y corría todo el eje de edad. Corregida, las tres c concuerdan:
+5.66 / 5.83 / 6.04 σ/τ.
+
+**Objeción 14 — CERRADA el 2026-09-11. El estimador ξ censura y produce
+outliers.** `xi_de()` devuelve el primer cruce por 1/e y el primer bin medible
+está en 1.125 σ: 12–13 de ~40 puntos por altura salen clavados ahí, y eso
+significa «ξ ≤ 1.125», no «ξ = 1.125». Además produce saltos espurios (8.78 σ
+entre dos valores de 2.1). Resuelto con ajuste Tobit + recorte 3σ. **Trampa
+registrada:** recortar outliers SIN tratar la censura da −2.54 σ, aparentemente
+significativo y falso.
+
+**Objeción 15 — ABIERTA, y es de honestidad, no de física. Forma funcional
+elegida a posteriori.** Se ajustó primero una recta (−1.88 σ) y después una ley
+de potencias (−2.20 σ). La ley de potencias es la que predice la teoría de
+termalización en redes no lineales (T_eq ∝ ε^−(n−2); Fu 2018 PRE, Wang 2020
+PRL), así que la elección es defendible — pero sólo si se declara ANTES de la
+próxima corrida. Ver `docs/estado_del_arte/`.
+
+**Objeción 16 — ABIERTA. A v = 2.30 la bola ya no es sólida.** El registro dice
+que la bola se funde en v ≈ 2. La corrida que más potencia aporta está en el
+régimen fundido, donde el impacto es una fuente distinta: contacto más blando y
+largo, y por tanto otro espectro inyectado. No invalida la medición de la
+superficie, pero es un confundidor sobre τ_th(v). Se chequea con
+`scripts/medir_fusion.py` y comparando la duración de contacto y ξ₀ entre
+v = 1.99 y v = 2.30: si ξ₀ salta, la fuente cambió y el punto no es comparable.
 
 **Objeción 7 — ABIERTA. χ no tiene plateau.** Factor 4.4 entre ℓ = 1.55 y
 6.20 σ. Sin una ℓ con n ≫ 1 y a la vez ℓ ≪ λ, χ no es reportable. Agravante: λ
@@ -199,34 +258,89 @@ fondo.
 **Objeción 2 — CERRADA el 2026-08-03.**
 **Objeción 3 — CERRADA por obsolescencia** (η retirado).
 
-## Lo siguiente
+## Lo siguiente — plan para la próxima sesión
 
-**Un solo paso, y es post-proceso de datos que ya están en el disco:**
+Orden deliberado: **todo lo que no cuesta MD va primero**, porque cambia cómo se
+analiza la corrida nueva. Lanzar la corrida antes de arreglar el estimador
+significa analizarla dos veces.
 
-```bash
-python3 scripts/ajustar_tau_th.py | tee /tmp/tau_th_$(date +%Y%m%d).log
-```
+### A. Antes de tocar la máquina (post-proceso, minutos)
 
-Tarda segundos, no toca las trayectorias (lee los tres
-`fig_coherencia_frente_estela.npz`) y devuelve exactamente el discriminador:
-τ_th por altura con su error, y la pendiente de τ_th(v) con su propio error.
+1. **Declarar la forma funcional por escrito, aquí, antes de correr nada.**
+   El modelo es `τ_th = A · ε^(−b)` con ε ∝ v², y el test es sobre b. Esto cierra
+   la objeción 15. Si se corre primero y se elige el modelo después, el 2.20 σ no
+   vale nada.
 
-**Qué hacer con el número, antes de creérselo:**
+2. **Cambiar el estimador de ξ a escala integral**, `ξ = ∫C(d) dd`, en vez del
+   primer cruce por 1/e. Elimina de raíz la censura y los outliers de cruce
+   (objeción 14) en lugar de parchearlos, y por Wiener–Khinchin es Ŝ(0): un
+   funcional del espectro, no un número ad hoc. Requiere re-correr
+   `medir_coherencia_frente_estela.py` sobre las tres trayectorias `_zfull`
+   (lectura de 22 GB, sin MD nueva) porque los `.npz` no guardan C(d) de los
+   anillos fijos, sólo ξ.
 
-1. Si |pendiente/σ| < 2 → no se distingue de cero → **H0 sobrevive**, pero sólo
-   si antes se contesta la objeción 10: ¿un cambio de ×1.74 en τ_th sería
-   visible con 8 puntos a 0.25 τ? Se responde sin cómputo nuevo, submuestreando.
-2. Si la pendiente es negativa y significativa → **H1**, y entonces hay que
-   descartar las objeciones 11 y 12 antes de llamarlo resultado: re-ajustar las
-   tres sobre edad ≤ 6 τ y con los frames de r_f = 61.8 σ excluidos. Si la
-   pendiente sobrevive a eso, es un resultado.
-3. El resultado, sea cual sea, entra en `sesiones/` el mismo día. Los 29 días
-   entre la medición del 13-ago y su registro son la razón por la que hoy hubo
-   que reconstruir el estado desde los logs.
+3. **Test de Bochner sobre C(d):** transformar y verificar que la medida
+   espectral no tenga partes negativas más allá del ruido. Si las tiene, el
+   estimador no está midiendo una correlación. Media página de apéndice.
 
-**Lo que NO hay que hacer todavía:** más corridas. Hay 22 GB de las tres
-velocidades sin exprimir y el discriminador no se ha calculado ni una vez.
-Cualquier altura nueva es cómputo antes de haber leído lo que ya se pagó.
+4. **Re-ajustar las tres velocidades con el estimador nuevo** y comprobar que
+   τ_th y el exponente b no se mueven. Si se mueven, manda el estimador nuevo.
+
+### B. La corrida (≈ 1 h 50 min)
+
+5. **v ≈ 2.30 σ/τ → h₀ ≈ 109 σ.** (De v = √(2gh) con g = 0.026, calibrado con la
+   razón v_medida/v_teórica ≈ 0.965 de las tres corridas existentes. Verificar
+   contra `bounce.dat` al terminar, no confiar en el nominal.)
+   Misma geometría de losa profunda, mismo `--margen 20`, sin `--recorte`.
+
+   **Potencia del test: 73 % → 98 %.** Tres velocidades más *dentro* del rango
+   actual sólo llegan a 86 %: falta brazo de palanca, no densidad de puntos.
+
+6. **Chequear la objeción 16 en esa corrida**: `scripts/medir_fusion.py` + ξ₀ y
+   duración de contacto frente a v = 1.986. Si ξ₀ salta, la bola fundida cambió
+   la fuente y el punto no entra en el ajuste sin discusión.
+
+### C. Control de calidad que faltaría para un paper
+
+7. **Benchmark contra el problema de Lamb.** Una corrida cuasi-armónica
+   (v pequeña, o constantes linealizadas) que reproduzca la solución exacta de
+   Cagniard–de Hoop para carga puntual sobre semiespacio elástico. Entonces toda
+   desviación a v alta es anarmonicidad *por construcción* y no por argumento.
+   Referencias en `docs/estado_del_arte/`.
+
+8. **Reportar potencia en el manuscrito**, no sólo el p. Ya está calculada
+   (73 % / 4.9 %) y es lo que más distingue este trabajo de la literatura de MD
+   revisada, donde ese análisis simplemente no aparece.
+
+### Lo que NO hay que hacer
+
+- **No escribir la conclusión todavía.** Con 2.20 σ y un modelo elegido a
+  posteriori no hay nada que concluir, ni a favor de H1 ni de H0.
+- **No añadir velocidades entre 1.14 y 1.99.** El Monte Carlo dice que aportan
+  poco (86 % con seis puntos, contra 98 % con una sola arriba).
+- **No re-medir con más estadística azimutal.** Se creyó que el punto de v = 1.14
+  era ruido estadístico; era el estimador. Ya está resuelto.
+
+### Estado del arte — hecho el 2026-09-11
+
+`docs/estado_del_arte/estado_del_arte.html` (33 referencias). Lo que importa
+para el plan de arriba:
+
+- τ_th **es** el tiempo de relajación de Cattaneo: el coeficiente que decide si
+  la EDP macroscópica de la superficie es hiperbólica o parabólica
+  (ecuación del telégrafo τ∂ₜₜT + ∂ₜT = α∇²T).
+- El antecedente más cercano a ξ es Latour, Chalopin & Volz, PRB 2017
+  (coherencia espacial vs temporal de fonones desde MD). **Citarlo antes de que
+  lo citen.** Se diferencia en que el suyo es de equilibrio y espectral; éste es
+  transitorio, local y pesado por amplitud.
+- La intersección «coherencia espacial resuelta en tiempo + tras impacto + en
+  3D + con test de dependencia con la amplitud» no aparece en la búsqueda. Ahí
+  está el hueco.
+- El exponente medido, ε^(−0.33 ± 0.15), está a 4.5 σ de la predicción de
+  turbulencia de ondas débil (ε^−1, anarmonicidad cúbica). Eso no es un fracaso:
+  es una afirmación física concreta, porque el impacto no cumple ninguna de las
+  tres hipótesis de esa teoría (débilmente no lineal, límite termodinámico,
+  excitación homogénea de modos).
 
 ## Lo que NO es la pregunta activa
 

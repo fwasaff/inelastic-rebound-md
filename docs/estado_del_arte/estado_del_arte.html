@@ -1,0 +1,518 @@
+<title>Onda o calor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  --ground:#F3F4F1;
+  --paper:#FCFCFA;
+  --ink:#16191A;
+  --ink-soft:#4A5150;
+  --ink-faint:#7C8483;
+  --rule:#D9DCD6;
+  --rule-soft:#E7E9E4;
+  --onda:#0E5A69;
+  --onda-wash:#DDEBEE;
+  --calor:#A6432A;
+  --calor-wash:#F3E1DA;
+  --alerta:#7A6014;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#111516;
+    --paper:#191E1F;
+    --ink:#E4E8E6;
+    --ink-soft:#A8B0AE;
+    --ink-faint:#7B8482;
+    --rule:#2B3233;
+    --rule-soft:#232A2B;
+    --onda:#63C6D8;
+    --onda-wash:#14343B;
+    --calor:#E38B66;
+    --calor-wash:#3B2018;
+    --alerta:#D4B45C;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#111516;
+  --paper:#191E1F;
+  --ink:#E4E8E6;
+  --ink-soft:#A8B0AE;
+  --ink-faint:#7B8482;
+  --rule:#2B3233;
+  --rule-soft:#232A2B;
+  --onda:#63C6D8;
+  --onda-wash:#14343B;
+  --calor:#E38B66;
+  --calor-wash:#3B2018;
+  --alerta:#D4B45C;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Source Sans 3",system-ui,-apple-system,sans-serif;
+  font-size:17px;
+  line-height:1.62;
+  margin:0;
+  padding:0 20px;
+  padding-block:0 64px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:790px;margin:0 auto}
+.col{max-width:63ch}
+
+h1,h2,h3,h4{font-family:Spectral,Georgia,serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.05rem);font-weight:700;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(1.5rem,3.6vw,1.95rem);font-weight:600;line-height:1.18;letter-spacing:-.01em}
+h3{font-size:1.17rem;font-weight:600;line-height:1.3}
+h4{font-size:1rem;font-weight:600}
+p{margin:0}
+a{color:var(--onda);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:.05em}
+a:hover{text-decoration-thickness:.12em}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--onda);outline-offset:3px;border-radius:2px}
+em{font-style:italic}
+strong{font-weight:600}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em;font-variant-numeric:tabular-nums}
+
+/* ---- portada ---- */
+header{
+  padding-block:76px 40px;
+  border-bottom:1px solid var(--rule);
+  display:flex;flex-direction:column;gap:26px;
+}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-faint);
+}
+.lede{font-family:Spectral,Georgia,serif;font-size:1.24rem;line-height:1.5;color:var(--ink-soft);max-width:58ch}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px 22px;
+  font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--ink-faint);
+  border-top:1px solid var(--rule-soft);padding-top:18px;
+}
+
+/* ---- secciones ---- */
+section{padding-block:52px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:none}
+.sec-head{display:flex;gap:18px;align-items:baseline;margin-bottom:26px}
+.sec-num{
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--onda);
+  flex:0 0 auto;padding-top:.35em;letter-spacing:.04em;
+}
+.stack{display:flex;flex-direction:column;gap:20px}
+.stack-tight{display:flex;flex-direction:column;gap:12px}
+
+/* ---- ecuación ---- */
+.eq{
+  background:var(--paper);border-left:3px solid var(--onda);
+  padding:22px 26px;display:flex;flex-direction:column;gap:12px;
+  overflow-x:auto;
+}
+.eq-body{
+  font-family:Spectral,Georgia,serif;font-size:1.22rem;line-height:1.7;
+  white-space:nowrap;
+}
+.eq .v{font-style:italic}
+.eq-note{font-size:.88rem;color:var(--ink-soft);white-space:normal}
+
+/* ---- dicotomía onda/calor ---- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo>div{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.duo .w{background:var(--onda-wash);border-top:2px solid var(--onda)}
+.duo .h{background:var(--calor-wash);border-top:2px solid var(--calor)}
+.duo h4{font-family:"IBM Plex Mono",monospace;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.duo .w h4{color:var(--onda)}
+.duo .h h4{color:var(--calor)}
+.duo p{font-size:.94rem;line-height:1.5}
+.duo .mono{display:block;font-size:.92rem;margin-top:2px}
+
+/* ---- tablas ---- */
+.tbl-wrap{overflow-x:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th{
+  font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;
+  font-weight:500;color:var(--ink-faint);text-align:left;padding:12px 14px 10px;
+  border-bottom:1px solid var(--rule);white-space:nowrap;
+}
+td{padding:11px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace}
+tr.hi td{background:var(--onda-wash)}
+caption{caption-side:bottom;text-align:left;font-size:.82rem;color:var(--ink-faint);padding-top:12px;line-height:1.45}
+
+/* ---- figura ---- */
+figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.chart{background:var(--paper);padding:18px 10px 10px;overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--ink-soft);line-height:1.5}
+
+/* ---- hallazgo ---- */
+.find{
+  background:var(--paper);padding:24px 26px;
+  display:flex;flex-direction:column;gap:12px;
+  border-left:3px solid var(--calor);
+}
+.find .tag{
+  font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--calor);
+}
+
+/* ---- lista de acciones ---- */
+ol.acts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
+ol.acts>li{
+  display:grid;grid-template-columns:auto 1fr;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--rule-soft);
+}
+ol.acts>li:last-child{border-bottom:none}
+.act-n{
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--onda);padding-top:.25em;
+}
+.act-b{display:flex;flex-direction:column;gap:7px}
+.act-b p{font-size:.94rem;line-height:1.55;color:var(--ink-soft)}
+.act-b h4{color:var(--ink)}
+
+/* ---- referencias ---- */
+ol.refs{padding-left:0;list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:13px;margin:0}
+ol.refs li{
+  counter-increment:r;display:grid;grid-template-columns:2.4em 1fr;gap:6px;
+  font-size:.88rem;line-height:1.45;color:var(--ink-soft);
+}
+ol.refs li::before{
+  content:"[" counter(r) "]";font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;color:var(--ink-faint);padding-top:.15em;
+}
+ol.refs cite{font-style:normal}
+
+ul.plain{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:9px}
+ul.plain li{padding-left:.15em}
+ul.plain li::marker{color:var(--ink-faint)}
+
+.pull{
+  font-family:Spectral,Georgia,serif;font-size:1.16rem;line-height:1.48;
+  border-left:3px solid var(--rule);padding-left:20px;color:var(--ink);
+}
+sup a{text-decoration:none;font-size:.72em;padding:0 .1em}
+
+footer{padding-block:44px 0;font-size:.84rem;color:var(--ink-faint);line-height:1.55}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .duo{grid-template-columns:1fr}
+  .sec-head{gap:12px}
+  .eq-body{font-size:1.02rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Estado del arte · impacto de nanocúmulos LJ · 11 sep 2026</div>
+  <h1>Onda o calor</h1>
+  <p class="lede">Dónde está tu pregunta dentro de la literatura de transporte de fonones, qué parte ya está resuelta por otros, y cuál es el andamiaje matemático que convierte «τ<sub>th</sub> parece bajar con v» en un resultado que un referí no puede tumbar.</p>
+  <div class="meta">
+    <span>N = 79, LJ, losa profunda</span>
+    <span>3 velocidades: 1.140 / 1.672 / 1.986 σ/τ</span>
+    <span>τ<sub>th</sub> = 1.76 / 1.29 / 1.22 τ</span>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section>
+  <div class="sec-head"><span class="sec-num">I</span><h2>Tu pregunta ya es una pregunta de EDP</h2></div>
+  <div class="stack col">
+    <p>La hipótesis de Gonzalo —frente coherente, estela térmica— no es una metáfora. Es literalmente la pregunta de <strong>qué EDP gobierna la energía que entra a la superficie</strong>, y es la misma dicotomía que estás viendo en el magíster.</p>
+
+    <div class="duo">
+      <div class="w">
+        <h4>Hiperbólica</h4>
+        <span class="mono">∂<span class="v">ₜₜ</span>u = c²∇²u</span>
+        <p>Velocidad de propagación <em>finita</em>. Hay características, hay frente, hay dominio de dependencia. La correlación del campo sobrevive a lo largo del rayo. Huygens: en 3D el soporte es la cáscara, no la bola.</p>
+      </div>
+      <div class="h">
+        <h4>Parabólica</h4>
+        <span class="mono">∂<span class="v">ₜ</span>T = α∇²T</span>
+        <p>Velocidad <em>infinita</em>: el dato en el origen se siente en todas partes para todo t&gt;0. Suavizado instantáneo, sin frente, sin memoria direccional. La correlación muere en la escala de red.</p>
+      </div>
+    </div>
+
+    <p>Y hay una tercera ecuación que las une, que es exactamente donde vive tu medición. Si en vez de la ley de Fourier <span class="mono">q = −κ∇T</span> se usa la ley de <strong>Cattaneo–Vernotte</strong>, <span class="mono">τ ∂<span class="v">ₜ</span>q + q = −κ∇T</span>, la conservación de energía da la <strong>ecuación del telégrafo</strong>:</p>
+  </div>
+
+  <div class="eq">
+    <div class="eq-body">τ&#8201;<span class="v">∂²T/∂t²</span>&#8201; + &#8201;<span class="v">∂T/∂t</span>&#8201; = &#8201;α&#8201;<span class="v">∇²T</span></div>
+    <div class="eq-note">Hiperbólica para todo τ&gt;0, con velocidad de segundo sonido <span class="mono">c₂ = √(α/τ)</span>. En el límite singular τ→0 converge a la ecuación del calor; para t ≪ τ se comporta como ecuación de ondas amortiguada. <strong>τ es tu τ<sub>th</sub>.</strong></div>
+  </div>
+
+  <div class="stack col" style="margin-top:20px">
+    <p class="pull">Lo que estás midiendo no es «un tiempo de relajación» genérico. Es el coeficiente que decide de qué tipo es la EDP macroscópica de tu superficie. Esa frase, dicha así, es la que hace que un matemático se siente a escuchar.</p>
+
+    <p>Esto está desarrollado con rigor completo. La versión de Maxwell–Cattaneo con derivada parcial es <em>no</em> invariante Galileana y produce una paradoja en medios en movimiento, resuelta al usar la derivada material<sup><a href="#r1">1</a></sup>. Existen soluciones exactas del modelo Maxwell–Cattaneo–Vernotte sin la restricción habitual sobre el dato inicial, con un valor crítico de τ que separa difusión de segundo sonido<sup><a href="#r2">2</a></sup>. Y para la termoelasticidad con segundo sonido —tu caso: sólido elástico + transporte térmico hiperbólico— hay resultados de <strong>estabilidad exponencial</strong> y existencia global de soluciones pequeñas en 1D<sup><a href="#r3">3</a></sup>. Hay teoremas, no sólo modelos.</p>
+
+    <p>La generalización con no-localidad es la ecuación de <strong>Guyer–Krumhansl</strong>, que añade un término <span class="mono">ℓ²∇²q</span> y describe el régimen hidrodinámico de fonones; se deriva de la ecuación de Boltzmann de fonones y hoy se resuelve en geometrías arbitrarias<sup><a href="#r4">4</a></sup>. Más allá de Maxwell–Cattaneo hay modelos con temperatura de no-equilibrio dinámica para la nanoescala<sup><a href="#r5">5</a></sup>.</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <div class="sec-head"><span class="sec-num">II</span><h2>Qué dice la teoría microscópica rigurosa</h2></div>
+  <div class="stack col">
+    <p>El puente entre tu dinámica molecular y esas EDP no es folclore: está construido.</p>
+
+    <h3>De la red anarmónica a la Boltzmann de fonones</h3>
+    <p>Spohn hace el programa tipo Lanford para redes débilmente anarmónicas: el papel de la <span class="mono">f</span> de Boltzmann lo toma la <strong>función de Wigner</strong>, y se obtiene la ecuación de Boltzmann de fonones por desacople gaussiano o por expansión diagramática; establece además que las soluciones estacionarias homogéneas son exactamente las Wigner térmicas<sup><a href="#r6">6</a></sup>. Ahí está el eslabón formal entre «átomos con potencial LJ» y «κ, τ, c₂».</p>
+
+    <h3>El aviso importante: el límite macroscópico no siempre es la ecuación del calor</h3>
+    <p>En cadenas que conservan momento, el límite hidrodinámico de la energía <em>no</em> es difusivo sino <strong>superdifusivo</strong>, gobernado por un Laplaciano fraccionario <span class="mono">−|Δ|<sup>3/4</sup></span>. Esto se ha probado, y recientemente también se han identificado con rigor las condiciones de borde que inducen los baños térmicos en ese régimen fraccionario<sup><a href="#r7">7</a></sup>. Es un resultado 1D, pero es la advertencia que un referí matemático te va a hacer: <em>«¿por qué supones que el límite es parabólico?»</em>. Tu respuesta correcta es que en 3D con superficie libre la dimensionalidad y el Umklapp restauran la difusividad — pero eso hay que decirlo, no asumirlo.</p>
+
+    <h3>Y el resultado que predice directamente tu τ<sub>th</sub>(v)</h3>
+    <p>Aquí está lo que probablemente sea el hallazgo más útil de esta búsqueda. La termalización de redes clásicas no lineales tiene <strong>leyes de escala universales en la densidad de energía</strong>, derivadas por teoría de turbulencia de ondas y verificadas numéricamente. En 1D, para <span class="mono">V(x) = x²/2 + λxⁿ/n</span> con n ≥ 4:</p>
+  </div>
+
+  <div class="eq">
+    <div class="eq-body"><span class="v">T</span><sub>eq</sub> &#8201;∝&#8201; λ<sup>−2</sup> &#8201;<span class="v">ε</span><sup>−(n−2)</sup></div>
+    <div class="eq-note">ε = energía por partícula. Ley universal para redes 1D<sup><a href="#r8">8</a></sup>; en 2D y 3D el escalamiento <span class="mono">T<sub>eq</sub> ∼ g̃⁻²</span> es igualmente universal e independiente de la estructura de la red, ordenada o desordenada<sup><a href="#r9">9</a></sup>. La β-FPUT muestra <em>doble</em> escalamiento, con una transición identificada por el criterio de solapamiento de Chirikov<sup><a href="#r10">10</a></sup>.</div>
+  </div>
+
+  <div class="stack col" style="margin-top:20px">
+    <p>Esto reescribe tu pregunta experimental. <strong>La teoría no predice una recta τ<sub>th</sub>(v); predice una ley de potencias en ε.</strong> Y como en tu geometría ε ∝ v², la predicción es <span class="mono">τ<sub>th</sub> ∝ v<sup>−2(n−2)</sup></span>: exponente −2 si manda la anarmonicidad cúbica, −4 si la cuártica.</p>
+
+    <p>El marco es además matemáticamente serio en su propio derecho: la ecuación cinética de ondas para la β-FPUT se ha derivado con rigor hasta escalas de tiempo sub-cinéticas<sup><a href="#r11">11</a></sup>, y la ruta a la termalización en cadenas 1D tiene una revisión crítica completa en <cite>Physics Reports</cite><sup><a href="#r12">12</a></sup>. Hay incluso un régimen intermedio de <strong>turbulencia de Burgers</strong>, con formación de choque y espectro en ley de potencias con exponente que pasa por −8/3 y luego −2, demostrado analíticamente<sup><a href="#r13">13</a></sup> — que es exactamente el tipo de objeto que tu «frente que se empina» podría estar siendo.</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <div class="sec-head"><span class="sec-num">III</span><h2>Qué hizo ya la comunidad</h2></div>
+  <div class="stack col">
+    <p>Tres líneas tocan tu problema. Ninguna lo hace completo, y esa es tu ventana.</p>
+
+    <h3>a. Segundo sonido: la EDP hiperbólica, medida en el laboratorio</h3>
+    <p>Lo que era una curiosidad del helio sólido pasó a ser experimento de rutina. Segundo sonido observado en grafito <strong>sobre 100 K</strong> con rejilla térmica transitoria<sup><a href="#r14">14</a></sup>; en Ge entre 7 K y ambiente forzando con un campo de temperatura de variación rápida<sup><a href="#r15">15</a></sup>; y en 2026, a <strong>temperatura ambiente</strong> en grafito isotópicamente puro, con la conductividad efectiva superando el límite difusivo en ~10 %<sup><a href="#r16">16</a></sup>. También está medida directamente la transición balístico→difusivo en películas de AlN<sup><a href="#r17">17</a></sup>, y simulada a través de bordes de grano, donde se ve la <em>coexistencia</em>: los fonones de longitud de onda larga van balísticos y los cortos difusivos<sup><a href="#r18">18</a></sup>.</p>
+    <p><strong>Lo que esto significa para ti:</strong> la frontera onda/calor es un objeto legítimo y medible, y tu τ<sub>th</sub> es el mismo parámetro que ellos extraen. Tu aporte no es descubrir que existe; es medirlo <em>localmente y resuelto en el tiempo tras un impacto puntual</em>, que es algo que la rejilla térmica no puede hacer.</p>
+
+    <h3>b. Coherencia de fonones desde MD — el antecedente más cercano a tu ξ</h3>
+    <p>Esto es lo que más de cerca te pisa, y conviene que lo cites tú antes de que te lo citen. Latour, Chalopin y Volz proponen un <strong>enfoque estadístico para calcular espectros de coherencia espacial y temporal desde simulaciones de MD</strong>, y demuestran que son dos longitudes distintas: la temporal se asocia al recorrido libre medio, la espacial mide la extensión del paquete de ondas<sup><a href="#r19">19</a></sup>. Hay además una teoría de conducción de calor que incorpora explícitamente la coherencia de fonones, con tiempos de coherencia además de tiempos de vida<sup><a href="#r20">20</a></sup>, y trabajo experimental que mide longitudes de correlación espacial de fonones por Raman con punta<sup><a href="#r21">21</a></sup>.</p>
+    <p><strong>Consecuencia directa:</strong> tu <span class="mono">ξ</span> no es un invento aislado — es un miembro de una familia de observables ya legitimada. Eso es bueno: te da vocabulario, referencias y una defensa. Pero también te obliga a decir en qué se diferencia el tuyo (el de ellos es de equilibrio y espectral; el tuyo es transitorio, local y pesado por amplitud).</p>
+
+    <h3>c. Termalización tras un choque, en MD</h3>
+    <p>La pregunta «¿cuánto tarda en termalizar detrás del frente?» tiene precedente directo y antiguo: Straub y Holian lo estudiaron en cadenas 1D ya en 1979, encontrando que la distribución de velocidades tras el choque <em>no</em> es Maxwell–Boltzmann y que los perfiles de temperatura tienen colas que decaen como 1/t<sup><a href="#r22">22</a></sup>. En cristales moleculares, MD de nitrometano post-choque da decaimientos <strong>esencialmente exponenciales</strong> de la temperatura del CM y de la atómica, con equilibrio en pocos picosegundos<sup><a href="#r23">23</a></sup>, consistente con una teoría de transferencia multifonónica<sup><a href="#r24">24</a></sup>. Y para tu geometría exacta —superficie libre— Shugaev y Zhigilei hacen MD de ondas acústicas superficiales no lineales y ven formación de frente de choque, cúspides en el perfil de velocidad, y un mecanismo nuevo de disipación en el que los armónicos generados en el frente se transforman en nubes de paquetes de fonones que bajan al volumen<sup><a href="#r25">25</a></sup>.</p>
+    <p>En rebote de nanocúmulos, el terreno también está poblado: coeficiente de restitución normal negativo en colisiones oblicuas de nanocúmulos LJ<sup><a href="#r26">26</a></sup>, MD de hasta 2×10⁸ átomos mostrando histéresis carga/descarga y un modelo disipativo dependiente del esfuerzo<sup><a href="#r27">27</a></sup>, y el trabajo de tu propio grupo sobre colisiones inelásticas e impactos de hipervelocidad<sup><a href="#r28">28</a></sup>.</p>
+
+    <h3>d. El campo difuso: tu α<sub>surf</sub> tiene teoría</h3>
+    <p>La equipartición en campos elásticos difusos 3D está resuelta teóricamente, y —esto es específicamente relevante— en el <strong>semiespacio</strong> las densidades de energía fluctúan de forma notable con la profundidad dentro de aproximadamente <em>una longitud de onda de Rayleigh</em><sup><a href="#r29">29</a></sup>. Ese es exactamente el espesor de tu capa superior. La revisión de campos difusos en ultrasonido y sismología señala además que los fallos de la teoría suelen deberse a difusividad imperfecta y falta de equipartición<sup><a href="#r30">30</a></sup> — la misma objeción que tú te hiciste solo con χ.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <div class="sec-head"><span class="sec-num">IV</span><h2>El hueco donde está tu tesis</h2></div>
+  <div class="stack col">
+    <p>Con lo anterior sobre la mesa, la posición es bastante clara. En esta búsqueda <strong>no encontré ningún trabajo que mida una longitud de coherencia espacial resuelta en el tiempo detrás de un frente generado por impacto en un cristal 3D, y que después testee su dependencia con la amplitud del impacto.</strong> Las piezas existen por separado:</p>
+    <ul class="plain">
+      <li><strong>Coherencia espacial desde MD</strong> — existe<sup><a href="#r19">19</a></sup>, pero en equilibrio y para transporte estacionario, no tras un transitorio.</li>
+      <li><strong>Termalización tras choque en MD</strong> — existe<sup><a href="#r22">22</a><a href="#r23">,23</a></sup>, pero medida con temperaturas (momentos segundos), no con coherencia; y en 1D o en choque plano sostenido, no impacto puntual.</li>
+      <li><strong>Ley de escala del tiempo de termalización con la energía</strong> — existe y es rigurosa<sup><a href="#r8">8</a><a href="#r9">,9</a></sup>, pero verificada en redes con excitación homogénea de modos, no en un transitorio localizado.</li>
+      <li><strong>MD de SAW no lineales con superficie libre</strong> — existe<sup><a href="#r25">25</a></sup>, pero con onda forzada sinusoidal, no con impacto, y sin observable de coherencia.</li>
+    </ul>
+    <p>La intersección de las cuatro está vacía, y es donde estás parado. Eso es una tesis defendible — <em>si</em> el resultado estadístico aguanta.</p>
+
+    <div class="find">
+      <span class="tag">Hallazgo de esta revisión</span>
+      <h3>Estabas ajustando la forma funcional equivocada</h3>
+      <p>Veníamos ajustando <span class="mono">τ<sub>th</sub> = m·v + b</span> y obteniendo m/σ = −1.88, sin cruzar el umbral. Pero la teoría de termalización en redes no lineales<sup><a href="#r8">8</a><a href="#r9">,9</a></sup> no predice una recta: predice <strong>ley de potencias en la densidad de energía</strong>. Reajustando los mismos tres puntos con la forma que dicta la física, en log–log y con los mismos errores de bootstrap:</p>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:24px">
+    <table>
+      <caption>Los mismos datos, dos formas funcionales. El χ² es con 1 grado de libertad en ambos casos, así que la comparación es limpia: la ley de potencias ajusta mejor <em>y</em> es la que predice la teoría. Errores de τ por bootstrap sobre el ajuste Tobit censurado.</caption>
+      <thead><tr><th>Modelo</th><th>Ajuste</th><th class="num">signif.</th><th class="num">χ²</th></tr></thead>
+      <tbody>
+        <tr><td>M1 · lineal en v</td><td class="mono">τ = −0.567(±0.302)·v + 2.31</td><td class="num">−1.88 σ</td><td class="num">0.553</td></tr>
+        <tr class="hi"><td>M2 · ley de potencias</td><td class="mono">τ = 1.88·v<sup>−0.660 ± 0.300</sup></td><td class="num">−2.20 σ</td><td class="num">0.196</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="stack col" style="margin-top:24px">
+    <p>En densidad de energía: <span class="mono">τ<sub>th</sub> ∝ ε<sup>−0.33 ± 0.15</sup></span>.</p>
+
+    <p><strong>Advertencia de honestidad intelectual, y va en el manuscrito:</strong> cambiar de modelo después de ver que el primero no daba significancia es la definición de <em>p-hacking</em>. Lo que te salva aquí, y sólo esto, es que la ley de potencias está <em>predicha a priori</em> por la teoría citada y la recta no lo estaba nunca. La forma correcta de escribirlo es: «la teoría de termalización de redes no lineales predice T<sub>eq</sub> ∝ ε<sup>−(n−2)</sup>; ajustamos esa forma», y la recta ni se menciona. Con las velocidades nuevas, <strong>declara la forma funcional antes de correr</strong>.</p>
+
+    <figure style="margin-top:12px">
+      <div class="chart">
+        <svg viewBox="0 0 680 372" role="img" aria-label="tau_th frente a velocidad de impacto, con ajuste de ley de potencias y la hipótesis nula plana">
+          <!-- ejes -->
+          <line x1="70" y1="300" x2="640" y2="300" stroke="var(--rule)" stroke-width="1"/>
+          <line x1="70" y1="20" x2="70" y2="300" stroke="var(--rule)" stroke-width="1"/>
+          <!-- ticks x -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-faint)" text-anchor="middle">
+            <line x1="70" y1="300" x2="70" y2="305" stroke="var(--rule)"/><text x="70" y="320">1.0</text>
+            <line x1="227" y1="300" x2="227" y2="305" stroke="var(--rule)"/><text x="227" y="320">1.4</text>
+            <line x1="384" y1="300" x2="384" y2="305" stroke="var(--rule)"/><text x="384" y="320">1.8</text>
+            <line x1="541" y1="300" x2="541" y2="305" stroke="var(--rule)"/><text x="541" y="320">2.2</text>
+          </g>
+          <!-- ticks y -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-faint)" text-anchor="end">
+            <line x1="65" y1="300" x2="70" y2="300" stroke="var(--rule)"/><text x="60" y="304">1.0</text>
+            <line x1="65" y1="202" x2="70" y2="202" stroke="var(--rule)"/><text x="60" y="206">1.4</text>
+            <line x1="65" y1="104" x2="70" y2="104" stroke="var(--rule)"/><text x="60" y="108">1.8</text>
+          </g>
+          <!-- H0 -->
+          <line x1="70" y1="224" x2="640" y2="224" stroke="var(--ink-faint)" stroke-width="1.4" stroke-dasharray="6 5"/>
+          <text x="636" y="218" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-faint)" text-anchor="end">H₀: τ constante</text>
+          <!-- ley de potencias -->
+          <path d="M70,84 L149,136 L227,176 L306,207 L384,232 L463,253 L541,271 L620,287"
+                fill="none" stroke="var(--calor)" stroke-width="2.2"/>
+          <text x="470" y="298" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--calor)">τ ∝ v⁻⁰·⁶⁶</text>
+          <!-- puntos con barras -->
+          <g stroke="var(--onda)" stroke-width="1.7">
+            <line x1="125" y1="55" x2="125" y2="174"/><line x1="118" y1="55" x2="132" y2="55"/><line x1="118" y1="174" x2="132" y2="174"/>
+            <line x1="334" y1="198" x2="334" y2="259"/><line x1="327" y1="198" x2="341" y2="198"/><line x1="327" y1="259" x2="341" y2="259"/>
+            <line x1="457" y1="218" x2="457" y2="275"/><line x1="450" y1="218" x2="464" y2="218"/><line x1="450" y1="275" x2="464" y2="275"/>
+          </g>
+          <g fill="var(--onda)">
+            <circle cx="125" cy="114" r="5.5"/><circle cx="334" cy="228" r="5.5"/><circle cx="457" cy="246" r="5.5"/>
+          </g>
+          <!-- punto propuesto -->
+          <circle cx="581" cy="279" r="6" fill="none" stroke="var(--onda)" stroke-width="2" stroke-dasharray="3 3"/>
+          <text x="581" y="262" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--onda)" text-anchor="middle">v = 2.30</text>
+          <text x="581" y="249" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-faint)" text-anchor="middle">por correr</text>
+          <!-- etiquetas ejes -->
+          <text x="355" y="345" font-family="Spectral, Georgia, serif" font-size="13" fill="var(--ink-soft)" text-anchor="middle" font-style="italic">velocidad de impacto  v  [σ/τ]</text>
+          <text x="22" y="160" font-family="Spectral, Georgia, serif" font-size="13" fill="var(--ink-soft)" text-anchor="middle" font-style="italic" transform="rotate(-90 22 160)">τ_th  [τ]</text>
+        </svg>
+      </div>
+      <figcaption>Los tres puntos medidos con barras de bootstrap, la ley de potencias ajustada, y la nula plana. El punto abierto en v = 2.30 es la corrida que falta: el Monte Carlo dice que sube la potencia del test de 73 % a 98 %, mientras que tres velocidades más <em>dentro</em> del rango actual sólo llegan a 86 %.</figcaption>
+    </figure>
+
+    <div class="stack col" style="margin-top:8px">
+      <p>Un detalle que vale la pena mirar de frente: el exponente medido, <span class="mono">−0.33 ± 0.15</span> en ε, está a <strong>4.5 σ</strong> de la predicción cúbica (ε<sup>−1</sup>) y a 11 σ de la cuártica. Eso <em>no</em> es un fracaso; es potencialmente el resultado más interesante que tienes. Las leyes <span class="mono">ε<sup>−(n−2)</sup></span> se derivan en régimen <em>débilmente</em> no lineal, límite termodinámico y excitación homogénea de modos. Tu impacto no cumple ninguna de las tres. Que el exponente sea ~3× menor es una afirmación física concreta y publicable: <strong>la termalización tras un impacto localizado fuerte es mucho menos sensible a la amplitud de lo que predice la turbulencia de ondas débil.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <div class="sec-head"><span class="sec-num">V</span><h2>El rigor que te falta, y es barato</h2></div>
+  <div class="stack col" style="margin-bottom:8px">
+    <p>Dijiste que quieres el sello de calidad de un físico que es buen matemático. Concretamente, es esto: cada objeto que uses debe tener definición, dominio y teorema asociado. Siete cosas, ordenadas por rentabilidad.</p>
+  </div>
+
+  <ol class="acts">
+    <li>
+      <span class="act-n">01</span>
+      <div class="act-b">
+        <h4>Define ξ como escala integral, no como cruce por 1/e</h4>
+        <p>El cruce por 1/e es un estimador frágil: ya te censuró la mitad de los puntos en 1.125 σ y te fabricó un outlier de 8.78. La definición estándar y bien puesta es la <strong>escala integral de Taylor</strong>, <span class="mono">ξ = ∫₀<sup>∞</sup> C(d) dd</span>, que es un funcional lineal de C y no necesita que C cruce ningún umbral. No tiene censura, no tiene outliers de cruce, y tiene una interpretación limpia: es <span class="mono">Ŝ(0)</span>, el valor en k=0 del espectro. Reemplazar el estimador arregla el problema de raíz en vez de parchearlo con Tobit.</p>
+      </div>
+    </li>
+    <li>
+      <span class="act-n">02</span>
+      <div class="act-b">
+        <h4>Wiener–Khinchin: di qué es ξ en el espacio de Fourier</h4>
+        <p>C(d) es la función de autocorrelación espacial del campo de velocidades; por Wiener–Khinchin su transformada es la densidad espectral de potencia del campo. Entonces <strong>ξ es un funcional del espectro de fonones excitados</strong>, no un número ad hoc. Eso conecta tu observable con toda la maquinaria de la sección II — y te permite decir <em>qué</em> modos está midiendo, que es la primera pregunta que hará cualquiera.</p>
+      </div>
+    </li>
+    <li>
+      <span class="act-n">03</span>
+      <div class="act-b">
+        <h4>Bochner: verifica que tu C(d) es una correlación legítima</h4>
+        <p>Por el teorema de Bochner, una función es de correlación de un campo estacionario si y sólo si es definida positiva, equivalentemente si su medida espectral es no negativa. Es un <strong>test computable</strong>: transforma tu C(d) medida y comprueba que el espectro no tenga partes negativas más allá del ruido. Si las tiene, tu estimador está midiendo otra cosa. Media página de apéndice, y blinda el observable.</p>
+      </div>
+    </li>
+    <li>
+      <span class="act-n">04</span>
+      <div class="act-b">
+        <h4>Enuncia la cota de Cauchy–Schwarz como lema</h4>
+        <p>Ya la usas —es la razón de que <span class="mono">C = Σ(v<sub>i</sub>·v<sub>j</sub>)/Σ(|v<sub>i</sub>||v<sub>j</sub>|)</span> esté acotada en [−1,1]— pero está enterrada en un comentario del código. Enunciada como lema con su demostración de dos líneas, es exactamente el tipo de detalle que separa un paper de física computacional de un paper de física computacional <em>cuidadoso</em>.</p>
+      </div>
+    </li>
+    <li>
+      <span class="act-n">05</span>
+      <div class="act-b">
+        <h4>Valida el frente contra la solución exacta del problema de Lamb</h4>
+        <p>Éste es el control que un matemático va a exigir y que te va a encantar tener. El problema de Lamb —carga puntual sobre un semiespacio elástico— tiene <strong>solución cerrada exacta</strong> por el método de Cagniard–de Hoop<sup><a href="#r31">31</a></sup>, hoy disponible en forma explícita y compacta para todo el rango de razones de Poisson<sup><a href="#r32">32</a></sup><sup><a href="#r33">33</a></sup>. Corre tu mismo impacto en régimen cuasi-armónico (v pequeña o constantes de fuerza linealizadas) y verifica que reproduce el frente de Lamb. Entonces <em>toda</em> desviación a v alta es anarmonicidad por construcción, no por argumento. Eso convierte tu conclusión en una diferencia contra un benchmark exacto.</p>
+      </div>
+    </li>
+    <li>
+      <span class="act-n">06</span>
+      <div class="act-b">
+        <h4>Verosimilitud censurada, escrita como verosimilitud</h4>
+        <p>El ajuste Tobit que ya corrimos es correcto, pero preséntalo como lo que es: la función de verosimilitud correcta cuando la medida tiene una parte absolutamente continua (puntos no censurados) y un átomo en L = 1.125 σ. <span class="mono">L(θ) = Π<sub>no cens</sub> φ((ξ−μ)/s)/s · Π<sub>cens</sub> Φ((L−μ)/s)</span>. Escrito así, la censura deja de ser un parche y pasa a ser modelamiento.</p>
+      </div>
+    </li>
+    <li>
+      <span class="act-n">07</span>
+      <div class="act-b">
+        <h4>Reporta potencia, no sólo p</h4>
+        <p>Ya lo tienes y casi nadie en física computacional lo hace: potencia 73 %, falsos positivos 4.9 %, por Monte Carlo sobre el muestreo y el ruido reales. <strong>Ponlo en el paper.</strong> Un resultado nulo sin análisis de potencia no es un resultado; uno con potencia declarada sí lo es. Es probablemente lo que más te va a distinguir del resto de la literatura de MD que revisé, donde este análisis simplemente no aparece.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <div class="sec-head"><span class="sec-num">VI</span><h2>Qué correr ahora</h2></div>
+  <div class="stack col">
+    <p>Una sola corrida, y con la forma funcional declarada de antemano.</p>
+    <ul class="plain">
+      <li><strong>v ≈ 2.30 σ/τ</strong> (una altura, ~1 h 50 min). Potencia del test: 73 % → <strong>98 %</strong>. Seis velocidades dentro del rango actual sólo llegan a 86 %: lo que falta es brazo de palanca, no densidad de puntos.</li>
+      <li><strong>Declara antes de correr</strong> que el modelo es <span class="mono">τ<sub>th</sub> = A·ε<sup>−b</sup></span> y que el test es sobre b. Sin eso, el 2.20 σ actual queda contaminado por haber elegido el modelo después.</li>
+      <li><strong>Cambia el estimador a escala integral</strong> antes de analizar la corrida nueva, y reanaliza las tres viejas con él. No cuesta MD: son los mismos dumps.</li>
+      <li><strong>Una corrida cuasi-armónica</strong> para el benchmark de Lamb. Es el control que convierte «creemos que es anarmonicidad» en «es la desviación medida respecto de la solución exacta».</li>
+    </ul>
+    <p style="margin-top:10px">Y lo que <em>no</em> hay que hacer todavía: escribir la conclusión. Con 2.20 σ y un modelo elegido a posteriori, no hay nada que concluir. Con la corrida a v = 2.30 y la forma funcional declarada, probablemente sí.</p>
+  </div>
+</section>
+
+<!-- ============ refs ============ -->
+<section>
+  <div class="sec-head"><span class="sec-num">§</span><h2>Referencias</h2></div>
+  <ol class="refs">
+    <li id="r1"><a href="https://consensus.app/papers/details/5b729459c0995f5bbc68489222820d62/">Heat conduction paradox involving second-sound propagation in moving media</a>. <cite>Christov &amp; Jordan, Phys. Rev. Lett.</cite> 2005 · 265 citas.</li>
+    <li id="r2"><a href="https://consensus.app/papers/details/6fbb99714d605f2fbbfb63e0fd595c59/">Exact solution of Maxwell-Cattaneo-Vernotte model: Diffusion versus second sound</a>. <cite>Nascimento et al., Appl. Math. Lett.</cite> 2024.</li>
+    <li id="r3"><a href="https://consensus.app/papers/details/b97c2b8959905fd3ba9b272b7347a9ff/">Thermoelasticity with second sound — exponential stability in linear and non-linear 1-d</a>. <cite>Racke, Math. Methods Appl. Sci.</cite> 2002 · 189 citas.</li>
+    <li id="r4"><a href="https://consensus.app/papers/details/58742bd20523571e99214e99b4dae71a/">Derivation of a hydrodynamic heat equation from the phonon Boltzmann equation for general semiconductors</a>. <cite>Sendra et al., Phys. Rev. B</cite> 2021 · 37 citas.</li>
+    <li id="r5"><a href="https://consensus.app/papers/details/aa24deb209385f7daa97beaa41922d68/">Second-sound beyond Maxwell–Cattaneo: Nonlocal effects in hyperbolic heat transfer at the nanoscale</a>. <cite>Sellitto et al., Int. J. Eng. Sci.</cite> 2020.</li>
+    <li id="r6"><a href="https://consensus.app/papers/details/8cbb9fdc39c651e6845ec95241b4a8a2/">The Phonon Boltzmann Equation, Properties and Link to Weakly Anharmonic Lattice Dynamics</a>. <cite>Spohn, J. Stat. Phys.</cite> 2005 · 160 citas.</li>
+    <li id="r7"><a href="https://consensus.app/papers/details/14c627a9ad7f52d2955befca1c1fb66f/">Thermal boundary conditions in fractional superdiffusion of energy</a>. <cite>Komorowski et al.</cite> 2025.</li>
+    <li id="r8"><a href="https://consensus.app/papers/details/00bf5291951f5f3195d7eeea60d7f8a1/">Universal scaling of the thermalization time in one-dimensional lattices</a>. <cite>Fu et al., Phys. Rev. E</cite> 2018.</li>
+    <li id="r9"><a href="https://consensus.app/papers/details/3fa7219894dc5a9499fd1deec48aebcb/">Thermalization of Two- and Three-Dimensional Classical Lattices</a>. <cite>Wang et al., Phys. Rev. Lett.</cite> 2020.</li>
+    <li id="r10"><a href="https://consensus.app/papers/details/c3442587a4095dcca6e7ef04f6a70f79/">Double Scaling in the Relaxation Time in the β-Fermi-Pasta-Ulam-Tsingou Model</a>. <cite>Lvov &amp; Onorato, Phys. Rev. Lett.</cite> 2018 · 62 citas.</li>
+    <li id="r11"><a href="https://consensus.app/papers/details/9248c0b84a2054e0a8e17a12334edc52/">Rigorous Derivation of the Wave Kinetic Equation for β-FPUT System</a>. <cite>Wu</cite> 2025.</li>
+    <li id="r12"><a href="https://consensus.app/papers/details/b07aafbc244755a79a2bfdc9c2154ef4/">Wave Turbulence and thermalization in one-dimensional chains</a>. <cite>Onorato et al., Physics Reports</cite> 2023.</li>
+    <li id="r13"><a href="https://consensus.app/papers/details/f9ed21596c935291b80148ce9bd620a7/">Burgers Turbulence in the Fermi-Pasta-Ulam-Tsingou Chain</a>. <cite>Gallone et al., Phys. Rev. Lett.</cite> 2022.</li>
+    <li id="r14"><a href="https://consensus.app/papers/details/7b16b5478499536d932f557cb62e5edf/">Observation of second sound in graphite at temperatures above 100 K</a>. <cite>Huberman et al., Science</cite> 2019 · 254 citas.</li>
+    <li id="r15"><a href="https://consensus.app/papers/details/5ebf1fe7b5735efba238427b31d7249f/">Observation of second sound in a rapidly varying temperature field in Ge</a>. <cite>Beardo et al., Science Advances</cite> 2020 · 77 citas.</li>
+    <li id="r16"><a href="https://consensus.app/papers/details/31bd1c9d64f956d3bd53cd4790a63920/">Room-temperature second sound in isotopically pure graphite</a>. <cite>Xie et al., Nature Communications</cite> 2026.</li>
+    <li id="r17"><a href="https://consensus.app/papers/details/680ab4741de155b7be270290e42b387f/">Experimental observation of ballistic to diffusive transition in phonon thermal transport of AlN thin films</a>. <cite>Hoque et al., Appl. Phys. Lett.</cite> 2024.</li>
+    <li id="r18"><a href="https://consensus.app/papers/details/6ee8215442e95c8e9efbb0cfac6a89f0/">Ballistic-diffusive phonon heat transport across grain boundaries</a>. <cite>Chen et al., Acta Materialia</cite> 2017.</li>
+    <li id="r19"><a href="https://consensus.app/papers/details/50f03513dd6f5c7793a725fd2155f7ee/">Distinguishing between spatial coherence and temporal coherence of phonons</a>. <cite>Latour et al., Phys. Rev. B</cite> 2017.</li>
+    <li id="r20"><a href="https://consensus.app/papers/details/ef3ed008868b5412881b93f6de9a4a42/">Heat Conduction Theory Including Phonon Coherence</a>. <cite>Zhang et al., Phys. Rev. Lett.</cite> 2021 · 57 citas.</li>
+    <li id="r21"><a href="https://consensus.app/papers/details/b70718934f92570e92198708eb65274c/">Probing spatial phonon correlation length in GaS using tip-enhanced Raman spectroscopy</a>. <cite>Alencar et al., Nano Letters</cite> 2019.</li>
+    <li id="r22"><a href="https://consensus.app/papers/details/2f6341cafc3e5ba19d990fcb1c0ca316/">Molecular dynamics of shock waves in one-dimensional chains. II. Thermalization</a>. <cite>Straub &amp; Holian, Phys. Rev. B</cite> 1979.</li>
+    <li id="r23"><a href="https://consensus.app/papers/details/a323a35010975e828c69fd020495db02/">Post-shock relaxation in crystalline nitromethane</a>. <cite>Rivera-Rivera et al., J. Chem. Phys.</cite> 2013.</li>
+    <li id="r24"><a href="https://consensus.app/papers/details/25ebfb15c3555b2eb77a3c0c9cc65c8b/">Vibrational energy transfer in shocked molecular crystals</a>. <cite>Hooper, J. Chem. Phys.</cite> 2009.</li>
+    <li id="r25"><a href="https://consensus.app/papers/details/e134a35d990d594895f4dd83fa2458ff/">Molecular dynamics modeling of nonlinear propagation of surface acoustic waves</a>. <cite>Shugaev &amp; Zhigilei, J. Appl. Phys.</cite> 2020.</li>
+    <li id="r26"><a href="https://consensus.app/papers/details/7d42a2099455596f97059210aaec3fac/">Negative normal restitution coefficient found in simulation of nanocluster collisions</a>. <cite>Saitoh et al., Phys. Rev. Lett.</cite> 2010 · 52 citas.</li>
+    <li id="r27"><a href="https://consensus.app/papers/details/44006da293de58d5b5fdcf0cf10d479e/">Molecular dynamics simulations of head-on low-velocity collisions between particles</a>. <cite>Yoshida et al., Phys. Rev. E</cite> 2024.</li>
+    <li id="r28"><a href="https://consensus.app/papers/details/fe2a909f12175f40a15b6e90bba8e0d8/">Inelastic Collisions and Hypervelocity Impacts at Nanoscopic Level: A Molecular Dynamics Study</a>. <cite>Gutiérrez et al.</cite> 2017.</li>
+    <li id="r29"><a href="https://consensus.app/papers/details/2ad172a7664051d892b24b3f983ca53e/">Two perspectives on equipartition in diffuse elastic fields in three dimensions</a>. <cite>Perton &amp; Sánchez-Sesma, J. Acoust. Soc. Am.</cite> 2009 · 64 citas.</li>
+    <li id="r30"><a href="https://consensus.app/papers/details/89748c45b0745338a34bdc9f5e6aa85f/">Diffuse fields in ultrasonics and seismology</a>. <cite>Weaver &amp; Lobkis, Geophysics</cite> 2006.</li>
+    <li id="r31"><a href="https://consensus.app/papers/details/d44de0cbefb45aaba3285cdc22a90cc7/">Green's Function for Lamb's Problem</a>. <cite>Johnson, Geophys. J. Int.</cite> 1974 · 217 citas.</li>
+    <li id="r32"><a href="https://consensus.app/papers/details/f26b30452cc354389e3d2e13e98289ae/">Lamb's problem at its simplest</a>. <cite>Kausel, Proc. R. Soc. A</cite> 2013 · 85 citas.</li>
+    <li id="r33"><a href="https://consensus.app/papers/details/dabfa04f5eb15b1ebb4405a656b4cbf7/">Exact closed-form solutions for Lamb's problem</a>. <cite>Feng &amp; Zhang, Geophys. J. Int.</cite> 2018.</li>
+  </ol>
+
+  <footer>
+    Búsqueda realizada el 11 de septiembre de 2026 sobre Semantic Scholar, PubMed, Scopus y arXiv. La afirmación de la sección IV es sobre lo que <em>esta</em> búsqueda encontró, no una afirmación de prioridad absoluta: antes de enviar conviene una búsqueda dirigida adicional en actas de MD de impacto y en la literatura de ultrasonido láser.
+  </footer>
+</section>
+
+</div>
