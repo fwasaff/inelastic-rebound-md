@@ -28,6 +28,19 @@ Lo que decide:
   * xi_frente >> xi_estela           -> es H1, y el ritmo al que xi cae detras
                                         del frente es tau_th.
 
+AVISO (2026-09-11) — xi_de() tiene dos modos de fallo conocidos, y cualquier
+ajuste posterior sobre XI_X debe tratarlos (ver scripts/ajustar_tau_th_censurado.py):
+
+  1. CENSURA. xi_de() devuelve el primer cruce de C(d) por 1/e, y el primer bin
+     con >= min_pares pares esta en ~1.125 sigma. Cuando la correlacion ya murio
+     entre vecinos devuelve 1.125 EXACTO, repetidamente. Esos puntos significan
+     "xi <= 1.125", no "xi = 1.125". Ajustar minimos cuadrados sobre ellos sesga
+     cualquier tau hacia arriba. (Es la razon del comentario de mas abajo, en el
+     bloque de CONTROL, de que aqui NO se ajusta una exponencial.)
+  2. OUTLIERS DE CRUCE. Si C(d) ondula por encima de 1/e en los primeros bins,
+     el "primer cruce" salta a un bin lejano (visto: 8.78 sigma entre dos valores
+     de 2.1). Un solo punto asi domina la varianza de la serie.
+
 Uso:
     python3 scripts/medir_coherencia_frente_estela.py \\
         --traj data/outputs/activo/ondas_N79_profunda_h28.15/traj.lammpstrj \\
