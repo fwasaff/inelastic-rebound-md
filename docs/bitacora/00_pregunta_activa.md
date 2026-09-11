@@ -3,9 +3,10 @@
 > Este archivo tiene UNA pregunta. Si hay dos, una de las dos es un desvío.
 > Se actualiza cuando la pregunta se responde o cuando Gonzalo cambia el rumbo.
 
-**Última actualización:** 2026-08-09 (P1–P5 ejecutados. η cerrado por medición.
-χ medido y **no converge**. La restricción que manda resultó ser la PROFUNDIDAD
-de la losa, no el tamaño lateral)
+**Última actualización:** 2026-09-11 (τ_th ajustado por fin, con controles.
+Pendiente τ_th(v) = −0.53 ± 0.69 → dirección de H1 pero NO significativa.
+**Potencia del test = 28 %**: el resultado plano no es evidencia de H0, es falta
+de resolución. Cuello de botella identificado: el punto de v = 1.14.)
 
 ---
 
@@ -49,6 +50,44 @@ Candidato vivo: **C_amp(d) = Σ(v_i·v_j)/Σ(|v_i||v_j|)**, que pesa por amplitu
 sigue acotada en [−1,1] (Cauchy-Schwarz término a término). Es el único
 estimador que ha sobrevivido a su propia objeción. Con él, en esta corrida:
 **ξ = 2.12 σ** (~2 vecinos), C ≈ 0 más allá de 4 σ, y plano en el tiempo.
+
+## Estado — 2026-09-11
+
+**El discriminador está a un comando de distancia, y ese comando no se ha
+corrido.**
+
+Las tres velocidades existen desde el 2026-08-12/13 (batch `_zfull`, 22 GB,
+5 h 37 min de cómputo), y las tres están analizadas. Nada de esto estaba en la
+bitácora hasta hoy.
+
+| corrida | v_imp [σ/τ] | ξ al pasar el frente | ξ_estela | semivida (a ojo) | eco de fondo vuelve |
+|---|---|---|---|---|---|
+| `ondas_N79_profunda_h28.15_zfull` | **1.140** | 2.38 σ | 1.65 σ | ~2.0–2.5 τ | 11.20 τ |
+| `ondas_N79_profunda_h56.93_zfull` | **1.672** | 4.14 σ | 1.53 σ | ~2.0–2.5 τ | 14.00 τ |
+| `ondas_N79_profunda_h79.03_zfull` | **1.986** | 3.97 σ | 1.39 σ | ~2.0–2.5 τ | 10.50 τ |
+
+(v_imp = max|Vcmz| antes del contacto, leída de `bounce.dat`. Rango en v: ×1.74.
+Piso común 1.12 σ = primer vecino 1.10 σ en las tres. Logs:
+`data/outputs/activo/coherencia_frente_estela_0953.log` y
+`data/outputs/activo/eco_fondo_zfull_0712.log`.)
+
+**Objeción 9 — CERRADA por medición el 2026-08-13.** La losa profunda (Nz=40,
+57.3 σ móviles) da una ventana limpia de 10.5–14.0 τ contra un forzamiento de
+3.2 τ. La condición que era imposible ya no lo es, y lo está en las tres
+alturas, no en una.
+
+**Lo que se puede decir hoy y lo que no.** ξ_0 — la coherencia con la que nace
+el frente — **sí** depende de v (2.38 → 4.14 → 3.97 σ). La semivida de la caída
+**no parece** depender de v. Pero está leída a ojo sobre bins de 0.5 τ, y el
+efecto que H1 predice sobre este rango de v es del mismo orden que ese bin. **No
+es una medición de τ_th(v); es una lectura que no puede distinguir H1 de H0.**
+
+`scripts/ajustar_tau_th.py` (escrito el 13-ago, commiteado el 31-ago en 7ad33b8)
+hace el ajuste real sobre los `.npz` que ya existen, y además imprime
+pendiente/error de τ_th(v) con el criterio |pendiente/σ| < 2 ⇒ no distinguible
+de cero. **Nunca se ejecutó:** no hay ninguna salida suya en el árbol.
+
+---
 
 ## Estado — 2026-08-09
 
@@ -126,6 +165,28 @@ pregunta de Gonzalo**: la ventana no es válida (forzamiento activo, eco del
 fondo a 1.8 τ, frente sin separarse de la fuente). Es una medición del campo
 cercano de una fuente todavía encendida.
 
+**Objeción 10 — ABIERTA. Resolución temporal.** El dump de las corridas `_zfull`
+es cada **0.25 τ** y la caída dura ~2 τ: son ~8 puntos por decaimiento, y el
+colapso multi-anillo los agrupa en bins de 0.5 τ con n=6. La propia sesión del
+2026-08-10 ya había pedido 0.1 τ "para el sweep" y las corridas se hicieron a
+0.25. Si el ajuste devuelve τ_th sin diferencia entre las tres, hay que saber
+antes si esta resolución podría resolverla: no vale concluir H0 con un
+instrumento que no ve el efecto.
+
+**Objeción 11 — ABIERTA. Contaminación lateral al final de la ventana.** En las
+tres corridas r_frente se satura en **61.8 σ** (semiancho de la caja) a partir de
+t−t_imp ≈ 8.75 τ, y ahí ξ_frente sube (h56.93: 4.69 → 5.20) antes de caer. Esos
+frames son frente reflejado, no frente. Hay que verificar que el ajuste los
+excluye o que su exclusión no mueve τ_th.
+
+**Objeción 12 — ABIERTA. Las tres no se analizaron sobre la misma ventana.**
+tmax fue 10 / 13 / 10 τ para h28.15 / h56.93 / h79.03, y el eco vuelve a 11.2 /
+14.0 / 10.5 τ. La corrida más rápida es la de ventana más corta. Si τ_th
+resultara decrecer con v, **la ventana también decrece con v**: es la primera
+forma en que el resultado que confirma H1 podría ser artefacto. La segunda es la
+objeción 11. Ambas se descartan hoy, sin cómputo nuevo, re-ajustando las tres
+sobre una ventana común (edad ≤ 6 τ, que es donde hay datos en las tres).
+
 **Objeción 7 — ABIERTA. χ no tiene plateau.** Factor 4.4 entre ℓ = 1.55 y
 6.20 σ. Sin una ℓ con n ≫ 1 y a la vez ℓ ≪ λ, χ no es reportable. Agravante: λ
 no está medida — C(d) no resuelve ninguna onda periódica.
@@ -140,45 +201,32 @@ fondo.
 
 ## Lo siguiente
 
-**La corrida nueva.** `ondas_N79_libre` está exprimida: con un observable que
-sobrevive a sus objeciones (C_amp) y una ventana que no sirve, no queda nada más
-que sacarle sin cómputo nuevo. Las tres objeciones que bloqueaban el análisis
-(4, 5, 8) están cerradas; la que queda es la 9, que es de geometría.
+**Un solo paso, y es post-proceso de datos que ya están en el disco:**
 
-**Y ahora sí se sabe qué volcar**, que era la decisión irreversible que faltaba:
-velocidades por átomo de las **capas superiores**, en un radio que **siga al
-frente** — no en un anillo fijo. Las dos lecciones de esta ronda (P1: el anillo
-va sobre el frente medido, no sobre c·t; objeción 8: hay que pesar por amplitud)
-apuntan a lo mismo.
+```bash
+python3 scripts/ajustar_tau_th.py | tee /tmp/tau_th_$(date +%Y%m%d).log
+```
 
-**Predicción que la corrida nueva tiene que discriminar:** si en una ventana
-limpia ξ_amp sigue valiendo ~2 σ en el frente, no hay frente coherente y H1 cae.
-Si ξ_amp crece hasta ~λ/2 en el frente y decae hacia ~2 σ en la estela, es H1, y
-el ritmo de esa caída es τ_th. El discriminador final sigue siendo **τ_th(v)**,
-o sea tres velocidades.
+Tarda segundos, no toca las trayectorias (lee los tres
+`fig_coherencia_frente_estela.npz`) y devuelve exactamente el discriminador:
+τ_th por altura con su error, y la pendiente de τ_th(v) con su propio error.
 
-### La corrida nueva, con las cotas ya medidas
+**Qué hacer con el número, antes de creérselo:**
 
-- **Profundidad, que es lo que manda.** ~15 σ limpios + **esponja de fondo de
-  ≥ 30 σ** (criterio: espesor ≥ λ_L = 17.4 σ). Total ≈ 45 σ, contra los 4.65 σ
-  actuales.
-- **Lateral.** Para 10 τ de ventana limpia hace falta r_limpio ≥ c_R·T = 46 σ,
-  más 40 σ de esponja → semiancho 86 σ, **L ≈ 172 σ**.
-- **γ_max ≈ 1–3, NO 8.** Con rampa cuadrática la profundidad óptica de ida y
-  vuelta es 2γ_max W/(3c): con γ_max=3, W=40 σ da e⁻⁹·⁷ en amplitud, y hasta
-  γ_max=1 da R_E ~ 10⁻³. Conviene equivocarse por abajo: γ alto no absorbe más
-  y sí empina el gradiente de impedancia.
-- **≥ 15 sub-anillos**, no 5: cada escalón discreto es un salto de impedancia.
-- **`units box` explícito en toda región** (ya corregido, con guardia en el log).
-- **dt_dump < 0.095 τ** (Nyquist sobre ω_Debye = 33.1). Usar 0.025 τ.
-- **Coste de cómputo: ~20 min** (1.4 M átomos, ~4000 pasos, a los 4.74 M
-  atom-steps/s medidos en el log de esponja_v2). No es el problema.
-- **El problema es el dump: 48 GB** si se vuelca todo cada 0.025 τ. Hay que
-  volcar sólo un grupo (capas superiores + r < 60 σ) → ~4 GB. Decidir el grupo
-  ANTES de lanzar.
-- **Criterio de aceptación: R_lateral < 0.01 medido** con
-  `scripts/medir_reflexion_borde.py`, no supuesto.
-- Soltar la bola desde cerca: los 46.7 τ de caída libre son 2.1 GB de dump inútil.
+1. Si |pendiente/σ| < 2 → no se distingue de cero → **H0 sobrevive**, pero sólo
+   si antes se contesta la objeción 10: ¿un cambio de ×1.74 en τ_th sería
+   visible con 8 puntos a 0.25 τ? Se responde sin cómputo nuevo, submuestreando.
+2. Si la pendiente es negativa y significativa → **H1**, y entonces hay que
+   descartar las objeciones 11 y 12 antes de llamarlo resultado: re-ajustar las
+   tres sobre edad ≤ 6 τ y con los frames de r_f = 61.8 σ excluidos. Si la
+   pendiente sobrevive a eso, es un resultado.
+3. El resultado, sea cual sea, entra en `sesiones/` el mismo día. Los 29 días
+   entre la medición del 13-ago y su registro son la razón por la que hoy hubo
+   que reconstruir el estado desde los logs.
+
+**Lo que NO hay que hacer todavía:** más corridas. Hay 22 GB de las tres
+velocidades sin exprimir y el discriminador no se ha calculado ni una vez.
+Cualquier altura nueva es cómputo antes de haber leído lo que ya se pagó.
 
 ## Lo que NO es la pregunta activa
 
@@ -189,3 +237,7 @@ o sea tres velocidades.
 - Canales de energía, N_c, f_ball, equipartición, sweep en N: terminado.
 - Material de reunión, videos, comparaciones con 2012: producto.
 - Fronteras GLE/PML exactas, SED completo, TTM: ver `ideas_aparcadas.md`.
+- Videos del corte transversal (`render_corte_transversal.py`, modos `ke`, `vz`,
+  `chi`, commits 81c22d5 y e54c4c2 del 10-ago): **producto**, y salieron el
+  mismo día que el resultado ξ frente/estela. Se retoman cuando haya
+  destinatario y fecha. Ver `ideas_aparcadas.md`.
