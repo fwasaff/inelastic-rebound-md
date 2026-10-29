@@ -125,6 +125,24 @@ unfix       f_fix_bot
 
 velocity    all set 0.0 0.0 0.0
 
+# --- Ruido térmico inicial opcional (réplicas independientes) ------------------
+# Sin esto el sistema es determinista: repetir una altura da la MISMA trayectoria.
+# T_ball>0 da a los átomos de la bola velocidades gaussianas (T_ball en unidades
+# LJ, semilla `seed`), con momento lineal y angular totales NULOS (no cambia v_imp
+# ni la orientación). `loop geom` hace el resultado independiente del número de
+# procesos MPI. Solo se perturba la BOLA por defecto: la superficie queda fría, de
+# modo que el ruido no contamina C_amp(d) medido sobre el campo de velocidades.
+# T_surf>0 (defecto 0) añade lo mismo a la superficie móvil, solo para controles.
+# Con T_ball=T_surf=0 el comportamiento es idéntico al de las corridas previas.
+variable    T_ball   index 0.0
+variable    T_surf   index 0.0
+variable    seed     index 12345
+if "${T_ball} > 0.0" then &
+    "velocity ball create ${T_ball} ${seed} mom yes rot yes dist gaussian loop geom"
+if "${T_surf} > 0.0" then &
+    "velocity mobile_surf create ${T_surf} $(v_seed+1) mom yes rot yes dist gaussian loop geom" &
+    "print 'RUIDO: T_ball=${T_ball} T_surf=${T_surf} seed=${seed}'"
+
 # El contador de pasos NO se reinicia solo tras `minimize`: las iteraciones de
 # minimización lo dejan avanzado, y en una cantidad que depende del tamaño del
 # sistema y de cuándo converge (medido: 180 pasos con Nz=6, 766 con Nz=40). Como

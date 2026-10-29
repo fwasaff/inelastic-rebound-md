@@ -156,6 +156,7 @@ print("Pasada 2/2: xi en el frente y en la estela ...")
 res = dict(t=[], r_f=[], xi_f=[], xi_e=[], n_f=[], n_e=[], C_f=[], C_e=[])
 for q in range(len(args.r_fijo)):
     res[f"xi_x{q}"] = []
+    res[f"C_x{q}"] = []      # 2026-10-12: C(d) de los anillos fijos, para xi integral
 
 for j, fr in enumerate(ld.iter_frames(args.traj,
                                       ("type", "x", "y", "z", "vx", "vy", "vz", "ke"))):
@@ -213,6 +214,7 @@ for j, fr in enumerate(ld.iter_frames(args.traj,
     res["xi_e"].append(fila["e"][0]); res["C_e"].append(fila["e"][1]); res["n_e"].append(fila["e"][2])
     for q in range(len(args.r_fijo)):
         res[f"xi_x{q}"].append(fila[f"x{q}"][0])
+        res[f"C_x{q}"].append(fila[f"x{q}"][1])
 
 t = np.array(res["t"]); r_f = np.array(res["r_f"])
 xi_f = np.array(res["xi_f"], dtype=float); xi_e = np.array(res["xi_e"], dtype=float)
@@ -303,6 +305,8 @@ npz = os.path.splitext(args.out)[0] + ".npz"
 np.savez(npz, t=t, r_f=r_f, xi_f=xi_f, xi_e=xi_e, XI_X=XI_X,
          r_fijo=np.array(args.r_fijo), pend=pend, inter=inter,
          n_f=n_f, n_e=n_e, d_mid=d_mid, a_red=a_red, t_imp=t_imp,
+         C_X=np.array([[x if np.ndim(x) else np.full(args.nd, np.nan) for x in res[f"C_x{q}"]]
+                       for q in range(len(args.r_fijo))]),
          C_f=np.array([x if np.ndim(x) else np.full(args.nd, np.nan) for x in res["C_f"]]),
          C_e=np.array([x if np.ndim(x) else np.full(args.nd, np.nan) for x in res["C_e"]]))
 print(f"Datos: {npz}")

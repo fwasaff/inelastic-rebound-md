@@ -1,0 +1,134 @@
+# Registro de decisiones científicas
+
+Registro **solo de adiciones**. Una decisión no se edita: se reemplaza con una
+entrada nueva que cite la anterior (`Reemplaza: D-xxx`). Cada entrada indica quién
+la propone, qué evidencia la motiva y si la autorizó el investigador.
+
+Formato: `D-nnn — fecha hora — título`. Estados: **propuesta** / **autorizada** /
+**rechazada** / **reemplazada**.
+
+---
+
+## D-001 — 2026-10-15 — Base de evidencia de partida
+
+- **Decisión:** la línea base de evidencia es la auditoría
+  `docs/auditoria/2026-10-15_auditoria_integral.md` (commit auditado `907396f`,
+  informe en `a5900ef`). Sus estados (CONFIRMADO / PROVISIONAL / …) son los vigentes
+  hasta que una etapa los cambie con evidencia registrada aquí.
+- **Propone:** Director (sesión Claude Code). **Estado:** propuesta.
+
+## D-002 — 2026-10-15 — Pregunta de trabajo provisional
+
+- **Decisión:** pregunta de trabajo: *tras normalizar por la escala temporal de la
+  fuente, ¿queda alguna dependencia de la pérdida de coherencia con la amplitud del
+  impacto que no explique la respuesta elástica lineal a una fuente de duración
+  variable?* Hipótesis H0 (fuente + respuesta lineal), H1 (dependencia residual con
+  la amplitud), H2 (artefacto del estimador, la ventana o la resolución).
+- **No reemplaza** a `docs/bitacora/00_pregunta_activa.md`; esa sustitución la
+  decide el investigador (ver D-005).
+- **Estado:** propuesta.
+
+## D-003 — 2026-10-15 11:18 -03 — Declaración previa de P1 (escrita ANTES de calcular τ_c con la fuerza)
+
+**Transparencia sobre lo ya visto.** En la auditoría del mismo día se calcularon
+duraciones a partir de **Uc** (energía de interacción, no fuerza): FWHM(Uc),
+(∫Uc)²/∫Uc² y la duración por encima del 1 %, con exponentes en ε de −0.43, −0.26 y
+−0.24. Esos números ya se conocen; lo que sigue no es ciego respecto de ellos. Las
+duraciones basadas en la **fuerza** no se han calculado todavía.
+
+1. **Fuerza de contacto reconstruida.** F_rec(t) = M·dV_cm,z/dt + M·g, con
+   M = 79, g = 0.026, derivada por diferencias centradas sobre `bounce.dat`
+   (Δt = 0.1 τ). Solo se usa si (a) en caída libre F_rec = 0 dentro del redondeo y
+   (b) coincide con la fuerza directa bola–superficie calculada desde el dump
+   (pares a menos de 2.5σ, F = 48/r¹³), a ±10 % del pico en los frames comunes.
+2. **Ventana de contacto W.** Intervalo conexo alrededor del máximo de F_rec con
+   F_rec > 1 % del máximo. Sensibilidad obligatoria: umbrales del 0.1 % y del 5 %, y
+   ventana fija [t_pico − 6, t_pico + 6] τ.
+3. **Duración principal τ_c:** (∫_W F dt)² / ∫_W F² dt, aplicable porque F ≥ 0 en
+   un contacto puramente repulsivo (c_ps = 0). Se reportan el mínimo de F_rec dentro
+   de W y la fracción de impulso negativo; si el impulso negativo supera el 2 % del
+   positivo, la definición se marca como dudosa. **Secundarias:** FWHM(F), J/F_max y
+   la longitud de W.
+4. **τ_th:** el existente, sin cambios: primer cruce (Tobit) e integral (piso de los
+   datos), tomados de los logs del proyecto. Las incertidumbres son las del bootstrap
+   por puntos (L=0) y por bloques (L=8).
+5. **Modelo:** ln(τ_th/τ_c) = c − b′·ln ε, con ε = v², mínimos cuadrados ponderados
+   por (σ_τ/τ)². La incertidumbre de τ_c se evalúa aparte, por sensibilidad.
+6. **Regla de lectura** (no de decisión física):
+   - |b′|/σ < 2 → «la dependencia de τ_th con ε es compatible con la de τ_c; no se
+     detecta dependencia residual con esta resolución». **No implica** linealidad.
+   - b′/σ ≥ 3 → «persiste una dependencia residual».
+   - En medio → no concluyente.
+   - Se reporta siempre el intervalo del 95 % de b′ (qué tamaño de efecto se puede
+     excluir).
+7. **Subconjuntos:** las 7 alturas (principal); bola sólida = {10, 17, 28.15, 56.93}
+   (fijado en la bitácora el 2026-10-12). Las alturas con bola degradada
+   {79.03, 109, 140} se describen por separado, sin ajuste propio (3 puntos).
+8. **Colapso:** ξ frente a edad/τ_c por altura; se cuantifica con el coeficiente de
+   variación de τ_th/τ_c frente al de τ_th. Inspección visual declarada como tal.
+9. **Lo que P1 no puede decidir (declarado de antemano):** con un solo diseño en v,
+   τ_c y ε varían juntos, de modo que cualquier cantidad ∝ ε^(−0.26) «explicaría» b
+   igual que τ_c. P1 compara exponentes y formas; no separa causa.
+
+- **Estado:** declarada por el analista; pendiente de revisión adversarial.
+
+## D-004 — 2026-10-15 — Ninguna MD nueva sin autorización
+
+- Ni LAMMPS ni réplicas ni el cálculo de constantes elásticas sin una autorización
+  explícita registrada aquí. **Estado:** vigente (instrucción del investigador).
+
+## D-005 — pendiente — Decisiones que requieren al investigador
+
+Ver la lista en `docs/research/roadmap.md` §6. Se registran aquí cuando se tomen.
+
+## D-006 — 2026-10-15 — Resultado de P1 tras la revisión adversarial
+
+- **Registro:** `revisor-critico` revisó P1 (informe §10). Se sostienen: F_rec como
+  fuerza promediada, b′ ≈ 0 (solo el primer cruce acota) y la colinealidad. Se
+  debilita el escalón t* ≈ τ_c (no es específico de τ_c). Las frases señaladas se
+  corrigieron en el informe.
+- **Propuesta del Director:** (i) no usar b > 0 como evidencia de H1; (ii) pasar a
+  P2 con el pulso sintético, la recta común del frente y otro umbral como pruebas
+  declaradas; (iii) diseñar el experimento de amplitud local fija (P1 §6) antes de
+  pedir MD.
+- **Desviación pendiente de aprobación:** D-003 1(b) (criterio puntual de la fuerza mal
+  planteado; se mantiene F_rec).
+- **Estado:** propuesta.
+
+## D-007 — 2026-10-15 16:48 −03 — Declaración previa de P2 (registro posterior)
+
+- **Registro:** la declaración previa de P2 se escribió antes de ejecutar los tests,
+  en un archivo aparte: `docs/research/2026-10-15_p2_declaracion_previa.md` (16:48).
+  Incluye la adenda 1 (17:10, post hoc, B6b) y la adenda 2 (18:00, aclaraciones tras la
+  revisión). Se registra aquí después, con la autorización del investigador (ver D-008).
+- **Estado:** registrada.
+
+## D-008 — 2026-10-15 20:15 −03 — Resultado de P2 y decisiones del investigador
+
+- **Informe:** `docs/auditoria/2026-10-15_p2_validacion_observables.md` (con la
+  revisión adversarial, §7).
+- **Resultado:** ξ₁ recupera la escala de C_amp en campos controlados, pero confunde
+  escala con fracción coherente; ξ_int lo dominan el modo axisimétrico largo y las
+  correlaciones con cambio de signo; un pulso sin decoherencia produce un «τ_th» que
+  crece con la duración de la fuente; el campo tras el pulso está estructurado (no es
+  ruido); b′ de P1 es sensible a la definición de la edad.
+- **Decisiones del investigador (mensaje del 2026-10-15):**
+  1. La desviación de la validación de V0 (P2 §5.1: criterio max|ΔC| < 10⁻⁴ incumplido
+     en 1 de ~210 parejas anillo–frame en h10, h17 y h140; |Δξ| ≤ 0.008) se **acepta con
+     observación**: la validación **no cumplió** su criterio original, y el criterio no
+     se cambia.
+  2. Se actualizan `evidence_matrix.md` (sección fechada, conservando la tabla
+     anterior) y este registro.
+  3. La docstring de `medir_coherencia_frente_estela.py` **no** se corrige todavía.
+     Diff inspeccionado: los cambios sin confirmar del investigador están en las
+     líneas 159, 217 y 308–309 (guardado de `C_X`); la docstring está en las 20–24. No
+     se solapan, pero la corrección espera autorización.
+  4. La línea ξ/τ_th se **reformula**: los resultados históricos se mantienen como
+     resultados del estimador original, y **se retira la interpretación de τ_th como
+     tiempo de termalización demostrado**. Siguiente prueba: el nulo de dilución (P2.1),
+     con predicciones fijadas antes.
+  5. El experimento de superficie lineal forzada y las parejas (N, v) se aplazan hasta
+     tener un observable que discrimine los mecanismos.
+- **Reemplaza en parte:** D-006 (ii) («recta común del frente y otro umbral como
+  pruebas declaradas»), ya ejecutado en P2.
+- **Estado:** autorizada (puntos 1, 2, 4 y 5); punto 3 pendiente.
