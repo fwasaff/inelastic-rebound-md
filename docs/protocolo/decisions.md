@@ -79,7 +79,7 @@ duraciones basadas en la **fuerza** no se han calculado todavía.
 
 ## D-005 — pendiente — Decisiones que requieren al investigador
 
-Ver la lista en `docs/research/roadmap.md` §6. Se registran aquí cuando se tomen.
+Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se tomen.
 
 ## D-006 — 2026-10-15 — Resultado de P1 tras la revisión adversarial
 
@@ -98,7 +98,7 @@ Ver la lista en `docs/research/roadmap.md` §6. Se registran aquí cuando se tom
 ## D-007 — 2026-10-15 16:48 −03 — Declaración previa de P2 (registro posterior)
 
 - **Registro:** la declaración previa de P2 se escribió antes de ejecutar los tests,
-  en un archivo aparte: `docs/research/2026-10-15_p2_declaracion_previa.md` (16:48).
+  en un archivo aparte: `docs/protocolo/2026-10-15_p2_declaracion_previa.md` (16:48).
   Incluye la adenda 1 (17:10, post hoc, B6b) y la adenda 2 (18:00, aclaraciones tras la
   revisión). Se registra aquí después, con la autorización del investigador (ver D-008).
 - **Estado:** registrada.

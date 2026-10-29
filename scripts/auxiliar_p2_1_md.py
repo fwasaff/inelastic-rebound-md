@@ -1,7 +1,7 @@
 """
 auxiliar_p2_1_md.py — SCRIPT AUXILIAR de P2.1 (2026-10-15). No forma parte de la cadena
 del proyecto. Aplica a las 7 corridas el subrogado de mezcla declarado en
-docs/research/2026-10-15_p2_1_declaracion_previa.md (§3), con las MISMAS funciones
+docs/protocolo/2026-10-15_p2_1_declaracion_previa.md (§3), con las MISMAS funciones
 subrogado()/clasificar() que se validaron en los sintéticos
 (scripts/auxiliar_p2_1_sinteticos.py), más los diagnósticos descriptivos R(t), w_eff y
 el reparto de la KE por componente.

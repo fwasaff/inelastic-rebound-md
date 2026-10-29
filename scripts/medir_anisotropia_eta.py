@@ -1,6 +1,6 @@
 """
 medir_anisotropia_eta.py — Mide eta(r,t), la anisotropía de velocidad local
-(Sec. 6 de docs/manuscrito/onda_vs_calor_fonones.tex):
+(Sec. 6 de docs/manuscritos/notas_teoricas/onda_vs_calor_fonones.tex):
 
     eta(r,t) = (<v_r^2> - <v_perp^2>) / (<v_r^2> + <v_perp^2>)
 

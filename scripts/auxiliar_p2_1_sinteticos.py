@@ -1,7 +1,7 @@
 """
 auxiliar_p2_1_sinteticos.py — SCRIPT AUXILIAR de P2.1 (2026-10-15). No forma parte de la
 cadena del proyecto. Diseño, predicciones y compuerta declarados ANTES en
-docs/research/2026-10-15_p2_1_declaracion_previa.md (§2, §4).
+docs/protocolo/2026-10-15_p2_1_declaracion_previa.md (§2, §4).
 
 Series temporales sintéticas en el anillo [15, 25] (posiciones reales de la capa
 superior, 40 frames cada 0.25 τ, 20 realizaciones por caso) para los mecanismos

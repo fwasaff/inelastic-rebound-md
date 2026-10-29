@@ -1,6 +1,6 @@
 """
 auxiliar_p2_1_sectores.py — SCRIPT AUXILIAR de P2.1 (2026-10-15). POST HOC: prueba
-declarada en la adenda 2 de docs/research/2026-10-15_p2_1_declaracion_previa.md
+declarada en la adenda 2 de docs/protocolo/2026-10-15_p2_1_declaracion_previa.md
 (objeciones O1/O2 de la revisión adversarial), escrita antes de ejecutar esto.
 
 Calibra el ruido de muestreo del residuo de forma R(t) (cono {K_pk, K̄_L}) por remuestreo

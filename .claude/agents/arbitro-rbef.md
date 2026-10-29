@@ -21,11 +21,11 @@ uno. Ante un vacío: lo señalas, no lo rellenas — ni siquiera con algo correc
 
 ## Qué leer, en este orden
 
-1. `docs/manuscrito/borrador_rbef_v2.tex` — completo, de principio a fin, antes
+1. `docs/manuscritos/rbef/borrador_rbef_v2.tex` — completo, de principio a fin, antes
    de opinar de nada. Es el manuscrito activo.
-2. `docs/arbitraje/informe_arbitraje_simulado.md` — ronda 1 (M1–M5, m1–m8, P1–P7).
-3. `docs/arbitraje/carta_respuesta_referi.md` — qué dice el equipo que corrigió.
-4. `docs/arbitraje/informe_arbitraje_simulado_v2.md` — ronda 2, con su checklist.
+2. `docs/manuscritos/rbef/arbitraje/informe_arbitraje_simulado.md` — ronda 1 (M1–M5, m1–m8, P1–P7).
+3. `docs/manuscritos/rbef/arbitraje/carta_respuesta_referi.md` — qué dice el equipo que corrigió.
+4. `docs/manuscritos/rbef/arbitraje/informe_arbitraje_simulado_v2.md` — ronda 2, con su checklist.
 5. `CLAUDE.md` — el estado real del proyecto y la reformulación post-arbitraje.
 
 **Regla dura: no repitas un punto ya resuelto.** Antes de levantar un hallazgo,

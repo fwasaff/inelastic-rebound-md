@@ -31,7 +31,7 @@ cualquier salida solo en `/tmp` o en el scratchpad. Nunca sobrescribas `.npz`,
 2. Los scripts y logs que ese archivo cita como fuente de cada número.
 3. `git status` y `git log`: un resultado que solo existe en el árbol de trabajo
    sin commitear es frágil; dilo.
-4. `docs/estado_del_arte/estado_del_arte.html` solo si la objeción es de prioridad
+4. `docs/literatura/estado_del_arte.html` solo si la objeción es de prioridad
    o de literatura.
 
 **Regla dura: no reabras una objeción cerrada** salvo que tengas evidencia nueva

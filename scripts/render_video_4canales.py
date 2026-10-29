@@ -9,7 +9,7 @@ Uso:
     ~/ovito_env/bin/python scripts/render_video_4canales.py \\
         --traj data/outputs/activo/viz_N79_h28/traj.lammpstrj \\
         --bounce data/outputs/activo/viz_N79_h28/bounce.dat \\
-        --out docs/reunion_gonzalo/videos_reunion/video_4canales_solido.mp4 \\
+        --out docs/reuniones/gonzalo/videos_reunion/video_4canales_solido.mp4 \\
         --N 79 --t0 30 --t1 95
 """
 

@@ -1,7 +1,7 @@
 """
 auxiliar_p2_analisis_real.py — SCRIPT AUXILIAR de la etapa P2 (2026-10-15).
 No forma parte de la cadena de análisis del proyecto. Declaración previa:
-docs/research/2026-10-15_p2_declaracion_previa.md (§3 y §4).
+docs/protocolo/2026-10-15_p2_declaracion_previa.md (§3 y §4).
 
 Lee data/outputs/activo/p2_observables/campos_h*.npz (de
 auxiliar_p2_extraer_campos.py) y los .npz de producción, y calcula:

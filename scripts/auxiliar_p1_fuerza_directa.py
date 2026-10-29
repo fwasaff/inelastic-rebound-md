@@ -3,7 +3,7 @@ auxiliar_p1_fuerza_directa.py — SCRIPT AUXILIAR de la etapa P1 (2026-10-15).
 No forma parte de la cadena de análisis del proyecto; solo valida la
 reconstrucción de la fuerza de contacto usada en P1
 (docs/auditoria/2026-10-15_p1_escala_fuente.md, declaración D-003 en
-docs/research/decisions.md).
+docs/protocolo/decisions.md).
 
 Qué hace (solo lectura de datos existentes):
   Para cada fotograma del dump en la ventana del contacto, calcula DIRECTAMENTE la

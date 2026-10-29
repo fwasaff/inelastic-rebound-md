@@ -2,10 +2,10 @@
 % presentacion_comparacion_2012.tex — Beamer: reproducción figura-por-figura
 % de Gutiérrez et al. (2012), Sección 4, y mejoras hechas sobre ella.
 % Para reunión con Gonzalo (julio 2026).
-% Compilar (desde docs/reunion_gonzalo/): pdflatex presentacion_comparacion_2012.tex
-% Fuentes: docs/manuscrito/comparacion_energias_2012.tex
-%          docs/manuscrito/comparacion_figuras_2012.tex
-%          docs/manuscrito/figuras_2012_original/ (imágenes extraídas del capítulo)
+% Compilar (desde docs/reuniones/gonzalo/): pdflatex presentacion_comparacion_2012.tex
+% Fuentes: docs/manuscritos/comparacion_2012/comparacion_energias_2012.tex
+%          docs/manuscritos/comparacion_2012/comparacion_figuras_2012.tex
+%          docs/manuscritos/comparacion_2012/figuras_2012_original/ (imágenes extraídas del capítulo)
 % =============================================================================
 \documentclass[11pt,aspectratio=169]{beamer}
 
@@ -140,11 +140,11 @@ reparto en ninguno de los dos instantes que definen la diferencia.
 \begin{columns}[T]
 \column{0.44\textwidth}
 \centering
-\includegraphics[width=0.46\textwidth]{../manuscrito/figuras_2012_original/fig5_montage.png}\\
+\includegraphics[width=0.46\textwidth]{../../manuscritos/comparacion_2012/figuras_2012_original/fig5_montage.png}\\
 \footnotesize Fig.~5 del capítulo ($h_0=11.03\,\sigma$)
 \column{0.52\textwidth}
 \centering
-\includegraphics[width=0.56\textwidth]{../figuras_rbef/fig_sequence.png}\\
+\includegraphics[width=0.56\textwidth]{../../manuscritos/rbef/figuras/fig_sequence.png}\\
 \footnotesize Nuestra reproducción: $h_0=28.15\,\sigma$, $N=79$ exacto
 (\texttt{in.bounce\_cluster})
 \end{columns}
@@ -163,11 +163,11 @@ $31\%+31\%+6\%+32\%=100\%$.
 \begin{columns}[T]
 \column{0.42\textwidth}
 \centering
-\includegraphics[width=0.6\textwidth]{../manuscrito/figuras_2012_original/fig7_final.png}\\
+\includegraphics[width=0.6\textwidth]{../../manuscritos/comparacion_2012/figuras_2012_original/fig7_final.png}\\
 \footnotesize Fig.~7 del capítulo (hasta el 4\textsuperscript{to} rebote)
 \column{0.54\textwidth}
 \centering
-\includegraphics[width=0.7\textwidth]{../../data/outputs/terminado/reprod_2012/fig_R1_alturas.pdf}\\
+\includegraphics[width=0.7\textwidth]{../../../data/outputs/terminado/reprod_2012/fig_R1_alturas.pdf}\\
 \footnotesize Nuestra reproducción (hasta el 25\textsuperscript{to} rebote)
 \end{columns}
 \begin{alertblock}{\small Hallazgo concreto revisando los logs}
@@ -201,13 +201,13 @@ esférico no fija $N$, depende de dónde cae el centro respecto de la red FCC.
 \begin{columns}[T]
 \column{0.5\textwidth}
 \centering
-\includegraphics[width=0.32\textwidth]{../manuscrito/figuras_2012_original/fig8_final_000.png}%
-\includegraphics[width=0.32\textwidth]{../manuscrito/figuras_2012_original/fig8_final_002.png}%
-\includegraphics[width=0.32\textwidth]{../manuscrito/figuras_2012_original/fig8_final_005.png}\\
+\includegraphics[width=0.32\textwidth]{../../manuscritos/comparacion_2012/figuras_2012_original/fig8_final_000.png}%
+\includegraphics[width=0.32\textwidth]{../../manuscritos/comparacion_2012/figuras_2012_original/fig8_final_002.png}%
+\includegraphics[width=0.32\textwidth]{../../manuscritos/comparacion_2012/figuras_2012_original/fig8_final_005.png}\\
 \footnotesize Fig.~8 del capítulo: $h_0=11.03,\,28.15,\,79.53\,\sigma$
 \column{0.48\textwidth}
 \centering
-\includegraphics[width=\textwidth]{../../data/outputs/terminado/reprod_2012/fig_gr_ball.pdf}\\
+\includegraphics[width=\textwidth]{../../../data/outputs/terminado/reprod_2012/fig_gr_ball.pdf}\\
 \footnotesize Nuestra reproducción, mismas tres alturas
 \end{columns}
 \medskip
@@ -232,11 +232,11 @@ de MD independientes --- validación cruzada fuerte del resultado físico.
 \begin{columns}[T]
 \column{0.48\textwidth}
 \centering
-\includegraphics[width=0.78\textwidth]{../manuscrito/figuras_2012_original/fig9_final.png}\\
+\includegraphics[width=0.78\textwidth]{../../manuscritos/comparacion_2012/figuras_2012_original/fig9_final.png}\\
 \footnotesize Fig.~9 del capítulo, $h_0=11.03\,\sigma$ (eje en $\Delta t$)
 \column{0.48\textwidth}
 \centering
-\includegraphics[width=0.78\textwidth]{../../data/outputs/terminado/reprod_2012/fig_R2_energia_h0_11.03.pdf}\\
+\includegraphics[width=0.78\textwidth]{../../../data/outputs/terminado/reprod_2012/fig_R2_energia_h0_11.03.pdf}\\
 \footnotesize Nuestra reproducción (eje ya convertido a $\tau$)
 \end{columns}
 \footnotesize Mismos picos de $K_B$ con mínimos en $K_B=0$, y el mismo
@@ -321,7 +321,7 @@ rebotes --- la razón medida detrás de agregar ese ajuste (documentado en
 \begin{columns}[T]
 \column{0.56\textwidth}
 \centering
-\includegraphics[width=0.92\textwidth]{../figuras_rbef/fig_Nc_escalas.pdf}
+\includegraphics[width=0.92\textwidth]{../../manuscritos/rbef/figuras/fig_Nc_escalas.pdf}
 \column{0.42\textwidth}
 \footnotesize Medido en el dump ($v_{\rm imp}\approx1.47$):
 \medskip
@@ -354,7 +354,7 @@ FCC completas y de todo el barrido en $N$ que sigue.
 \end{block}
 \medskip
 \centering\small Notas completas:
-\texttt{docs/manuscrito/comparacion\_energias\_2012.tex} y
+\texttt{docs/manuscritos/comparacion\_2012/comparacion\_energias\_2012.tex} y
 \texttt{comparacion\_figuras\_2012.tex}.
 \end{frame}
 

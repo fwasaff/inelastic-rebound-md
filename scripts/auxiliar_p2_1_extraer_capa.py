@@ -1,6 +1,6 @@
 """
 auxiliar_p2_1_extraer_capa.py — SCRIPT AUXILIAR de P2.1 (2026-10-15). No forma parte de
-la cadena del proyecto. Declaración: docs/research/2026-10-15_p2_1_declaracion_previa.md.
+la cadena del proyecto. Declaración: docs/protocolo/2026-10-15_p2_1_declaracion_previa.md.
 
 Una pasada (solo lectura) por la trayectoria de una corrida profunda. Guarda la capa
 superior completa (tipo 1, z > z_top − 0.5, como producción) de los frames con

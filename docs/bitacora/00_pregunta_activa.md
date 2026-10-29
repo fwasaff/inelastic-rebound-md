@@ -431,7 +431,7 @@ elegida a posteriori.** Se ajustó primero una recta (−1.88 σ) y después una
 de potencias (−2.20 σ). La ley de potencias es la que predice la teoría de
 termalización en redes no lineales (T_eq ∝ ε^−(n−2); Fu 2018 PRE, Wang 2020
 PRL), así que la elección es defendible — pero sólo si se declara ANTES de la
-próxima corrida. Ver `docs/estado_del_arte/`.
+próxima corrida. Ver `docs/literatura/`.
 
 **Objeción 16 — ABIERTA. A v = 2.30 la bola ya no es sólida.** El registro dice
 que la bola se funde en v ≈ 2. La corrida que más potencia aporta está en el
@@ -571,7 +571,7 @@ y 1.99, no en 2.3; con bola sólida el integral da 1–2 σ).
 
 ### Estado del arte — hecho el 2026-09-11
 
-`docs/estado_del_arte/estado_del_arte.html` (33 referencias). Lo que importa
+`docs/literatura/estado_del_arte.html` (33 referencias). Lo que importa
 para el plan de arriba:
 
 - τ_th **es** el tiempo de relajación de Cattaneo: el coeficiente que decide si

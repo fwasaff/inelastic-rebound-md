@@ -26,7 +26,7 @@ nanocúmulo Lennard-Jones sobre una superficie FCC bajo gravedad constante.
 El canal potencial α_VB ≈ α_TB (virial de sólido casi armónico; el exceso
 α_VB − α_TB crece con v y es la parte genuinamente anarmónica).
 
-**REFORMULACIÓN tras arbitraje simulado (2026-07-03, ver docs/arbitraje/carta_respuesta_referi.md):**
+**REFORMULACIÓN tras arbitraje simulado (2026-07-03, ver docs/manuscritos/rbef/arbitraje/carta_respuesta_referi.md):**
 La equipartición se aplica a la energía DISIPADA, no a E₀. Cantidad correcta:
 
 ```
@@ -38,7 +38,7 @@ con N_c^ef ≈ 25 ± 8 CONSTANTE (no ≈290, no =N). Consecuencia: f_ball → 1
 N_c^ef≈25 << N_c^geom≈45-90 << N_c^part≈300-410 (la superficie es un
 reservorio ancho pero casi elástico). El viejo N_c≈290 coincidía por
 accidente con N_c^part. La bola es sólida para v≲1.7 y se funde en v≈2.
-Manuscrito revisado: docs/manuscrito/borrador_rbef_v2.tex.
+Manuscrito revisado: docs/manuscritos/rbef/borrador_rbef_v2.tex.
 
 **Nota sobre N:** Los shells FCC completos centrados en un sitio de red son
 N=13, 55, 79, 87, ... El shell completo N=79 (r < 2.45σ) es el cluster
@@ -61,38 +61,27 @@ git fetch origin && git status
 
 ## Estructura del repositorio
 
+Mapa completo y cómo navegarlo: `docs/README.md`. Equivalencias de rutas
+antiguas: `docs/MAPA_RUTAS.md`.
+
 ```
 inelastic-rebound-md/
-├── CLAUDE.md                           ← este archivo
-├── lammps/
-│   ├── in.bounce_reprod                ← reproducción 2012 (create_atoms, N variable)
-│   ├── in.bounce_cluster               ← versión mejorada: cluster fijo pre-minimizado
-│   ├── in.minimize_cluster             ← minimiza un cluster en vacío
-│   └── clusters/                       ← geometrías de bola pre-minimizadas
-│       ├── cluster_N1_min.dat          (1 átomo)
-│       ├── cluster_N2_min.dat          (2 átomos)
-│       ├── cluster_N7_min.dat          (7 átomos)
-│       ├── cluster_N13_min.dat         (13 átomos)
-│       ├── cluster_N55_min.dat         (55 átomos)
-│       └── cluster_N79_min.dat         (79 átomos — cluster canónico, shell FCC completo)
-├── scripts/
-│   ├── gen_tabla_repulsiva.py          ← genera tabla LJ repulsiva (c=0)
-│   ├── gen_cluster_init.py             ← genera geometría FCC inicial de un cluster
-│   ├── run_reprod.sh                   ← corre las 6 alturas del paper 2012
-│   ├── analizar_reprod.py              ← extrae rebotes, alturas, COR
-│   ├── analizar_reprod_fisica.py       ← partición energética (4 figuras)
-│   └── analizar_gr.py                  ← función de distribución g(r) de la bola
-├── docs/
-│   ├── manuscrito/
-│   │   ├── borrador_rbef_v2.tex        ← manuscrito ACTIVO (RBEF, post-arbitraje)
-│   │   ├── einstein_approach.tex       ← nota teórica complementaria
-│   │   └── historico/                  ← borradores previos (rbef, rbf, rbf_en, rebotes_gravedad)
-│   ├── arbitraje/                      ← informes de arbitraje simulado + carta de respuesta
-│   ├── reunion_gonzalo/                ← material de reuniones (presentación, guiones, videos)
-│   └── figuras_rbef/                   ← figuras compartidas entre manuscrito/ y reunion_gonzalo/
-└── data/
-    └── outputs/
-        └── reprod_2012/                ← resultados (ignorado por git)
+├── CLAUDE.md, README.md
+├── lammps/                 ← inputs (in.bounce_cluster, in.bounce_reprod, in.minimize_cluster)
+│   └── clusters/           ← bolas pre-minimizadas N=1,2,7,13,55,79 (N=79 canónico)
+├── scripts/                ← 76 scripts planos; clasificados en scripts/INDEX.md
+├── data/outputs/           ← corridas y salidas (70 GB, NO versionado): activo/ terminado/ retirado/
+├── resultados/             ← registro de resultados (README.md) + figuras de la línea superficie
+└── docs/
+    ├── bitacora/           ← 00_pregunta_activa.md (UNA pregunta), sesiones/, ideas_aparcadas.md
+    ├── protocolo/          ← declaraciones previas, decisions.md, evidence_matrix.md, roadmap.md
+    ├── auditoria/          ← auditoría 2026-10-15 + matriz de resultados
+    ├── literatura/         ← estado del arte
+    ├── manuscritos/
+    │   ├── rbef/           ← borrador_rbef_v2.tex (ACTIVO), figuras/, arbitraje/
+    │   ├── notas_teoricas/ ← einstein_approach, equiparticion_y_virial, onda_vs_calor_fonones
+    │   └── comparacion_2012/
+    └── reuniones/gonzalo/  ← presentaciones, guiones, videos
 ```
 
 ---

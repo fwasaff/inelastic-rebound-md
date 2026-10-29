@@ -1,7 +1,7 @@
 """
 auxiliar_p2_extraer_campos.py — SCRIPT AUXILIAR de la etapa P2 (2026-10-15).
 No forma parte de la cadena de análisis del proyecto. Declaración previa:
-docs/research/2026-10-15_p2_declaracion_previa.md. Informe:
+docs/protocolo/2026-10-15_p2_declaracion_previa.md. Informe:
 docs/auditoria/2026-10-15_p2_validacion_observables.md.
 
 Una pasada (solo lectura) por la trayectoria de una corrida profunda. Por cada frame

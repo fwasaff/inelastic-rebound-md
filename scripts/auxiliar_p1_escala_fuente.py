@@ -1,7 +1,7 @@
 """
 auxiliar_p1_escala_fuente.py — SCRIPT AUXILIAR de la etapa P1 (2026-10-15).
 No forma parte de la cadena de análisis del proyecto. Implementa la declaración
-previa D-003 (docs/research/decisions.md); informe en
+previa D-003 (docs/protocolo/decisions.md); informe en
 docs/auditoria/2026-10-15_p1_escala_fuente.md.
 
 Solo lee datos existentes:

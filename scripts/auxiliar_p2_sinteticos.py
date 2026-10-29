@@ -1,7 +1,7 @@
 """
 auxiliar_p2_sinteticos.py — SCRIPT AUXILIAR de la etapa P2 (2026-10-15).
 No forma parte de la cadena de análisis del proyecto. Diseño y resultados esperados
-declarados ANTES de correrlo en docs/research/2026-10-15_p2_declaracion_previa.md.
+declarados ANTES de correrlo en docs/protocolo/2026-10-15_p2_declaracion_previa.md.
 
 Aplica la implementación EXISTENTE del observable a campos sintéticos con
 propiedades conocidas, sobre las posiciones reales de la capa superior:

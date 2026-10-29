@@ -1,7 +1,7 @@
 # Plan de investigación — etapas, dependencias y agentes
 
 **Creado:** 2026-10-15. **Base de evidencia:** `docs/auditoria/2026-10-15_auditoria_integral.md`.
-**Registro de decisiones:** `docs/research/decisions.md`. **Matriz viva:** `docs/research/evidence_matrix.md`.
+**Registro de decisiones:** `docs/protocolo/decisions.md`. **Matriz viva:** `docs/protocolo/evidence_matrix.md`.
 
 ## 0. Cómo encaja con lo que ya existe
 
@@ -10,8 +10,8 @@
 | Pregunta activa e hipótesis | `docs/bitacora/00_pregunta_activa.md` (sin confirmar en git) | **Se mantiene.** Propuesta de actualización a la pregunta de D-002: decisión del investigador (§6) |
 | Bitácora de sesiones | `docs/bitacora/sesiones/` | Se mantiene |
 | Auditorías e informes de etapa fechados | `docs/auditoria/` | Aquí van los informes de cada etapa (P1: `2026-10-15_p1_escala_fuente.md`) |
-| Decisiones científicas | `docs/research/decisions.md` | **Nuevo** (no existía registro de decisiones solo de adiciones) |
-| Matriz de evidencia viva | `docs/research/evidence_matrix.md` | **Nuevo.** La de la auditoría es una foto fechada; esta se actualiza por etapa |
+| Decisiones científicas | `docs/protocolo/decisions.md` | **Nuevo** (no existía registro de decisiones solo de adiciones) |
+| Matriz de evidencia viva | `docs/protocolo/evidence_matrix.md` | **Nuevo.** La de la auditoría es una foto fechada; esta se actualiza por etapa |
 | Plan por etapas y agentes | este archivo | **Nuevo** |
 | Definición de agentes | `.claude/agents/*.md` (mecanismo nativo) | No se crea `docs/agents/`: los roles se definen donde Claude Code los lee. Los borradores están en §4; **instalarlos o modificarlos requiere autorización** |
 
@@ -96,7 +96,7 @@ description: Revisión de inferencia en el resultado activo — ajustes de expon
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
-Lee primero docs/research/decisions.md (declaraciones previas) y la ficha de trabajo
+Lee primero docs/protocolo/decisions.md (declaraciones previas) y la ficha de trabajo
 recibida. Para cada ajuste: reproduce el número desde el script, separa error de
 ajuste / variabilidad entre trayectorias (no existe: 1 trayectoria por v) /
 sistemático (definiciones), haz leave-one-out y subconjuntos declarados, reporta
@@ -129,9 +129,9 @@ matriz viva solo lo que sobrevive, con el veredicto adjunto.
 
 | Archivo | Acción | Por qué |
 |---|---|---|
-| `docs/research/roadmap.md` | creado | Plan, etapas, protocolo, agentes |
-| `docs/research/decisions.md` | creado | Registro solo de adiciones; contiene la declaración previa de P1 (D-003) |
-| `docs/research/evidence_matrix.md` | creado | Matriz viva (la de la auditoría queda como foto) |
+| `docs/protocolo/roadmap.md` | creado | Plan, etapas, protocolo, agentes |
+| `docs/protocolo/decisions.md` | creado | Registro solo de adiciones; contiene la declaración previa de P1 (D-003) |
+| `docs/protocolo/evidence_matrix.md` | creado | Matriz viva (la de la auditoría queda como foto) |
 | `docs/auditoria/2026-10-15_p1_escala_fuente.md` | creado | Informe de P1 |
 | `docs/auditoria/fig_p1_escala_fuente.png` | creado | Figura de P1 |
 | `scripts/auxiliar_p1_escala_fuente.py`, `scripts/auxiliar_p1_fuerza_directa.py` | creados (auxiliares) | Cálculos de P1; no forman parte de la cadena del proyecto |
