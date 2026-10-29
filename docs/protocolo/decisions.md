@@ -190,3 +190,28 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   caminos oblicuos hacia los anillos de 25–50σ llegan a ~12.3–13.1 τ. Falta comprobar
   cuántos puntos de los ajustes de τ_th quedan después de esos tiempos.
 - **Estado:** registrada. No cambia la conclusión de P1; sí afecta a la ventana del eco.
+
+
+## D-011 — 2026-10-29 01:29 -03 — Comprobación del eco vertical y su efecto sobre b
+
+- **Declaración previa:** `docs/protocolo/2026-10-29_eco_vertical_declaracion_previa.md`
+  (sha256 `272651fa150f4c20…`, 01:21 antes de calcular). Código:
+  `scripts/auxiliar_p1_eco_vertical.py`; log: `resultados/superficie/eco_vertical.log`.
+- **Parte A (velocidad vertical del pico de KE, 7 corridas):** 5.37–7.18 σ/τ, mediana
+  6.52. Según la regla escrita antes, «ni una ni otra» (ni 9.534 ni 8.28) en las 7. El
+  pico de energía no baja a la velocidad longitudinal lineal; no se identificó por qué
+  (¿cizalla dominante?, ¿pulso no lineal o dispersado?). h17 (5.37) se separa del resto.
+- **Parte B (cortes por eco):** el veredicto formal es «el eco no mueve b» (|Δb| ≤ 0.36
+  σ_b en B, C y D, ambos estimadores). **Pero es un resultado vacío:** en los cuatro cortes
+  se excluyeron **0 puntos**. Todos los puntos de ajuste tienen t − t_imp ≤ 9.05 τ,
+  porque el filtro de saturación lateral (objeción 11) descarta los frames posteriores a
+  ~8.75–9.3 τ. El eco vertical más temprano llega a 12.2 τ (c_L = 9.534): margen de ≥ 3 τ.
+  Los Δb pequeños del integral (−0.02) son ruido del bootstrap (los τ_th son idénticos;
+  cambian las σ por la semilla), que es el piso de ruido del procedimiento.
+- **Conclusión:** la ventana efectiva de los ajustes la fija la saturación lateral, no el
+  eco del fondo. Esto concuerda con la auditoría (fila 10: «la ventana práctica ~8.75 τ,
+  lateral, probablemente vale»). La ventana «limpia» de 13.85 τ sigue sobrestimada
+  (con 9.534 serían 12.0 τ), pero no condiciona ningún resultado actual.
+- **Pendiente menor:** corregir 8.28 en los 6 scripts, cuando se decida con qué valor
+  (9.534 es el de la red; el pico de KE baja a ~6.5).
+- **Estado:** registrada. Sin MD nueva (D-004).

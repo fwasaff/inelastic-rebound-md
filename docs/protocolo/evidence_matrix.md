@@ -67,3 +67,11 @@ Evidencia: `resultados/superficie/p3_constantes_elasticas.log`.
 | E-11 (A-9) | c_L = 8.28 σ/τ | NO VERIFICABLE | **NO VERIFICADO**: el cristal da c_L[100] = 9.534 (−13 %) | ✗ | Revisar ventanas de eco que usan 8.28 |
 | E-11 (A-8) | Onda de Rayleigh | NO DEMOSTRADO | **NO DEMOSTRADO, ahora acotado**: c_R = 5.258; el frente medido está entre 0.9 y 1.18 c_R y crece con v | ✗ | Surrogate lineal forzado con F_rec |
 | E-20 (nuevo) | Ventana limpia del eco vertical = 13.85 τ | PROVISIONAL | **PROBABLEMENTE SOBRESTIMADA**: con c_L = 9.534 la ida y vuelta es 12.0 τ | ✗ | Contar puntos de ajuste con t > 12 τ |
+
+
+## Actualización eco vertical — 2026-10-29 (D-011)
+
+| ID | Afirmación | Estado antes | **Estado tras la comprobación** | Rev. | Próximo paso |
+|---|---|---|---|---|---|
+| E-20 | Ventana limpia del eco vertical = 13.85 τ | PROBABLEMENTE SOBRESTIMADA | **SOBRESTIMADA (12.0 τ con c_L = 9.534), pero NO CONDICIONA los ajustes**: todos los puntos tienen t ≤ 9.05 τ por la saturación lateral | ✗ | Corregir 8.28 en los scripts |
+| E-21 (nuevo) | El pico de KE baja a la velocidad longitudinal lineal | — | **NO**: 5.4–7.2 σ/τ (mediana 6.5), distinta de 9.534 y de 8.28; causa no identificada | ✗ | Descomponer KE por polarización (vz frente a vx, vy) en el plano de fondo |
