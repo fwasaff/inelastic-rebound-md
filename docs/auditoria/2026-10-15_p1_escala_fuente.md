@@ -1,5 +1,8 @@
 # P1 — Dependencia temporal de la fuente de impacto
 
+> **Nota 2026-10-29:** las frases «b′ compatible con 0 en todas las variantes» y «se excluye una
+> dependencia mayor que ε^(−0.11)» de §4 y §9 quedan **retiradas**: ver §12 y D-009.
+
 **Fecha:** 2026-10-15. **Rama:** `claude/tau-th-censura-20260911` (HEAD `a5900ef`, más
 los cambios sin confirmar del investigador, que no se tocaron).
 **Declaración previa:** D-003 en `docs/research/decisions.md`, escrita a las 11:18 −03,
@@ -364,3 +367,31 @@ marcan en el texto o se citan como «revisión O#».
   propagación formal.
 - Explicar la forma con cola de h10/h17 (¿segundo contacto, oscilación interna de la bola?).
 - La bimodalidad de ξ₀ en el primer cruce.
+
+
+## 12. Adenda 2026-10-29 — malla de definiciones y revisión adversarial
+
+Revisión de `revisor-critico` (2026-10-29): el cálculo de P1 se reproduce idéntico; las
+objeciones van contra la lectura (17 bloqueante; 18–21 importantes; 22–23 menores).
+
+**Malla declarada** (`docs/protocolo/2026-10-29_p1_malla_declaracion_previa.md`): 5
+definiciones de τ_c × 12 conjuntos de τ_th (estimador × umbral u × ancho del anillo) = 60
+celdas. Resultado (`resultados/superficie/malla_b_prima.log`): b′ ∈ [−0.053, +0.156], dos
+celdas con z ≥ 3 (primer cruce, u = 0.20, τ_spec), estimador integral ≤ 1.2σ.
+
+**Conclusión corregida:**
+- «b′ no determinado» (regla escrita antes: alguna celda con |z| ≥ 3).
+- Se mantiene: b′ (máx. 0.156) queda lejos de b ≈ 0.27, de modo que la duración de la
+  fuente explica una parte grande del acortamiento y b > 0 no es evidencia de
+  anarmonicidad.
+- No se mantiene: «τ_th/τ_c no depende de la energía».
+- Corrección de cómo se cuenta (obj. 18): la definición principal de τ_c se eligió
+  conociendo su análogo en Uc (exponentes 0.26/0.24/0.43 ya vistos en la auditoría).
+- Corrección de redacción (obj. 21): el escalón t* ≈ τ_c no es un «colapso» en sentido de
+  evidencia; un pulso sin decoherencia lo produce.
+- La duración de contacto es una escala de envolvente; FWHM y t_pico están mal
+  condicionados porque la fuerza tiene submáximos (obj. 20).
+
+**Lo que decidiría la pregunta:** superficie lineal forzada o parejas (N, v) con igual
+F_max (§6), ambas con MD y sujetas a D-004/D-008.5. Un surrogate lineal (Lamb) forzado con
+F_rec no requiere MD, pero sí las constantes elásticas (P3, pendiente de autorización).

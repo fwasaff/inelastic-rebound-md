@@ -28,7 +28,7 @@ Pendientes de esta línea: ver `docs/manuscritos/rbef/arbitraje/` y los informes
 | B3 | b = 0.275 ± 0.037 en τ = A·ε^(−b), primer cruce | `ajustar_tau_th_7v.py` | idem | CONFIRMADO como número; interpretación abierta |
 | B4 | b ≈ 0.30 ± 0.10 con ξ integral y bloques (≈3 σ) | `ajustar_tau_th_7v_int.py`, `_bloques.py` | `activo/ajuste_tau_th_7v_{int,bloques}.log` | PROVISIONAL: σ_b probablemente optimista |
 | B5 | Con bola sólida (v ≤ 1.67) el integral da 1–2 σ | `ajustar_tau_th_7v_bloques.py` | `activo/ajuste_tau_th_7v_bloques_solido.log` | EXPLORATORIO |
-| B6 | b > 0 es firma de anarmonicidad (H1) | `auxiliar_p1_escala_fuente.py` | `docs/auditoria/2026-10-15_p1_escala_fuente.md` | NO SOSTENIDO: τ_th/τ_contacto no depende de v |
+| B6 | b > 0 es firma de anarmonicidad (H1) | `auxiliar_p1_escala_fuente.py`, `auxiliar_p1_malla_b_prima.py` | `docs/auditoria/2026-10-15_p1_escala_fuente.md`, `resultados/superficie/malla_b_prima.log` | NO SOSTENIDO: la fuente explica buena parte de b. b′ queda **no determinado** (rango −0.05…+0.16, 2/60 celdas con z ≥ 3) |
 | B7 | ξ es una longitud de coherencia | `auxiliar_p2_*` | `docs/auditoria/2026-10-15_p2_*.md` | NO VALIDADO: confunde escala con fracción coherente |
 | B8 | El frente de energía es balístico, c = 5.7–6.2 σ/τ | `medir_coherencia_frente_estela.py` | `activo/coherencia_frente_estela_0953.log` | CONFIRMADO (definido por umbral) |
 | B9 | Es una onda de Rayleigh | `medir_polarizacion_frente.py` | `activo/` | NO DEMOSTRADO: placa de 4.65σ ≪ λ |

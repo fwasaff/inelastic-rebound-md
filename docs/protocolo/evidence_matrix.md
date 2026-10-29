@@ -45,3 +45,14 @@ sección.** Evidencia: `docs/auditoria/2026-10-15_p2_validacion_observables.md`.
 | E-16 (nuevo) | La docstring de producción «ξ ~ λ/2» es correcta | — | **FALSO**: ξ₁ ≈ 0.29λ (P2 §3.5) | ✓ | Corregir con autorización (D-008.3) |
 | E-17 (nuevo) | El primer cruce trata bien las estructuras > dmax | — | **FALSO**: da NaN y el ajuste lo descarta (censura por la derecha) (P2 §3.7) | ✓ | — |
 | E-18 (nuevo) | El campo tras el pulso es ruido (piso de ξ₁ = «calor») | Supuesto del diseño | **FALSO**: C ≈ −0.3/−0.4 en d ≈ 2σ, \|z\| ≥ 20 frente al ruido blanco, en las 7 corridas (P2 §7, O1). Su naturaleza (ondas residuales, modos de red, …) **no está identificada** | ✓ | Caracterizar (P2.1/P4) |
+
+
+## Actualización P1 malla — 2026-10-29 (D-009)
+
+Para las filas listadas aquí manda esta sección. Evidencia: `resultados/superficie/malla_b_prima.log`.
+
+| ID | Afirmación | Estado antes | **Estado tras la malla** | Rev. | Próximo paso |
+|---|---|---|---|---|---|
+| E-06 | b′ compatible con 0 | NO CONCLUYENTE frente a la definición | **NO DETERMINADO**: rango [−0.05, +0.16]; 2 de 60 celdas con z ≥ 3 (primer cruce, u = 0.20); integral ≤ 1.2σ | ✓ (revisor, 10-29) | P3/Lamb o parejas (N, v) |
+| E-03 | b > 0 es firma de anarmonicidad (H1) | NO DEMOSTRADO | **NO DEMOSTRADO**: b′ máx. 0.156 < b ≈ 0.27; un residuo positivo no se descarta | ✓ | idem |
+| E-19 (nuevo) | La duración de la fuente explica el acortamiento de τ_th | — | **PROVISIONAL**: b_c = 0.21–0.26 con cualquier medida de envolvente; b′ ≤ 0.16 en las 60 celdas | ✓ | idem |

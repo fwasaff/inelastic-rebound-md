@@ -132,3 +132,32 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
 - **Reemplaza en parte:** D-006 (ii) («recta común del frente y otro umbral como
   pruebas declaradas»), ya ejecutado en P2.
 - **Estado:** autorizada (puntos 1, 2, 4 y 5); punto 3 pendiente.
+
+
+## D-009 — 2026-10-29 01:14 -03 — Resultado de la malla de definiciones para b′ (P1, objeción 17)
+
+- **Declaración previa:** `docs/protocolo/2026-10-29_p1_malla_declaracion_previa.md`
+  (sha256 `79e034c7ea7d6526…`, escrita 2026-10-29 01:00 antes de correr la malla; el hash se anotó
+  en la sesión en ese momento. Se confirma en git junto con el resultado, en el mismo
+  commit: la prioridad no es verificable por terceros más allá de ese hash).
+- **Código:** `scripts/auxiliar_p1_malla_b_prima.py` (200 réplicas, semilla 20261029).
+  Log: `resultados/superficie/malla_b_prima.log` (original en
+  `data/outputs/activo/p1_escala_fuente/`). Control: b′ = +0.039 frente a +0.040 de P2.
+- **Resultado (60 de 60 celdas, 7 alturas, z = b′/σ con Birge):** b′ en [−0.053, +0.156],
+  media +0.038, desviación entre celdas 0.051 (σ media 0.050). max z = +3.6, min z = −1.1.
+  Dos celdas cruzan 3σ (primer cruce, u = 0.20, τ_spec: +3.2 y +3.6). El estimador
+  integral no pasa de 1.2σ.
+- **Aplicación de la regla escrita antes:** existe una celda con |z| ≥ 3 → **«b′ no
+  determinado»**. Se retiran las frases «b′ ≈ 0 en todas las variantes» y «se excluye un
+  residuo mayor que ε^(−0.11)» de P1.
+- **Lo que se mantiene:** en ninguna celda b′ se acerca a b ≈ 0.27 (máximo 0.156). La
+  duración de la fuente explica una parte grande de b; b > 0 no es evidencia de
+  anarmonicidad. Un residuo positivo de hasta ~0.15 **no se puede descartar** con este
+  diseño.
+- **Cautelas:** las celdas comparten τ_th y no son independientes; todas las que superan
+  2σ son del primer cruce (20–35 % de puntos censurados) y la deriva crece con u. La
+  malla no cubre otra elección de ξ ni otro detector de edad. Sin réplicas (C.7).
+- **Revisión adversarial que la motivó:** objeciones 17–23 (ver bitácora). La 17 queda
+  resuelta con este resultado; la 18 y 19 se registran; la 22 sigue pendiente de
+  aprobación del investigador.
+- **Estado:** registrada. Sin MD nueva (D-004).

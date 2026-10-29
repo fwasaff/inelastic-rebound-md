@@ -3,7 +3,9 @@
 > Este archivo tiene UNA pregunta. Si hay dos, una de las dos es un desvío.
 > Se actualiza cuando la pregunta se responde o cuando Gonzalo cambia el rumbo.
 
-**Última actualización:** 2026-10-12 (7 velocidades, v ×4.5: b = 0.275 ± 0.037,
+**Última actualización:** 2026-10-29 (ver «Estado — 2026-10-29»: la lectura de b > 0 como
+anarmonicidad **no se sostiene**; lo que sigue es el estado del 2026-10-12, conservado
+como registro). 2026-10-12 (7 velocidades, v ×4.5: b = 0.275 ± 0.037,
 modelo declarado antes de los datos; con ξ integral b = 0.27 ± 0.07 (4 σ), la
 regla de decisión se cumple por poco con barras por bloques (b/σ ≈ 3.1; primer
 cruce ≈ 7 σ); B.4: la bola ya se degrada desde v≈1.99; con bola sólida (v ≤ 1.67)
@@ -56,6 +58,59 @@ Candidato vivo: **C_amp(d) = Σ(v_i·v_j)/Σ(|v_i||v_j|)**, que pesa por amplitu
 sigue acotada en [−1,1] (Cauchy-Schwarz término a término). Es el único
 estimador que ha sobrevivido a su propia objeción. Con él, en esta corrida:
 **ξ = 2.12 σ** (~2 vecinos), C ≈ 0 más allá de 4 σ, y plano en el tiempo.
+
+## Estado — 2026-10-29
+
+**b = 0.275 sigue siendo un número firme; su interpretación como anarmonicidad no se
+sostiene, y b′ (lo que queda tras descontar la fuente) está sin determinar.**
+
+Lo que pasó desde el 10-12, en orden:
+- **Auditoría integral (10-15)**, `docs/auditoria/2026-10-15_matriz_resultados.md`. Confirmado:
+  conservación de energía en las 7 corridas, frente balístico (c = 5.7–6.2 σ/τ), el
+  número b. No sostenido o no demostrado: anarmonicidad, termalización, onda de Rayleigh
+  (régimen de placa), el eco de fondo «a 10.5–14 τ» (artefacto del estimador).
+- **P1 (10-15)**: la envolvente de la fuente se acorta como ε^(−0.24 ± 0.03) con cualquier
+  medida de envolvente; es del mismo tamaño que b.
+- **P2 y D-008 (10-15)**: ξ no es una longitud de coherencia (confunde escala con fracción
+  coherente); **se retira la interpretación de τ_th como tiempo de termalización**. Los
+  números históricos se mantienen como resultados del estimador original.
+- **Revisión adversarial de P1 (10-29)**: objeciones 17–23 (abajo).
+- **Malla de definiciones (10-29, D-009)**: 60 celdas, regla escrita antes. Resultado:
+  **b′ no determinado** (rango −0.05…+0.16; 2 celdas con z ≥ 3, del primer cruce con
+  u = 0.20; el estimador integral no pasa de 1.2σ). Ninguna celda se acerca a b.
+
+**Qué se puede decir a Gonzalo hoy.** El acortamiento de τ_th con la energía es del
+mismo tamaño que el de la duración del contacto; con un solo barrido en v ambas cosas no
+se separan, así que b > 0 no apoya H1 ni la contradice. Un residuo positivo de hasta
+~0.15 no se descarta. **No se puede decir:** «τ_th/τ_c no depende de la energía», ni que
+la superficie termaliza, ni que ξ mida coherencia.
+
+**Lo que lo decidiría** (todo requiere decisión del investigador):
+- Surrogate lineal (Lamb) forzado con F_rec: sin MD, pero necesita C11, C12, C44 (P3).
+- Parejas (N, v) con igual F_max, o superficie lineal forzada: requieren MD (D-004, D-008.5).
+
+### Objeciones nuevas (revisor-critico, 2026-10-29)
+
+- **17 — CERRADA por la malla (D-009).** b′ depende de la definición de τ_c, el umbral y el
+  ancho; ahora «no determinado».
+- **18 — REGISTRADA.** D-003 no era ciega: la definición principal de τ_c se eligió
+  conociendo su análogo en Uc.
+- **19 — REGISTRADA.** La regla 6 de D-003 era asimétrica; la malla usó |z| (simétrica).
+- **20 — REGISTRADA.** La duración de contacto es una escala de envolvente; FWHM y t_pico
+  están mal condicionados (la fuerza tiene submáximos).
+- **21 — ABIERTA, de redacción.** El «colapso» en edad/τ_c no discrimina; no llamarlo
+  evidencia.
+- **22 — ABIERTA.** La desviación D-003 1(b) no está aprobada ni rechazada.
+- **23 — PARCIAL.** La prioridad de D-003 no es verificable por terceros (se commiteó junto
+  con los resultados, y la reorganización del 10-28 reescribió los mtimes). La malla
+  registró el hash de su declaración antes de correr.
+
+### Otras líneas (no son la pregunta activa)
+- **Manuscrito RBEF**: ronda 3 de arbitraje simulado y verificación numérica hechas el
+  10-28. No está listo para enviar (resumen y Sec. IV con cifras de una sola orientación,
+  Tabla II con ventana distinta de la declarada, h₁/h* = 0.96 sin sostén). **No consta si
+  Gonzalo pidió enviarlo**; hasta saberlo no es prioridad.
+- **Repo reorganizado (10-28)**: ver `docs/README.md` y `docs/MAPA_RUTAS.md`.
 
 ## Estado — 2026-10-12
 
