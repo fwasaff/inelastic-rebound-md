@@ -10,11 +10,11 @@ Estados según `docs/auditoria/2026-10-15_matriz_resultados.md`. Actualizar al c
 |---|---|---|---|---|
 | A1 | La energía se cierra: Σα = 1 en las 210 corridas | `analizar_orient.py` | `data/outputs/terminado/cluster_orient/` | CONFIRMADO (árbitro y verificador, ronda 3) |
 | A2 | Tabla I: partición promediada sobre 5 orientaciones, N=79 | `analizar_orient.py` | `terminado/cluster_orient/tabla_orient.txt` | CONFIRMADO |
-| A3 | Tabla II: f_ball = (3N−3)/(3N−3+3·N_c^ef), N_c^ef = 25.4 ± 8.1 | `analizar_orient.py`, `fig_Nc_escalas.py` | `terminado/cluster_orient/`, `Nc_runs/` | PROVISIONAL: la ventana de v declarada (1.1<v≲1.7) no es la calculada (incluye v=2.0) |
-| A4 | Tres escalas de N_c: ef ≈ 25, geom ≈ 43–93, part ≈ 284–414 | `medir_Nc.py` | `terminado/Nc_runs/Nc_medido.npy` | PROVISIONAL: `N_c^part` es un promedio en ventana, no la compresión máxima |
+| A3 | Tabla II: f_ball = (3N−3)/(3N−3+3·N_c^ef), N_c^ef = 24.2 ± 7.7 (ventana 1.1<v<1.8, 15 corridas por N) | `analizar_orient.py`, `fig_Nc_escalas.py` | `terminado/cluster_orient/`; `resultados/energia_canales/tabla_orient.txt` | CONFIRMADO con la ventana declarada. Es un parámetro ajustado; una constante estricta no describe los datos dentro del error estándar (χ² ≈ 50) y deriva con v |
+| A4 | Tres escalas de N_c: ef ≈ 24, geom ≈ 43–93, part ≈ 284–414 | `medir_Nc.py` | `terminado/Nc_runs/Nc_medido.npy` | CONFIRMADO con la definición corregida: N_c^part es un promedio en ventana (KE>5 % del pico); en la compresión máxima vale 87–381 |
 | A5 | Bola sólida hasta v≈1.7, fundida en v≈2 | `medir_fusion.py`, `medir_fusion_bola.py` | `terminado/Nc_runs/`, `activo/medir_fusion_bola.log` | PROVISIONAL: g(r) solo a v=1.44 y 2.02; la frontera medida está entre 1.67 y 1.99 |
-| A6 | Sesgo de tamaño de losa ≈ 0.06 E₀ | `run_slab_test.sh` | `terminado/slab_test/` | NO SOSTENIDO: una sola orientación, una sola v |
-| A7 | h₁/h* ≈ 0.96 (primer rebote) | `fig_largo.py` | `terminado/` (corrida larga, o0) | NO SOSTENIDO con el promedio de orientaciones |
+| A6 | Sesgo de tamaño de losa ≈ 0.06 E₀ | `run_slab_test.sh` | `terminado/slab_test/` | PROVISIONAL: una orientación y una v; el cambio queda dentro de la dispersión entre orientaciones. Sensibilidad: N_c^ef 24±8 → 41±12 |
+| A7 | h₁/h* ≈ 0.96 (primer rebote) | `fig_largo.py` | `terminado/cluster_N79_long/` (orientación o0) | REFORMULADO en v3: es coincidencia de o0; con 5 orientaciones α_cm/α_TB = 1.8 (0.6–4.6) |
 | A8 | Adhesión (c_ps=1): ninguna bola rebota, h₀* ∝ N^0.73 | `fig_adhesion.py` | `terminado/adhesion_N*` | CONFIRMADO como número; el script no regenera la figura (ruta) |
 
 Pendientes de esta línea: ver `docs/manuscritos/rbef/arbitraje/` y los informes de la ronda 3 (2026-10-28).

@@ -42,10 +42,10 @@ def main():
     ax1.plot(Ns, geom, "s-", color="#1565C0", ms=4, lw=1.0,
              label=r"$N_c^{\rm geom}$ (huella $<r_c$)")
     # N_c^eff de la partición (constante ajustado)
-    ax1.axhspan(17, 33, color="0.85", zorder=0)
-    ax1.axhline(25, color="k", ls="--", lw=1.0,
-                label=r"$N_c^{\rm ef}\approx25$ (partición)")
-    ax1.plot(Ns, Ns, ":", color="0.5", lw=0.9, label=r"$N_c=N$ (hipótesis previa)")
+    ax1.axhspan(16, 32, color="0.85", zorder=0)
+    ax1.axhline(24, color="k", ls="--", lw=1.0,
+                label=r"$N_c^{\rm ef}\approx24$ (partición)")
+    ax1.plot(Ns, Ns, ":", color="0.5", lw=0.9, label=r"$N_c=N$")
     ax1.set_xlabel(r"$N$ (átomos en la bola)")
     ax1.set_ylabel(r"$N_c$ (átomos de superficie)")
     ax1.set_yscale("log")
@@ -68,7 +68,7 @@ def main():
     ax2.plot(Ng, model(Ng, Nc_fit), "k--", lw=1.2,
              label=rf"$\frac{{3N-3}}{{3N-3+3N_c^{{\rm ef}}}}$, $N_c^{{\rm ef}}={Nc_fit:.0f}$")
     ax2.plot(Ng, 0.5*np.ones_like(Ng), ":", color="0.5", lw=0.9,
-             label=r"límite previo $1/2$")
+             label=r"límite $1/2$ ($N_c=N$)")
     for n in NS:
         ax2.errorbar(n, plateau[n]["fball"][0], yerr=plateau[n]["fball"][1],
                      marker=MARKER_N[n], color=COLOR_N[n], ms=5, capsize=2, lw=1.0,

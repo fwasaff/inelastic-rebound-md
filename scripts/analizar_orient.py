@@ -30,7 +30,8 @@ from estilo_figuras import (aplicar_estilo, panel_label, cargar_run,
 BASE = Path("data/outputs/terminado/cluster_orient")
 NS = [1, 2, 7, 13, 55, 79, 87]
 H0S = [11.03, 18.64, 28.15, 41.47, 58.6, 79.53]
-V_PLATEAU = 1.1
+V_PLATEAU = 1.1       # cota inferior del plateau
+V_PLATEAU_MAX = 1.8   # cota superior: por encima la bola se degrada (v≈2 ya es régimen de fusión)
 
 
 def cargar_orient(N, h0):
@@ -76,13 +77,14 @@ def main():
 
     # --- Plateau por N (pool de todas las orientaciones y v>V_PLATEAU) --------
     lines.append("=" * 70)
-    lines.append("PLATEAU (v_imp > %.1f), pool de orientaciones y alturas:" % V_PLATEAU)
+    lines.append("PLATEAU (%.1f < v_imp < %.1f), pool de orientaciones y alturas:" % (V_PLATEAU, V_PLATEAU_MAX))
     lines.append(f"{'N':>4} {'n':>4} {'a_TB':>13} {'a_ball':>13} {'a_surf':>13} "
                  f"{'f_ball':>13} {'Nc_eff':>10}")
     lines.append("-" * 74)
     plateau = {}
     for N in NS:
-        runs = [r for h0 in H0S for r in data[N][h0] if r["v_imp"] > V_PLATEAU]
+        runs = [r for h0 in H0S for r in data[N][h0]
+                if V_PLATEAU < r["v_imp"] < V_PLATEAU_MAX]
         if not runs:
             continue
         aTB = np.array([r["a_TB"] for r in runs])
