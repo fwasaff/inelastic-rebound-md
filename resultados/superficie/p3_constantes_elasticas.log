@@ -1,0 +1,26 @@
+==============================================================================
+a0 = 1.5496,  ρ = 1.0750,  rc = 2.5, energía desplazada
+P(a0) = +0.0005 ε/σ³;  a0* (P = 0) = 1.5496  (Δ = +0.00 %)
+==============================================================================
+
+[a0 (simulación)]  a = 1.5496  ρ = 1.0750  P = +0.0005
+  C11 =   97.717  C12 =   55.629  C44 =   55.629   Cauchy C12−C44 = +0.000   anisotropía 2C44/(C11−C12) = 2.644
+  |P|/C44 = 0.000
+  c_L[100] = 9.534   c_T[100] = 7.194   c_R(001)[100] = 5.258 σ/τ   (c_R/c_T = 0.731)
+
+[a0* (P = 0)]  a = 1.5496  ρ = 1.0750  P = -0.0000
+  C11 =   97.712  C12 =   55.627  C44 =   55.627   Cauchy C12−C44 = +0.000   anisotropía 2C44/(C11−C12) = 2.644
+  |P|/C44 = 0.000
+  c_L[100] = 9.534   c_T[100] = 7.194   c_R(001)[100] = 5.258 σ/τ   (c_R/c_T = 0.731)
+
+==============================================================================
+Comparación con lo medido (sin ajustar nada)
+==============================================================================
+  libre (placa 4.65σ)                 4.76   c/c_R = 0.905   → compatible con Rayleigh (±10 %)
+  frente profunda, 3 alturas          5.66   c/c_R = 1.076   → compatible con Rayleigh (±10 %)
+  frente profunda, 3 alturas          5.83   c/c_R = 1.109   → más rápida que Rayleigh, por debajo de c_T
+  frente profunda, 3 alturas          6.04   c/c_R = 1.149   → más rápida que Rayleigh, por debajo de c_T
+  frente profunda, rango 7 alturas    5.70   c/c_R = 1.084   → compatible con Rayleigh (±10 %)
+  frente profunda, rango 7 alturas    6.20   c/c_R = 1.179   → más rápida que Rayleigh, por debajo de c_T
+
+  c_L = 8.28 (CLAUDE.md/notas): calculada 9.534  (Δ = -13.2 %) → NO VERIFICADO

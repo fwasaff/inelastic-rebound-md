@@ -161,3 +161,32 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   resuelta con este resultado; la 18 y 19 se registran; la 22 sigue pendiente de
   aprobación del investigador.
 - **Estado:** registrada. Sin MD nueva (D-004).
+
+
+## D-010 — 2026-10-29 01:18 -03 — Resultado de P3: constantes elásticas y velocidades de onda
+
+- **Declaración previa:** `docs/protocolo/2026-10-29_p3_constantes_elasticas_declaracion_previa.md`
+  (sha256 `571b523dfdd9063a…`, escrita 01:16 antes de calcular). Cálculo estático, sin MD.
+- **Código:** `scripts/auxiliar_p3_constantes_elasticas.py`; salida en
+  `resultados/superficie/p3_constantes_elasticas.log`. El solver de Rayleigh se validó
+  contra el caso isótropo exacto (c_R/c_T = 0.9194 para ν = 1/4; 0.8740 para ν = 0).
+- **Comprobaciones internas:** P(a₀) = +0.0005 ε/σ³, o sea a₀ = 1.5496 es el parámetro de
+  red de presión nula del potencial truncado; C12 = C44 (relación de Cauchy, esperada
+  para un potencial de pares).
+- **Resultado (a₀ = 1.5496, ρ = 1.075):** C11 = 97.72, C12 = C44 = 55.63. A lo largo de
+  [100]: **c_L = 9.534, c_T = 7.194**. Superficie (001), propagación [100]:
+  **c_R = 5.258 σ/τ** (c_R/c_T = 0.731). Anisotropía 2C44/(C11−C12) = 2.64.
+- **c_L = 8.28 σ/τ: NO VERIFICADO** (−13 % respecto de 9.534). Origen no localizado; no
+  coincide con √(B/ρ) = 8.05 ni con las medias de Voigt. Se usa en 6 scripts y fija la
+  «ventana limpia» del eco de fondo.
+- **Comparación con las velocidades medidas (regla escrita antes):**
+  4.76 (losa de 4.65σ) → compatible con Rayleigh (0.905 c_R); 5.66 y 5.70 → compatible
+  (1.08 c_R); 5.83, 6.04 y 6.20 → más rápida que Rayleigh, por debajo de c_T (1.11–1.18 c_R).
+  El frente crece con v y se separa de c_R. **No demuestra Rayleigh**: es un frente de
+  energía por umbral comparado con una velocidad de fase lineal; un frente por umbral
+  puede adelantarse a la fase si el pulso cambia de forma o de amplitud al propagarse.
+- **Consecuencia práctica pendiente de revisar:** con c_L = 9.534 la ida y vuelta del eco
+  vertical en la losa profunda (57.3σ) es 12.0 τ, no 13.85 τ (= 2·57.3/8.28). Los
+  caminos oblicuos hacia los anillos de 25–50σ llegan a ~12.3–13.1 τ. Falta comprobar
+  cuántos puntos de los ajustes de τ_th quedan después de esos tiempos.
+- **Estado:** registrada. No cambia la conclusión de P1; sí afecta a la ventana del eco.

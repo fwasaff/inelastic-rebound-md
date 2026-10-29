@@ -56,3 +56,14 @@ Para las filas listadas aquí manda esta sección. Evidencia: `resultados/superf
 | E-06 | b′ compatible con 0 | NO CONCLUYENTE frente a la definición | **NO DETERMINADO**: rango [−0.05, +0.16]; 2 de 60 celdas con z ≥ 3 (primer cruce, u = 0.20); integral ≤ 1.2σ | ✓ (revisor, 10-29) | P3/Lamb o parejas (N, v) |
 | E-03 | b > 0 es firma de anarmonicidad (H1) | NO DEMOSTRADO | **NO DEMOSTRADO**: b′ máx. 0.156 < b ≈ 0.27; un residuo positivo no se descarta | ✓ | idem |
 | E-19 (nuevo) | La duración de la fuente explica el acortamiento de τ_th | — | **PROVISIONAL**: b_c = 0.21–0.26 con cualquier medida de envolvente; b′ ≤ 0.16 en las 60 celdas | ✓ | idem |
+
+
+## Actualización P3 — 2026-10-29 (D-010)
+
+Evidencia: `resultados/superficie/p3_constantes_elasticas.log`.
+
+| ID | Afirmación | Estado antes | **Estado tras P3** | Rev. | Próximo paso |
+|---|---|---|---|---|---|
+| E-11 (A-9) | c_L = 8.28 σ/τ | NO VERIFICABLE | **NO VERIFICADO**: el cristal da c_L[100] = 9.534 (−13 %) | ✗ | Revisar ventanas de eco que usan 8.28 |
+| E-11 (A-8) | Onda de Rayleigh | NO DEMOSTRADO | **NO DEMOSTRADO, ahora acotado**: c_R = 5.258; el frente medido está entre 0.9 y 1.18 c_R y crece con v | ✗ | Surrogate lineal forzado con F_rec |
+| E-20 (nuevo) | Ventana limpia del eco vertical = 13.85 τ | PROVISIONAL | **PROBABLEMENTE SOBRESTIMADA**: con c_L = 9.534 la ida y vuelta es 12.0 τ | ✗ | Contar puntos de ajuste con t > 12 τ |
