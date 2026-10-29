@@ -23,6 +23,7 @@ Para volver al proyecto después de una pausa o de una reunión, leer en este or
 | `auditoria/` | Revisiones independientes con fecha, y la matriz de resultados | Por auditoría |
 | `literatura/` | Estado del arte (`estado_del_arte.html`) | Al hacer una búsqueda |
 | `manuscritos/rbef/` | `borrador_rbef_v2.tex` (activo), `figuras/`, `arbitraje/` | Por ronda |
+| `manuscritos/superficie/` | `borrador_superficie_v0.tex` (línea B: τ_th, resultado negativo y protocolo; **borrador de trabajo**), `figuras/` | Por versión |
 | `manuscritos/notas_teoricas/` | Notas técnicas: Einstein, equipartición y virial, onda vs calor | Rara vez |
 | `manuscritos/comparacion_2012/` | Comparación con Gutiérrez et al. 2012 y sus figuras originales | Cerrado |
 | `reuniones/gonzalo/` | Presentaciones, guiones, videos y figuras de reunión | Por reunión |

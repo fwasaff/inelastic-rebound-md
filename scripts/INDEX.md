@@ -30,6 +30,7 @@ hay unas 100 referencias `scripts/<nombre>` en `.sh` y docstrings. Clasificació
 | Auditoría P1/P2 (2026-10-15) | `auxiliar_p1_*`, `auxiliar_p2_*`, `auxiliar_p2_1_*` (no son parte de la cadena principal) |
 
 ## Figuras y video
+- **Figuras de la línea B:** `fig_superficie_borrador.py` (usa `estilo_figuras.py`: serif, sin títulos sobre los paneles, ancho = \textwidth del borrador).
 - **Figuras:** `fig_*.py`, `gen_sequence_figure.py`, `gen_energy_diagram.py`, `gen_paper_snapshots.py`, `gen_rbf_twocol.py`. Estilo común en `estilo_figuras.py`.
 - **Video:** `render_*.py` (OVITO).
 - **Lectura de dumps:** `leer_dump.py`.

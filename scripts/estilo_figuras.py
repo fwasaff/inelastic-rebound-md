@@ -21,6 +21,10 @@ COLS = "time Zcm Vcmz KB TB VB Uc UF KB3d KS PE_surf TS".split()
 
 ANCHO = 5.42          # in = 390 pt = \textwidth (article 12pt a4)
 
+# Línea B (superficie): \textwidth del borrador_superficie (a4, márgenes 2.4 cm) y colores por observable
+ANCHO_SUP = 6.38      # in
+COLOR_EST = {"cruce": "#1f77b4", "integral": "#d62728", "contacto": "0.15"}
+
 # Colores consistentes por N en todas las figuras
 COLOR_N = {1: "0.55", 2: "#8c564b", 7: "#2ca02c", 13: "#1f77b4",
            55: "#ff7f0e", 79: "#d62728", 87: "#9467bd"}
