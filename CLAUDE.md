@@ -90,16 +90,16 @@ inelastic-rebound-md/
 
 ### COMPLETADO: Sweep N ∈ {13, 55, 79, 87} × 6 alturas (c_ps=0)
 
-| N   | α_TB plateau (v>1.1) | Nc_eff | Predicción Nc=290 | Estado plateau      |
+| N   | α_TB meseta (v>1.1) | Nc_eff | Predicción Nc=290 | Estado meseta      |
 |-----|----------------------|--------|-------------------|---------------------|
-| 13  | 0.066 (no plateau)   | ~169   | 0.040             | ✗ aún creciendo     |
+| 13  | 0.066 (sin meseta)   | ~169   | 0.040             | ✗ aún creciendo     |
 | 55  | 0.217                | ~195   | 0.157             | ✓ aprox. constante  |
 | 79  | 0.244                | ~241   | 0.212             | ✓ constante         |
 | 87  | 0.250                | ~258   | 0.229             | ✓ constante         |
 
 **Hallazgos del sweep:**
 1. α_TB aumenta monótonamente con N ✓ (confirma la tendencia)
-2. N=13 NO alcanza el plateau en v ≤ 2.0σ/τ — el cluster es demasiado rígido
+2. N=13 NO alcanza la meseta en v ≤ 2.0σ/τ — el cluster es demasiado rígido
 3. Nc_eff crece con N (no constante): sugiere Nc ∝ área de contacto ∝ N^(2/3)
 4. La fórmula captura la tendencia pero subestima α_TB por ~10–25%
 
@@ -115,7 +115,7 @@ inelastic-rebound-md/
 - Esto da la figura clave para el artículo nuevo
 
 ### Paso B — Observar h* (simulación larga)
-Correr h₀=28σ, N=79, 5000τ para verificar convergencia al plateau
+Correr h₀=28σ, N=79, 5000τ para verificar convergencia a la meseta
 h* = T_B/(Mg) predicho por Gutiérrez 2012.
 
 ### Paso C — Adhesión c_ps=1
@@ -261,3 +261,8 @@ se miden relativas a z₀. El parámetro LAMMPS h0 se mide desde z_box_top
 - Argón: ε ≈ 0.0104 eV, σ ≈ 3.4 Å, τ ≈ 2.15 ps, m = 39.95 uma
 - Scripts de análisis: Python simple (numpy + matplotlib + scipy)
 - No usar framework OOP; un script por tarea
+- Terminología (acordada 2026-11-27, sin anglicismo «plateau»):
+  - **converge / convergencia en tamaño, dt, celda** = el valor deja de cambiar al refinar un
+    parámetro numérico (comprobación de artefacto).
+  - **meseta / no depende de v** = una cantidad física deja de variar con la velocidad de
+    impacto (p. ej. α_TB para v > 0.9).
