@@ -90,7 +90,7 @@ for col, (t_ev, j) in enumerate(zip(args.times, j_pedidos)):
     residual = prof_i - trend
     texture = smooth(residual ** 2, args.smooth_win) ** 0.5   # RMS local del residuo
 
-    r_front_now = 8.28 * t_ev  # c_sonido de equiparticion_y_virial.tex
+    r_front_now = 9.534 * t_ev  # c_L[100] calculada (P3, D-010); antes 8.28 sin derivación
 
     ax_top, ax_bot = axes[0, col], axes[1, col]
     ax_top.plot(r_mid, prof_i, color="#1565C0", lw=1.0)

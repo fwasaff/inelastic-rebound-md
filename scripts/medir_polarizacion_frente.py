@@ -207,7 +207,7 @@ ax.legend(fontsize=7.5, loc="upper left")
 
 ax = axs[2]
 ax.plot(t_rel, r_frente, "o-", ms=4, color="#2E7D32", label="frente medido (umbral KE)")
-ax.plot(t_rel, 8.28 * t_rel, ":", lw=1.6, color="0.4", label=r"$c_{\rm nom}t$ ($8.28\,\sigma/\tau$)")
+ax.plot(t_rel, 9.534 * t_rel, ":", lw=1.6, color="0.4", label=r"$c_{\rm nom}t$ ($9.534\,\sigma/\tau$)")
 ax.axvspan(1.12, t_rel.max(), color="0.6", alpha=0.25)
 ax.set_xlabel(r"$t-t_{\rm imp}$  [$\tau$]")
 ax.set_ylabel(r"$r_{\rm frente}$  [$\sigma$]")

@@ -44,7 +44,7 @@ p.add_argument("--out", required=True)
 p.add_argument("--tmax", type=float, default=20.0, help="ventana tras impacto [tau]")
 p.add_argument("--dt", type=float, default=0.005)
 p.add_argument("--nbins", type=int, default=50, help="bins radiales (área igual)")
-p.add_argument("--c-sound", type=float, default=8.28, help="velocidad del sonido [sigma/tau]")
+p.add_argument("--c-sound", type=float, default=9.534, help="velocidad del sonido [sigma/tau]")
 args = p.parse_args()
 
 # --- Centro de impacto (x,y) = centroide de la bola; z = tope de la

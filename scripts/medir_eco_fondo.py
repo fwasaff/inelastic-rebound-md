@@ -7,7 +7,7 @@ solo ~4.65 sigma de espesor (7 planos FCC entre z=3.87 y z=8.54; las dos capas
 de abajo llevan `fix setforce 0 0 0`, o sea pared perfectamente rigida). El
 pulso que baja se refleja SIN perdida y vuelve arriba en
 
-    t_eco = 2 * espesor / c = 2*4.65/8.28 = 1.12 tau
+    t_eco = 2 * espesor / c = 2*4.65/9.534 = 0.98 tau
 
 que esta DENTRO de todas las ventanas usadas hasta hoy (3.3 tau, 7.5 tau). Todo
 lo medido despues de ese instante es superficie + su propia imagen especular.
@@ -99,10 +99,10 @@ print(f"  pico de <KE> en el plano de FONDO   : t-t_imp = {t_bot:.2f} tau")
 print(f"  pico de <KE> en el plano de ARRIBA tras el fondo: t-t_imp = {t_top2:.2f} tau")
 if t_bot > 0:
     print(f"  c implicada por la bajada  = {espesor/t_bot:.2f} sigma/tau")
-print(f"  ida y vuelta con c=8.28    = {2*espesor/8.28:.2f} tau")
-print(f"  => VENTANA LIMPIA del eco vertical: t - t_imp < {2*espesor/8.28:.2f} tau")
+print(f"  ida y vuelta con c=9.534    = {2*espesor/9.534:.2f} tau")
+print(f"  => VENTANA LIMPIA del eco vertical: t - t_imp < {2*espesor/9.534:.2f} tau")
 print(f"     Con dump cada {times[1]-times[0]:.2f} tau eso son "
-      f"{int((2*espesor/8.28)/(times[1]-times[0]))} frames.")
+      f"{int((2*espesor/9.534)/(times[1]-times[0]))} frames.")
 print("---------------------------------------------------------------")
 
 npz = os.path.splitext(args.out)[0] + ".npz"
@@ -117,8 +117,8 @@ ax = axs[0]
 im = ax.pcolormesh(t_rel, z_mid, np.log10(np.maximum(KE_zt, 1e-6)),
                    cmap="inferno", shading="auto")
 ax.axhline(args.z_fixed_top, color="cyan", ls="--", lw=1.4, label="tope congelado")
-ax.axvline(2 * espesor / 8.28, color="lime", ls=":", lw=1.6,
-           label=rf"ida y vuelta $=2d/c={2*espesor/8.28:.2f}\,\tau$")
+ax.axvline(2 * espesor / 9.534, color="lime", ls=":", lw=1.6,
+           label=rf"ida y vuelta $=2d/c={2*espesor/9.534:.2f}\,\tau$")
 ax.set_xlabel(r"$t-t_{\rm imp}$  [$\tau$]")
 ax.set_ylabel(r"$z$  [$\sigma$]")
 ax.set_title(rf"$\log_{{10}}\langle KE\rangle(z,t)$, $r<{args.rcut:.0f}\,\sigma$")
@@ -130,9 +130,9 @@ ax.plot(t_rel, perfil_top, "o-", ms=4, color="#B71C1C",
         label=rf"plano de arriba ($z={z_mid[k_top]:.2f}\,\sigma$)")
 ax.plot(t_rel, perfil_bot, "s-", ms=4, color="#1565C0",
         label=rf"plano de fondo movil ($z={z_mid[k_bot]:.2f}\,\sigma$)")
-ax.axvline(2 * espesor / 8.28, color="0.3", ls=":", lw=1.6)
-ax.axvspan(2 * espesor / 8.28, t_rel.max(), color="0.6", alpha=0.22)
-ax.text(2 * espesor / 8.28 + 0.1, ax.get_ylim()[1] * 0.8,
+ax.axvline(2 * espesor / 9.534, color="0.3", ls=":", lw=1.6)
+ax.axvspan(2 * espesor / 9.534, t_rel.max(), color="0.6", alpha=0.22)
+ax.text(2 * espesor / 9.534 + 0.1, ax.get_ylim()[1] * 0.8,
         "contaminado por\nel eco del fondo", fontsize=8, color="0.25")
 ax.set_yscale("log")
 ax.set_xlabel(r"$t-t_{\rm imp}$  [$\tau$]")
