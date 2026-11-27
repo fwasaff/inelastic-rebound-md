@@ -1,0 +1,20 @@
+corrida                                h_eff     v  n_lib   |dV|max   |dZ|max  drift_max/E0    neta/E0  veredicto
+ondas_N79_grande                       26.42  1.17    430  9.10e-04  3.92e-02      9.83e-04  -6.47e-04  A1 FALLA; A2 ok
+ondas_N79_libre                        26.42  1.17    431  2.33e-02  1.01e+00      4.18e-04   1.23e-04  A1 FALLA; A2 ok
+ondas_N79_profunda_h109_zfull         107.97  2.37    899  9.99e-16  3.13e-13      1.84e-04  -1.50e-04  A1 ok; A2 ok
+ondas_N79_profunda_h10_zfull            7.73  0.63    214  1.11e-16  8.53e-14      7.90e-04  -1.04e-04  A1 ok; A2 ok
+ondas_N79_profunda_h140_zfull         139.10  2.69   1023  9.99e-16  1.02e-12      1.63e-04  -7.42e-05  A1 ok; A2 ok
+ondas_N79_profunda_h17_zfull           15.01  0.88    316  9.99e-16  1.42e-14      5.97e-04  -1.11e-04  A1 ok; A2 ok
+ondas_N79_profunda_h28.15              26.42  1.17    431  1.11e-15  1.14e-13      3.89e-04  -5.13e-05  A1 ok; A2 ok
+ondas_N79_profunda_h28.15_zfull        26.42  1.17    431  1.11e-15  1.14e-13      3.89e-04  -1.57e-04  A1 ok; A2 ok
+ondas_N79_profunda_h56.93              55.56  1.70    638  1.11e-15  1.14e-13      2.65e-04  -3.64e-05  A1 ok; A2 ok
+ondas_N79_profunda_h56.93_zfull        55.56  1.70    638  1.11e-15  1.14e-13      2.65e-04  -7.97e-05  A1 ok; A2 ok
+ondas_N79_profunda_h79.03              77.83  2.01    760  1.11e-15  2.98e-13      2.29e-04  -1.13e-04  A1 ok; A2 ok
+ondas_N79_profunda_h79.03_zfull        77.83  2.01    760  1.11e-15  2.98e-13      2.29e-04  -1.18e-04  A1 ok; A2 ok
+viz_N79_h28                            26.42  1.17    430  1.43e-03  6.15e-02      4.11e-04   1.65e-04  A1 FALLA; A2 ok
+
+# DIAGNÓSTICO POSTERIOR (no estaba en la declaración): A1 reajustando un desfase de tiempo t0
+ondas_N79_grande               t[0]=0.100  t0 ajustado=0.0350 (pasos=7.0)  |dV|max=1.1e-15  |dZ|max=1.1e-13
+ondas_N79_libre                t[0]=0.900  t0 ajustado=0.8950 (pasos=179.0)  |dV|max=1.0e-15  |dZ|max=7.1e-15
+viz_N79_h28                    t[0]=0.100  t0 ajustado=0.0550 (pasos=11.0)  |dV|max=1.1e-15  |dZ|max=7.1e-15
+ondas_N79_profunda_h28.15      t[0]=0.000  t0 ajustado=-0.0000 (pasos=-0.0)  |dV|max=1.1e-15  |dZ|max=1.1e-13

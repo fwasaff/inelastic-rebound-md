@@ -212,6 +212,107 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   eco del fondo. Esto concuerda con la auditoría (fila 10: «la ventana práctica ~8.75 τ,
   lateral, probablemente vale»). La ventana «limpia» de 13.85 τ sigue sobrestimada
   (con 9.534 serían 12.0 τ), pero no condiciona ningún resultado actual.
-- **Pendiente menor:** corregir 8.28 en los 6 scripts, cuando se decida con qué valor
-  (9.534 es el de la red; el pico de KE baja a ~6.5).
+- **8.28 corregido en el código (2026-10-29):** `medir_pulso_contacto`, `medir_anisotropia_eta`,
+  `medir_coherencia_radial`, `medir_polarizacion_frente` (curva de la figura) y `medir_eco_fondo`
+  usan ahora 9.534 (c_L[100] de la red; el pico de KE baja a ~6.5, causa sin identificar).
+  Los resultados ya generados con 8.28 no se recalcularon ni se reescriben; al re-ejecutar
+  esos scripts las ventanas y curvas cambian (p. ej. ida y vuelta de la placa 1.12 → 0.98 τ).
 - **Estado:** registrada. Sin MD nueva (D-004).
+
+
+## D-012 — 2026-11-15 — Verificación numérica, Parte A (caída libre y deriva de energía)
+
+- **Declaración previa:** `docs/protocolo/2026-11-15_verificacion_numerica_declaracion_previa.md`
+  (sha256 `814057e98ab7f52e…`, escrita 16:45 antes de calcular). Código:
+  `scripts/verificar_energia_caida.py`; log: `resultados/superficie/verificacion_energia_caida.log`.
+- **A2 (deriva de E_tot):** pasa en las 13 corridas: max|E(t) − E(0)|/E0 entre 1.6e-4 y 9.8e-4
+  (< 1e-3 E0 en todas; la mayor, `ondas_N79_grande`, 9.8e-4, está pegada al umbral). Deriva
+  neta entre −1.6e-4 y +1.7e-4 E0. Ninguna corrida con esponja resultó activa (el log no
+  contiene «ESPONJA 5 anillos»), así que todas cuentan para el criterio.
+- **A1 (caída libre), tal como se declaró:** pasa en 10 de 13; **falla en 3** (`ondas_N79_grande`,
+  `ondas_N79_libre`, `viz_N79_h28`) con |ΔZ| de 4e-2 a 1.0 σ. **Diagnóstico posterior** (no estaba en la
+  declaración; se anota como tal): es la columna `time` desfasada 7, 179 y 11 pasos por el
+  contador de `minimize` (ya documentado en `in.bounce_cluster`). Reajustando ese t₀ el residuo
+  es 1e-15 en V y ≤1e-13 en Z (precisión de máquina). Es un fallo del eje de tiempo de la
+  salida, no del integrador. Consecuencia: en esas 3 corridas `time` no es tiempo físico
+  desde el arranque; todo análisis con t − t_imp sigue valiendo.
+- **Parte B: ver «Parte B» más abajo** (B1 y B2 ejecutadas el 2026-11-16; B3 no).
+
+### D-012, Parte B — 2026-11-16 — Convergencia en dt y tamaño de superficie
+
+- **Autorización (D-004):** el investigador autorizó el 2026-11-16 lanzar B1, B2 y B3. Se
+  lanzaron B1 y B2; **B3 no** (ver abajo). Criterios: los de la declaración previa
+  (`2026-11-15_verificacion_numerica_declaracion_previa.md`), sin modificar tras ver datos.
+- **Código y datos:** lanzador `scripts/run_verificacion_B.sh` (22 corridas, todas completas,
+  0 fallos, 51–756 s cada una); análisis `scripts/verificar_convergencia_B.py`; log
+  `resultados/superficie/verificacion_B.log`; datos `data/outputs/activo/verificacion_B/`.
+  N = 79, c_ps = 0, bc_xy = p, h0 ∈ {18.64 (v_imp ≈ 1.0), 79.53 (v_imp ≈ 2.03)}.
+- **B1a (deterministas, T_ball = 0), |Q(0.005) − Q(0.0025)|, tolerancia 0.01: FALLA en ambas.**
+  h0 = 18.64: máx 0.025 (α_CM 0.025, α_TB 0.025, e₁ 0.017, α_surf 0.004). h0 = 79.53: máx 0.029
+  (α_TB 0.029; α_CM 0.009, e₁ 0.008, α_surf 0.002). El orden observado sale negativo o ≈ 0 en
+  casi todo (−0.7 a h0 = 18.64): no hay convergencia monótona en dt; α_surf es el único
+  observable estable.
+- **B1b (réplicas, T_ball = 0.01, semillas 1–4, h0 = 79.53, dif. pareada dt = 0.005 − 0.0025):
+  FALLA.** Medias: e₁ −0.013, α_CM −0.013, α_TB −0.001, α_surf +0.002 (sem 0.020, 0.020, 0.026,
+  0.005). La dispersión entre semillas a dt = 0.0025 (sd 0.028–0.029 en e₁, α_CM, α_TB) es
+  mayor que la tolerancia. No cumple ni siquiera como «convergencia solo estadística»: con
+  4 réplicas la media pareada de e₁ y α_CM excede 0.01 y su error estándar es mayor que la
+  diferencia, así que el test no discrimina.
+- **B2 (α_surf, dt = 0.005), tolerancia 0.01 entre las dos superficies mayores:**
+
+  | h0 | (8,8,6) | (12,12,8) | (16,16,10) | |12 − 16| | |
+  |---|---|---|---|---|---|
+  | 18.64 | 0.073 | 0.106 | 0.116 | 0.0096 | PASA (por poco) |
+  | 79.53 | 0.152 | 0.188 | 0.215 | 0.027 | FALLA |
+
+  α_surf crece con el tamaño y a v ≈ 2 no ha convergido. La superficie de las corridas de
+  partición (8,8,6) da α_surf entre 30 y 50 % por debajo de la (16,16,10).
+- **Consecuencia (a verificar, no ya aplicada):** los α_surf, α_ball y f_ball de CLAUDE.md y de
+  los borradores se midieron con (8,8,6); B2 indica que α_surf está subestimado y α_ball
+  sobreestimado en esa superficie. **No se ha recalculado ni corregido ningún valor
+  publicado.** α_CM y α_TB cambian menos con el tamaño pero tampoco son estables a 0.01
+  (máx 0.044 entre (8,8,6) y (16,16,10)).
+- **Cautelas:** (i) solo tres tamaños: no se sabe si α_surf converge con uno mayor;
+  (ii) los α se leen en el primer máximo de Zcm y `bounce.dat` se muestrea cada 20 pasos
+  (0.2/0.1/0.05 τ según dt); no se separó cuánto del desacuerdo en dt viene de ese
+  muestreo y cuánto de dinámica caótica de la bola; (iii) 4 réplicas dan poca potencia.
+- **B3 no se ejecutó.** Como está declarada (N = 1 móvil vs integración 1D con superficie
+  rígida) no puede cumplirse a 1e-3 por razones físicas: la superficie móvil absorbe
+  energía. Requiere cambiar el criterio (superficie congelada, átomo sobre un sitio de red);
+  eso es una modificación de la declaración previa y queda pendiente de decisión del
+  investigador.
+- **Estado:** registrada. Parte B: B1 FALLA, B2 FALLA a v ≈ 2 / PASA por poco a v ≈ 1, B3
+  pendiente. Pendientes: decidir B3; decidir si se añade una superficie mayor (p. ej.
+  24×24×14) para ver si α_surf converge; no usar valores de α_surf de (8,8,6) como definitivos
+  hasta entonces.
+
+### D-012, Parte B (continuación) — 2026-11-16 — Recálculo de la partición con superficie mayor
+
+- **Autorización (D-004):** el investigador autorizó lanzar el recálculo (8 corridas). Motivo:
+  B2 mostró que α_surf crece con la superficie (8,8,6) → (16,16,10).
+- **Código y datos:** `scripts/run_recalculo_superficie.sh` (exige `--go`; sin él solo lista),
+  `scripts/analizar_recalculo_superficie.py`; log `resultados/superficie/recalculo_superficie.log`;
+  datos `data/outputs/activo/recalculo_superficie/`. N = 79, c_ps = 0, dt = 0.005, T_ball = 0.
+  (16,16,10) × 6 alturas del sweep; (24,24,14) × 2 alturas (18.64 y 79.53). 8/8 completas.
+  Referencia (8,8,6): sweep antiguo `data/outputs/terminado/cluster_N79/`.
+- **α_surf vs tamaño** (8,8,6) → (16,16,10) → (24,24,14):
+  h0 = 18.64: 0.077 → 0.116 → 0.127 (16→24: +0.011, criterio < 0.01: **límite, falla por 0.001**);
+  h0 = 79.53: 0.156 → 0.215 → 0.217 (16→24: +0.003, **cumple**).
+  Para v > 0.9, α_surf sube +0.038…+0.059 de (8,8,6) a (16,16,10) en las 5 alturas.
+  Con (16,16,10) α_surf va de 0.079 (v = 0.67) a 0.215 (v = 2.0).
+- **N_c^ef** (de f_ball = (3N−3)/(3N−3+3N_c^ef)), media sobre las 5 alturas con v > 0.9:
+  (8,8,6) = 14.7; (16,16,10) = 26.2 (publicado: 25 ± 8). Por altura con (16,16,10):
+  26.3, 19.1, 24.5, 25.5, 35.7 (h0 = 18.64…79.53): **no es constante**, crece con v desde
+  h0 = 28.15 (19.1) a 79.53 (35.7). Con (24,24,14): 28.1 y 35.9.
+- **Qué NO se concluye:** (i) la convergencia en tamaño solo se comprobó en 2 alturas con
+  (24,24,14); en las otras 4 se supone por analogía; (ii) cada valor es de una sola corrida
+  determinista y B1 mostró variaciones de hasta 0.03 en α_TB y 0.025 en α_CM solo por dt:
+  los cambios en α_CM y α_TB están dentro de ese ruido, los de α_surf (0.04–0.06) no;
+  (iii) α_TB a h0 = 18.64 va 0.213 → 0.125 → 0.192 (no monótono, mayor que cualquier
+  tendencia con el tamaño); (iv) a v = 0.67 α_ball ≈ 0.06 y N_c^ef (96) no es fiable.
+- **No se ha modificado** CLAUDE.md, el borrador RBEF ni ninguna cifra publicada. Los α_surf
+  y α_ball de CLAUDE.md (tablas N = 79 y reproducción) provienen de (8,8,6) y están
+  subestimado/sobreestimado respectivamente (~0.04–0.06 en α_surf).
+- **Estado:** registrada. Pendientes: decidir si se reescriben los α_surf/α_ball de CLAUDE.md
+  y del manuscrito con (16,16,10); decidir si «N_c^ef constante» se mantiene dado que varía
+  19–36 con v; B3 sigue sin decidir.
