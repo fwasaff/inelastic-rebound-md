@@ -32,3 +32,23 @@ plan.
 **2026-08-08 — Explicar el exponente p=1.34 de la corrida esponja.** Ya no hay
 nada que explicar: la corrida es inválida (esponja en unidades lattice). No
 gastar tiempo en reconciliarlo con p≈1.0 de la corrida libre.
+
+**2026-09-11 — Videos del corte transversal (modos `ke`, `vz`, `chi`).**
+`scripts/render_corte_transversal.py` (commits 81c22d5 y e54c4c2, 10-ago) y los
+mp4 en `data/outputs/activo/ondas_N79_profunda_h28.15/`. Tentador porque el
+corte por el eje del impacto es, de verdad, la única vista donde se ven a la vez
+la longitudinal bajando, la Rayleigh corriendo y la estela caliente — y el modo
+χ por átomo separa visualmente onda de calor. Es **producto**, no medición: se
+hizo el mismo día que salió el resultado ξ frente/estela y no tiene destinatario
+ni fecha. Se retoma cuando haya reunión con Gonzalo agendada, y entonces con una
+sola figura, no con seis renders.
+
+**2026-09-11 — χ por átomo (media local de vecinos a 3 σ) como observable, no
+como color.** El modo `--modo chi` del render calcula, por átomo,
+u = velocidad media local y χ = |u|²/(|u|²+|v−u|²). Es una tercera definición de
+coherencia, distinta de η (muerta) y de C_amp (viva). Tentador porque es local y
+no necesita anillos. Aparcada por la misma razón que mató a χ global: no se ha
+mostrado que tenga plateau frente al cutoff de vecinos (3 σ es una elección, no
+una medida). Si C_amp sobrevive al ajuste de τ_th(v), no hace falta; si no
+sobrevive, este es el siguiente candidato y lo primero que hay que hacerle es la
+curva χ vs cutoff.

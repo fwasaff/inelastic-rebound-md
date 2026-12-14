@@ -1,0 +1,547 @@
+% =============================================================================
+% borrador_superficie_v0.tex — BORRADOR DE TRABAJO (no para enviar).
+% Línea B: superficie, onda o calor. Estado a 2026-10-29.
+% Compilar: pdflatex borrador_superficie_v0.tex (dos pasadas)
+% Cada cifra sale de: docs/bitacora/00_pregunta_activa.md, docs/protocolo/decisions.md
+% (D-003 a D-011), docs/auditoria/ y resultados/README.md.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tth}{\tau_{\mathrm{th}}}
+\newcommand{\tc}{\tau_{c}}
+\newcommand{\lammps}{\textsc{Lammps}}
+\newcommand{\estado}[1]{\textsc{[#1]}}
+\newcommand{\pc}{\,\textrm{\char37}}   % % sin la regla de espaciado de babel-spanish
+
+\title{\textbf{Un impacto, ¿onda o calor?}\\
+\large Medición de un tiempo de decaimiento de correlación en la superficie\\
+tras el impacto de un nanocúmulo, y los límites de su interpretación}
+\author{Felipe Wasaff}
+\date{Borrador de trabajo v0 --- 29 de octubre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Estado del documento.} Borrador para lectura interna. No es un manuscrito
+para enviar. Cada resultado lleva su estado según la auditoría del 15-oct-2026:
+\estado{CONFIRMADO}, \estado{PROVISIONAL}, \estado{EXPLORATORIO}, \estado{NO SOSTENIDO}
+o \estado{NO DEMOSTRADO}. Las referencias bibliográficas no se han verificado con DOI.
+}}\end{center}
+
+\begin{abstract}
+\noindent Estudiamos cómo se redistribuye la energía en la superficie de un cristal de
+Lennard-Jones tras el impacto de un nanocúmulo de 79 átomos, con la pregunta de si lo que
+entra es sonido coherente o calor. Medimos una longitud de correlación $\xi$ del campo de
+velocidades en anillos que el frente de energía ya atravesó y su tiempo de decaimiento
+$\tth$, en siete velocidades de impacto (rango $\times 4.5$ en $v$, $\times 20$ en
+$\eps\propto v^2$). Con el modelo declarado antes de los datos, $\tth = A\,\eps^{-b}$,
+obtenemos $b = 0.275 \pm 0.037$ (primer cruce) y $b\approx 0.30$ a $\sim 3\sigma$ (estimador
+integral con bootstrap por bloques). Sin embargo, la duración del contacto bola--superficie
+se acorta como $\tc \propto \eps^{-0.24}$, de modo que el acortamiento de $\tth$ es del
+mismo tamaño que el de la fuente. El exponente residual $b'$ de $\tth/\tc$ queda
+\emph{no determinado}: entre $-0.05$ y $+0.16$ según 60 definiciones declaradas de antemano,
+con dos de ellas por encima de $3\sigma$. Además, la validación del observable muestra que
+$\xi$ no es una longitud de coherencia (confunde escala con fracción de energía coherente) y
+que su caída no demuestra termalización. Concluimos que, con un solo barrido en $v$, el
+resultado $b>0$ no discrimina entre una superficie lineal forzada por una fuente más corta
+y una respuesta anarmónica, y proponemos los experimentos que sí lo harían. El trabajo
+documenta además un protocolo de declaraciones previas y auditoría adversarial.
+\end{abstract}
+
+% -----------------------------------------------------------------------------
+\section{Introducción}
+
+Cuando un nanocúmulo golpea una superficie cristalina, parte de la energía entra al
+sustrato. La pregunta es de qué forma: como un frente balístico que conserva coherencia
+mecánica, o como calor que se reparte entre muchos grados de libertad. La hipótesis que
+pone a prueba este trabajo (H1) es que la energía entregada se separa en un frente
+coherente y una estela que termaliza detrás, con un tiempo $\tth$ del orden del tiempo de
+dispersión fonónico, y que $\tth$ se acorta al aumentar la velocidad de impacto porque la
+anarmonicidad crece con la amplitud. La hipótesis nula (H0) es que no hay termalización en
+la ventana accesible: la respuesta es un transitorio elástico lineal más un campo difuso,
+y $\tth$ es independiente de la velocidad.
+
+El discriminador es $\tth(v)$, no el valor de $\tth$ en una corrida. El marco teórico lo
+motiva de dos maneras. Primero, $\tth$ juega el papel del tiempo de relajación de
+Cattaneo--Vernotte, que decide si la ecuación macroscópica del calor es parabólica o
+hiperbólica (ecuación del telégrafo) \cite{christov2005}. Segundo, la teoría de
+turbulencia de ondas predice, para redes no lineales con excitación homogénea, que el
+tiempo de termalización escala como $\eps^{-(n-2)}$ \cite{fu2018,wang2020}; el impacto
+localizado no cumple esas hipótesis, de modo que un exponente distinto no sería un fallo
+sino una afirmación física concreta.
+
+El antecedente más cercano para el observable es el cálculo de espectros de coherencia
+espacial y temporal a partir de dinámica molecular \cite{latour2017}, pero es de equilibrio
+y espectral; el nuestro es transitorio, local y pesado por amplitud. Hasta donde llegó una
+búsqueda del 11-sep-2026, no encontramos un trabajo que mida una longitud de coherencia
+resuelta en el tiempo tras un impacto en un cristal 3D y pruebe su dependencia con la
+amplitud; esa afirmación se refiere solo a esa búsqueda y no es una prueba de prioridad.
+
+Este documento reúne lo medido, y sobre todo lo que la auditoría posterior permite y no
+permite afirmar. Es, en buena medida, un resultado negativo con su protocolo.
+
+% -----------------------------------------------------------------------------
+\section{Sistema y simulación}
+
+Dinámica molecular con \lammps{} en unidades de Lennard-Jones (longitud $\sigma$, energía
+$\epsilon$, tiempo $\tau$, masa $m$). La superficie es un cristal FCC con parámetro de red
+$a_0 = 1.5496\,\sigma$, de $80\times80\times40$ celdas ($124\times124\times62\,\sigma$), con
+las dos capas inferiores fijas y condiciones no periódicas en $x,y$. El potencial entre
+átomos de la superficie y entre átomos de la bola es LJ completo con $r_c = 2.5\,\sigma$ y
+energía desplazada (\texttt{pair\_modify shift yes}); la interacción bola--superficie es
+puramente repulsiva ($c_{ps}=0$, tabla). La dinámica es NVE sin termostato, con
+$\Delta t = 0.005\,\tau$. La gravedad ($g = 0.026\,\sigma/\tau^2$) actúa solo sobre la bola.
+
+La bola es el cúmulo canónico de $N=79$ átomos (capa FCC completa), preminimizado. Se
+lanza desde siete alturas $h_0 = 10, 17, 28.15, 56.93, 79.03, 109, 140\,\sigma$. La
+velocidad de impacto es $v = \max|V_{\mathrm{cm},z}|$ antes del contacto, leída de
+\texttt{bounce.dat}: $0.597, 0.849, 1.140, 1.672, 1.986, 2.346, 2.667\,\sigma/\tau$. Los
+dumps por átomo se guardan cada $0.25\,\tau$.
+
+\paragraph{Estado de la bola.} La bola es sólida para $v\lesssim 1.7$ y se degrada con la
+velocidad: la fracción $S$ de enlaces iniciales que sobreviven baja suavemente desde
+$v\approx 0.85$ ($S=0.95$) hasta $S\approx 0.5$ en $v=2.67$, sin discontinuidad que permita
+señalar un punto de fusión. La frontera sólido/líquido parece estar entre $v\approx 1.67$ y
+$1.99$ \estado{PROVISIONAL}.
+
+\paragraph{Una trayectoria por velocidad.} El sistema es determinista (\texttt{velocity all
+set 0}): hay una sola trayectoria por $v$. No hay réplicas independientes; las
+incertidumbres que se dan abajo provienen de bootstrap sobre esa trayectoria.
+
+% -----------------------------------------------------------------------------
+\section{Observables y estimadores}
+
+\subsection{Frente, edad y anillos}
+Se mide el frente de energía como el radio más externo donde la energía cinética media por
+anillo supera una fracción $u$ (15\pc{}) de su máximo, y se ajusta una recta $r_f(t)$
+excluyendo los frames saturados contra el borde lateral. La \emph{edad} de un anillo es el
+tiempo transcurrido desde que el frente lo atravesó. Se usan tres anillos de $10\,\sigma$
+de ancho con borde exterior en $R = 25, 40, 50\,\sigma$.
+
+\subsection{Longitud de correlación}
+Con las velocidades de los átomos de la capa superior en un anillo, se calcula la
+correlación espacial pesada por amplitud
+\begin{equation}
+C_{\mathrm{amp}}(d) = \frac{\sum_{ij} \mathbf{v}_i\cdot\mathbf{v}_j}
+                           {\sum_{ij} |\mathbf{v}_i|\,|\mathbf{v}_j|},
+\end{equation}
+con la suma sobre pares a distancia $d$. Por Cauchy--Schwarz, término a término,
+$|C_{\mathrm{amp}}|\le 1$. Se usan dos estimadores de la longitud $\xi$:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \textbf{primer cruce}: primer $d$ donde $C_{\mathrm{amp}}$ cruza $1/e$. El primer
+        bin medible está en $1.125\,\sigma$, de modo que $20$--$35$\pc{} de los puntos
+        quedan censurados y se tratan con un ajuste Tobit;
+  \item \textbf{integral}: $\xi = \int_0^{d_{\max}} C_{\mathrm{amp}}(d)\,\mathrm{d}d$, sin
+        censura, con un piso fijado como parámetro de molestia.
+\end{itemize}
+
+\subsection{Tiempo de decaimiento}
+Para cada altura se ajusta $\xi(\text{edad}) = \xi_\infty + (\xi_0-\xi_\infty)\,
+e^{-\text{edad}/\tth}$ sobre edades de $0$ a $6\,\tau$, uniendo los tres anillos. Las
+incertidumbres de $\tth$ salen de bootstrap por puntos y, como control, por bloques
+móviles ($L=4,8$ frames, comparable a $\tth$), que respetan la correlación temporal. El
+exponente se obtiene por mínimos cuadrados ponderados en $\ln\tth$ frente a $\ln\eps$,
+con $\eps\propto v^2$; la incertidumbre se multiplica por el factor de Birge
+$\sqrt{\max(1,\chi^2/\mathrm{gl})}$.
+
+\subsection{Duración del contacto}
+La fuerza de contacto se reconstruye como $F_{\mathrm{rec}}(t) = M\,\mathrm{d}V_{\mathrm{cm},z}/\mathrm{d}t + Mg$,
+con $M=79$. Es la fuerza \emph{promediada} en $0.2\,\tau$; coincide con la fuerza directa
+bola--superficie calculada desde el dump salvo por la subestructura rápida. La duración
+principal es
+\begin{equation}
+\tc = \frac{\left(\int_W F\,\mathrm{d}t\right)^2}{\int_W F^2\,\mathrm{d}t},
+\end{equation}
+con $W$ el intervalo donde $F>1\pc{}\,F_{\max}$ (cambia $\le 2.4$\pc{} con umbrales de
+$0.1$ a $5$\pc{}).
+
+\subsection{Protocolo}
+El análisis siguió un protocolo explícito: el modelo, el test y la regla de decisión se
+escriben \emph{antes} de ver los datos (declaraciones previas, \texttt{docs/protocolo/}),
+todo lo decidido después se rotula \estado{EXPLORATORIO} y no reemplaza a lo declarado, y
+cada resultado pasó por una revisión adversarial independiente. Un resultado puede
+quedar \estado{CONFIRMADO}, \estado{PROVISIONAL}, \estado{NO SOSTENIDO} o
+\estado{NO DEMOSTRADO}. La lista de declaraciones y decisiones está en el Apéndice.
+
+% -----------------------------------------------------------------------------
+\section{Resultados}
+
+\subsection{$\tth(v)$ y el exponente $b$}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrcc}
+\toprule
+$h_0$ [$\sigma$] & $v$ [$\sigma/\tau$] & $\tth$ [$\tau$] (primer cruce) & $T_{\mathrm{ef}}$ (apogeo)\\
+\midrule
+10    & 0.597 & $2.43\pm0.21$ & 0.013\\
+17    & 0.849 & $2.47\pm0.52$ & 0.069\\
+28.15 & 1.140 & $1.76\pm0.24$ & 0.147\\
+56.93 & 1.672 & $1.29\pm0.12$ & 0.273\\
+79.03 & 1.986 & $1.22\pm0.11$ & 0.257\\
+109   & 2.346 & $1.15\pm0.11$ & 0.296\\
+140   & 2.667 & $1.18\pm0.13$ & 0.391\\
+\bottomrule
+\end{tabular}
+\caption{Tiempo de decaimiento $\tth$ por altura (ajuste Tobit del primer cruce, bootstrap
+de puntos). $T_{\mathrm{ef}} = 2T_B/(3N-3)$ es la temperatura efectiva interna de la bola
+en el apogeo.}
+\end{table}
+
+El modelo $\tth = A\,\eps^{-b}$ se declaró el 2026-10-11, antes de lanzar las corridas
+nuevas. Con las siete alturas da $b = 0.275\pm0.037$ ($7.5\sigma$, $A=1.84$,
+$\chi^2/\mathrm{gl}=2.4/5$) \estado{CONFIRMADO como número}. El valor depende del
+estimador y del esquema de remuestreo (Tabla~\ref{tab:b}):
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Estimador (7 alturas) & puntos & bloques $L=4$ & bloques $L=8$\\
+\midrule
+primer cruce            & $0.273\pm0.036$ ($7.5\sigma$) & $0.280\pm0.041$ & $0.276\pm0.039$\\
+integral (piso = mediana) & $0.263\pm0.063$ ($4.2\sigma$) & $0.295\pm0.096$ ($3.1\sigma$) & $0.297\pm0.100$ ($3.0\sigma$)\\
+integral (piso = 0)       & $0.281\pm0.063$ ($4.5\sigma$) & $0.313\pm0.098$ ($3.2\sigma$) & $0.299\pm0.096$ ($3.1\sigma$)\\
+\bottomrule
+\end{tabular}
+\caption{Exponente $b$ de $\tth\propto\eps^{-b}$. El valor es estable ($0.26$--$0.31$); lo
+que cambia es la significancia.}
+\label{tab:b}
+\end{table}
+
+La regla de decisión escrita antes del estimador integral (que $b_{\mathrm{int}}/\sigma\ge3$
+y la diferencia con el primer cruce sea $<2\sigma$) se cumple \emph{por poco}. Con el
+integral, la significancia depende de las alturas con la bola degradada: quitando $h_0=109$
+y $140$ baja a $1.7$--$1.9\sigma$, y con solo la bola sólida ($v\le1.67$, cuatro puntos) a
+$1.1$--$1.9\sigma$, mientras el primer cruce se mantiene en $\sim4.5\sigma$
+\estado{EXPLORATORIO}. En todos los casos hay una sola trayectoria por velocidad, y
+con el bootstrap por bloques entre 25 y 35\pc{} de las réplicas del integral no dan un
+$\tth$ válido, lo que puede subestimar $\sigma_b$ \estado{PROVISIONAL}.
+
+\subsection{La fuente se acorta con la energía}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$h_0$ & $v$ & $F_{\max}$ [$\epsilon/\sigma$] & $\tc=\tau_{\mathrm{eff}}$ & J/$F_{\max}$ & $|W|$\\
+\midrule
+10    & 0.597 & 37.9  & 3.575 & 2.565 & 5.2\\
+17    & 0.849 & 47.6  & 3.202 & 2.352 & 4.8\\
+28.15 & 1.140 & 71.1  & 2.605 & 1.882 & 4.0\\
+56.93 & 1.672 & 130.1 & 2.231 & 1.502 & 3.6\\
+79.03 & 1.986 & 166.4 & 2.032 & 1.379 & 3.2\\
+109   & 2.346 & 209.0 & 1.902 & 1.308 & 2.9\\
+140   & 2.667 & 253.8 & 1.780 & 1.214 & 2.6\\
+\bottomrule
+\end{tabular}
+\caption{Duración de contacto con tres definiciones de envolvente (tiempos en $\tau$).}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig_fuente.png}
+\caption{Fuerza de contacto reconstruida, $F_{\mathrm{rec}}=M\,\mathrm{d}V_{\mathrm{cm},z}/\mathrm{d}t+Mg$.
+(a) $F_{\mathrm{rec}}(t)$ por velocidad de impacto, alineada en el máximo. (b) Forma normalizada
+y reescalada por $\tc$: con $v\ge1.67$ las curvas colapsan. A $v=0.60$ se conserva un segundo
+máximo real; la ``cola'' aparente de $v=0.85$ desaparece alineando por el centroide, de modo
+que la fuente no es una familia de un solo parámetro solo a la menor velocidad.}
+\label{fig:fuente}
+\end{figure}
+
+
+Todas las medidas de envolvente dan un exponente $b_c = 0.21$--$0.28$ ($\tau_{\mathrm{eff}}$:
+$0.239\pm0.009$; J/$F_{\max}$: $0.264\pm0.014$; $|W|$: $0.228\pm0.017$) \estado{CONFIRMADO}.
+El FWHM da $0.33$, pero la fuerza tiene submáximos al $75$--$95$\pc{} del máximo y el FWHM
+y el instante del pico dependen de cuál gane el máximo; por eso se trata como medida mal
+condicionada y no entra en los criterios. Como referencia (inferido, no medido): una ley de
+contacto $F\propto\delta^m$ da $\tc\propto v^{(1-m)/(1+m)}$, y $b_c=0.239$ corresponde a
+$m\approx2.8$, un contacto que se endurece con la carga más rápido que el hertziano
+($m=1.5$, $b_c\approx0.1$), coherente con la repulsión $r^{-12}$.
+
+\emph{El resultado central de esta sección es que $b\approx0.27$ y $b_c\approx0.24$ tienen
+el mismo tamaño.}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig_tau_vs_eps.png}
+\caption{(a) Tiempo de decaimiento $\tth$ (primer cruce e integral) y duración de contacto
+$\tc$ frente a $\eps\propto v^2$, con ajustes de ley de potencias; las tres pendientes son
+comparables ($b=0.27$, $b=0.27$, $b_c=0.24$). (b) Cociente $\tth/\tc$: la pendiente residual
+$b'$ es compatible con cero con la definición principal de $\tc$. Barras: bootstrap del
+ajuste de $\tth$; $\sigma_b$ con factor de Birge.}
+\label{fig:tau}
+\end{figure}
+
+
+
+\subsection{Exponente residual $b'$}
+
+Si $\tth\propto\tc$ y $\tc\propto\eps^{-b_c}$, entonces $b$ explicaría solo $b_c$ y el
+residuo $b'$ de $\tth/\tc\propto\eps^{-b'}$ mediría una dependencia adicional con la
+amplitud. Con la definición principal de $\tc$ y el primer cruce, $b'=+0.039\pm0.036$
+($1.1\sigma$): compatible con cero. Una revisión adversarial mostró que $b'$ depende de
+tres decisiones de análisis (cómo se define $\tc$, qué umbral $u$ define la edad y qué
+ancho tiene el anillo), con valores que van de $-3.4\sigma$ a $+3$--$4\sigma$ en una
+exploración aproximada. Para acotarlo se declaró una malla antes de calcularla: cinco
+definiciones de $\tc$ (sin el FWHM), dos estimadores, tres umbrales ($u=0.10,0.15,0.20$) y dos
+anchos de anillo ($10,15\,\sigma$), 60 celdas, con una regla de lectura simétrica.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lc}
+\toprule
+Celdas calculadas & 60 de 60 (ninguna descartada)\\
+Rango de $b'$ & $-0.053$ a $+0.156$\\
+Media; desviación estándar entre celdas & $+0.038$; $0.051$ ($\sigma_B$ media $0.050$)\\
+$z$ máximo / mínimo & $+3.6$ / $-1.1$\\
+Celdas con $z\ge+2$ / $z\le-2$ & $20$\pc{} / $0$\pc{}\\
+Estimador integral: $\max|z|$ & $1.2$\\
+\bottomrule
+\end{tabular}
+\caption{Malla de definiciones para $b'$ (7 alturas; $z=b'/\sigma$ con factor de Birge).}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig_malla_bprima.png}
+\caption{Exponente residual $b'$ en las 60 celdas de la malla declarada (siete alturas):
+dos estimadores, tres umbrales $u$, dos anchos de anillo y cinco definiciones de $\tc$.
+Barras: $\sigma$ con factor de Birge. Marcadores rellenos: $|z|\ge3$. Línea discontinua:
+$b=0.275$, el exponente de $\tth$ sin descontar la fuente.}
+\label{fig:malla}
+\end{figure}
+
+Dos celdas superan $3\sigma$ (primer cruce, $u=0.20$, $\tau_{\mathrm{spec}}$:
+$+3.2\sigma$ y $+3.6\sigma$). Por la regla escrita antes, \textbf{$b'$ queda no
+determinado} \estado{CONFIRMADO como resultado de la regla}. Matices: las celdas no son
+independientes (comparten $\tth$ entre las cinco definiciones de $\tc$); todas las que
+pasan $2\sigma$ son del primer cruce, que tiene los puntos censurados, y su deriva crece con
+$u$; y los extremos negativos que sugería la exploración aproximada solo aparecen con el
+FWHM, que no entra en el criterio. El sistemático entre celdas ($0.051$) es del mismo
+tamaño que la incertidumbre estadística ($0.050$), no tres veces mayor.
+
+En ninguna celda $b'$ se acerca a $b\approx0.27$: el máximo es $0.156$. Por eso la
+duración de la fuente explica una parte grande del acortamiento, pero \emph{un residuo
+positivo de hasta $\sim0.15$ no se puede descartar}. La frase ``$\tth/\tc$ no depende de
+la energía'' no es sostenible \estado{NO SOSTENIDO}.
+
+\subsection{Qué mide $\xi$}\label{sec:valid}
+
+La validación del observable con campos sintéticos y con los datos reales arrojó:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item La implementación recupera la escala de $C_{\mathrm{amp}}$ en campos gaussianos y
+        oscilantes con un sesgo de $\le5$\pc{} respecto de una referencia independiente
+        \estado{CONFIRMADO}.
+  \item $\xi$ \textbf{no es una longitud de coherencia}: confunde escala y fracción de
+        energía coherente (campos con la misma escala pero distinta fracción coherente dan
+        el mismo $\xi$); en base local su nivel lo domina el modo axisimétrico largo; el
+        primer cruce está censurado por ambos lados (piso en $1.125\,\sigma$ y NaN más
+        allá de $d_{\max}$); y el integral no es monótono cuando $C$ oscila
+        \estado{CONFIRMADO}.
+  \item Cualquier estadística tomada en un solo instante es ciega a la pérdida temporal de
+        fase (analítico): en un control, la correlación temporal cae de $1.00$ a $0.02$ y
+        $\xi_1$ no cambia ($4.55\to4.58$).
+  \item Un pulso sin ninguna pérdida de fase, pasado por el mismo análisis, da un $\tth$
+        finito que crece con la duración del pulso. La caída de $\xi$ no es evidencia de
+        termalización.
+  \item El campo que queda tras el pulso no es ruido: está anticorrelacionado a $\sim2\sigma$
+        en las siete corridas. El piso de $\xi$ no puede leerse como ``calor'', y su
+        naturaleza no está identificada.
+  \item Con $\xi_1$ solo, dilución con fondo incoherente y cambio de escala no se
+        distinguen. El residuo de forma de $K(d)$ sí los separa en sintéticos; en la
+        dinámica molecular indica que la caída de $\xi_1$ no es solo dilución de una forma
+        coherente fija, sin identificar qué cambia la forma (descriptivo).
+\end{itemize}
+Por eso se \textbf{retira la interpretación de $\tth$ como tiempo de termalización}. Los
+números de $\tth$ se conservan como resultados del estimador original. Dentro de la ventana,
+la anticorrelación tardía y la anisotropía $f_z\approx0.8$--$0.9$ (frente a $1/3$ de la
+equipartición) son incompatibles con equilibrio local, pero eso tampoco demuestra una
+termalización parcial: no se ha medido un observable de equipartición.
+
+\subsection{Línea base lineal y velocidad del frente}
+
+Para fijar la referencia lineal se calcularon, con un cálculo estático de la red (sin
+dinámica), las constantes elásticas del cristal con el potencial truncado y desplazado.
+La red de la simulación resulta de presión nula ($P(a_0)=+0.0005\,\epsilon/\sigma^3$) y se
+cumple la relación de Cauchy $C_{12}=C_{44}$, como corresponde a un potencial de pares.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+& valor & unidades\\
+\midrule
+$C_{11}$ & 97.72 & $\epsilon/\sigma^3$\\
+$C_{12}=C_{44}$ & 55.63 & $\epsilon/\sigma^3$\\
+$c_L$ ([100]) & 9.534 & $\sigma/\tau$\\
+$c_T$ ([100]) & 7.194 & $\sigma/\tau$\\
+$c_R$ ((001), propagación [100]) & 5.258 & $\sigma/\tau$\\
+\bottomrule
+\end{tabular}
+\caption{Constantes elásticas y velocidades de onda del cristal ideal ($\rho=1.075$). El
+solver de Rayleigh se validó contra el caso isótropo exacto ($c_R/c_T=0.9194$ para
+$\nu=1/4$).}
+\end{table}
+
+\paragraph{Velocidad del frente de energía.} Medida por umbral, vale $4.76\,\sigma/\tau$
+en la losa delgada de $4.65\,\sigma$ y $5.66$, $5.83$, $6.04\,\sigma/\tau$ (tres alturas)
+y $5.7$--$6.2\,\sigma/\tau$ (siete) en la losa profunda, creciente con $v$. Aplicando la
+regla escrita antes: $4.76$ y $5.66$--$5.70$ son compatibles con Rayleigh ($\pm10$\pc{});
+$5.83$--$6.20$ son más rápidas que $c_R$ y menores que $c_T$ ($1.11$--$1.18\,c_R$). Esto
+\textbf{no demuestra} una onda de Rayleigh: se compara un frente por umbral con una
+velocidad de fase lineal, y un frente por umbral puede adelantarse a la fase si el pulso
+cambia de forma o de amplitud al propagarse \estado{NO DEMOSTRADO}. La losa delgada
+($4.65\,\sigma$, mucho menor que $\lambda$) probablemente opera además en régimen de placa (no demostrado).
+
+\paragraph{La velocidad longitudinal usada hasta ahora no es correcta.} Los análisis previos
+usaban $c_L = 8.28\,\sigma/\tau$, sin derivación en el repositorio; el cristal da
+$c_L=9.534$ ($-13$\pc{}) \estado{NO VERIFICADO}. Medida directamente, la velocidad con que
+baja el pico de energía por la losa es $5.4$--$7.2\,\sigma/\tau$ (mediana $6.5$), distinta
+de ambos valores; no está identificado el porqué (¿cizalla dominante?, ¿pulso no lineal?).
+
+\subsection{Ventana temporal}
+
+El ajuste de $\tth$ usa edades de $0$ a $6\,\tau$, pero el filtro de saturación lateral
+(el frente alcanza el borde de la caja, a $\sim62\,\sigma$) descarta todo frame posterior a
+$\approx 8.75$--$9.3\,\tau$ del impacto. Todos los puntos de ajuste tienen
+$t-t_{\mathrm{imp}}\le9.05\,\tau$. El eco más temprano del fondo rígido de la losa
+profunda ($57.3\,\sigma$) volvería a $12.0$--$12.9\,\tau$ con $c_L=9.534$. Una
+comprobación declarada de antemano (cortes que excluyen puntos posteriores al eco) no
+excluyó ningún punto, de modo que \emph{el eco no condiciona $b$ porque los datos nunca
+llegan hasta él}; no es una prueba de robustez frente a un eco que sí estuviera presente.
+La ``ventana limpia'' de $13.85\,\tau$ citada hasta ahora estaba sobrestimada, pero no
+condiciona ningún resultado actual.
+
+% -----------------------------------------------------------------------------
+\section{Discusión}
+
+\paragraph{Qué se puede afirmar.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item $\tth$ medido con el estimador de primer cruce se acorta como $\eps^{-0.27}$ en un
+        rango $\times20$ en energía, con dos estimadores y varios esquemas de
+        remuestreo que dan el mismo valor de $b$.
+  \item La duración del contacto se acorta como $\eps^{-0.24}$ con cualquier definición de
+        envolvente.
+  \item El acortamiento de $\tth$ tiene el mismo tamaño que el de la fuente. Por tanto,
+        $b>0$ \emph{no basta} como evidencia de anarmonicidad.
+  \item $\xi$ no es una longitud de coherencia, y su caída no demuestra termalización.
+\end{enumerate}
+
+\paragraph{Qué no se puede afirmar.}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Que $\tth/\tc$ no depende de la energía: $b'$ está no determinado, con un residuo
+        positivo de hasta $\sim0.15$ sin descartar.
+  \item Que la superficie termaliza, ni en cuánto tiempo.
+  \item Que el frente sea una onda de Rayleigh.
+  \item Nada sobre H1 en uno u otro sentido: $b>0$ no la apoya ni la contradice.
+\end{itemize}
+
+\paragraph{Qué lo decidiría.} Con un solo diseño en $v$, $\tc$ y $\eps$ varían juntos y
+cualquier cantidad $\propto\eps^{-0.26}$ explicaría $b$ igual que $\tc$. Hacen falta
+experimentos que desacoplen la fuente de la amplitud:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Respuesta lineal forzada}: forzar un semiespacio elástico lineal (el
+        problema de Lamb, con solución exacta de Cagniard--de Hoop \cite{johnson1974,kausel2013})
+        o la red armónica de la losa con la fuerza $F_{\mathrm{rec}}(t)$ medida, y comparar con la
+        dinámica molecular. Lo que la dinámica molecular haga distinto es anarmonicidad por
+        construcción. No requiere dinámica nueva; ya se dispone de las constantes elásticas,
+        y falta decidir la distribución espacial de la fuerza sobre la superficie.
+  \item \textbf{Parejas $(N,v)$ con igual fuerza máxima}, o una superficie lineal forzada
+        directamente: desacoplan $\tc$ de la amplitud. Requieren dinámica nueva.
+  \item \textbf{Réplicas independientes} con ruido térmico solo en la bola (preparadas, no
+        lanzadas): dan una $\sigma$ que no venga de una sola trayectoria.
+  \item \textbf{Un observable de redistribución} (equipartición por componentes, curtosis
+        local con la media restada) que sí discrimine onda de calor, en lugar de $\xi$.
+\end{itemize}
+
+\paragraph{Limitaciones.}
+Una trayectoria por velocidad; $20$--$35$\pc{} de puntos censurados en el primer cruce y
+una deriva con el umbral; los extremos de $v$ están en el régimen en que la bola se
+degrada; el rango de $v$ con bola sólida ($\times2.8$) no tiene brazo de palanca suficiente
+para el estimador prudente; la elección de $\xi$ como observable y del detector de edad no
+se cubrió en la malla; y las constantes elásticas son del cristal ideal, sin la superficie
+relajada ni el espesor finito de la losa.
+
+% -----------------------------------------------------------------------------
+\section{Conclusión}
+
+El exponente $b\approx0.27$ es un número firme, pero su interpretación como firma de
+anarmonicidad no se sostiene: es del mismo tamaño que el acortamiento del contacto, el
+exponente residual queda no determinado, y el observable $\xi$ no mide coherencia ni
+demuestra termalización. Lo que aporta este trabajo, en su estado actual, es un resultado
+negativo acotado, un observable cuyos límites están caracterizados, y un protocolo
+(declaración previa, regla de lectura simétrica, revisión adversarial) que permitió
+descartar lecturas atractivas pero falsas. El experimento que respondería la pregunta, la
+respuesta lineal forzada por la fuerza medida, es factible con los datos ya existentes.
+
+% -----------------------------------------------------------------------------
+\appendix
+\section{Declaraciones previas y decisiones}
+
+\begin{center}\small
+\begin{tabular}{lp{10.4cm}}
+\toprule
+Registro & Contenido\\
+\midrule
+D-003 & Declaración previa de P1: fuerza reconstruida, definiciones de $\tc$, regla de lectura\\
+D-007 / D-008 & Declaración y resultado de P2: validación del observable; se retira $\tth$ como tiempo de termalización\\
+D-009 & Malla de 60 definiciones para $b'$: resultado ``no determinado''\\
+D-010 & P3: constantes elásticas y velocidades de onda; $c_L=8.28$ no verificado\\
+D-011 & Comprobación del eco vertical: resultado vacío (ningún punto excluido)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Los textos completos están en \texttt{docs/protocolo/} y los informes en
+\texttt{docs/auditoria/}. Los números de las tablas provienen de los logs en
+\texttt{data/outputs/activo/}, con copias versionadas en \texttt{resultados/superficie/}.
+
+\section{Estado de los resultados}
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Resultado & Estado & Nota\\
+\midrule
+$b = 0.275\pm0.037$ (primer cruce) & \estado{CONFIRMADO} & como número\\
+$b\approx0.30$ a $3\sigma$ (integral, bloques) & \estado{PROVISIONAL} & $\sigma_b$ probablemente optimista\\
+$b_c = 0.24$ (contacto) & \estado{CONFIRMADO} & cualquier envolvente: $0.21$--$0.28$\\
+$b'$ & no determinado & rango $-0.05$ a $+0.16$\\
+$b>0$ implica anarmonicidad & \estado{NO SOSTENIDO} & la fuente explica una parte grande\\
+$\xi$ es longitud de coherencia & \estado{NO DEMOSTRADO} & confunde escala y fracción\\
+Termalización de la superficie & \estado{NO DEMOSTRADO} & sin observable de equipartición\\
+Onda de Rayleigh & \estado{NO DEMOSTRADO} & compatible, no demostrada\\
+$c_L=8.28$ & \estado{NO VERIFICADO} & la red da $9.534$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% -----------------------------------------------------------------------------
+\begin{thebibliography}{99}\small
+\bibitem{christov2005} C.~I. Christov y P.~M. Jordan, Phys. Rev. Lett. (2005), paradoja de
+  la conducción de calor con segundo sonido en medios en movimiento. \emph{[por verificar]}
+\bibitem{fu2018} Fu \emph{et al.}, Phys. Rev. E (2018), escala universal del tiempo de
+  termalización en redes unidimensionales. \emph{[por verificar]}
+\bibitem{wang2020} Wang \emph{et al.}, Phys. Rev. Lett. (2020), termalización de redes
+  clásicas bi- y tridimensionales. \emph{[por verificar]}
+\bibitem{latour2017} B.~Latour, S.~Volz y Y.~Chalopin, Phys. Rev. B (2017),
+  distinción entre coherencia espacial y temporal de fonones. \emph{[por verificar autoría]}
+\bibitem{johnson1974} L.~R. Johnson, Geophys. J. Int. (1974), función de Green del problema
+  de Lamb. \emph{[por verificar]}
+\bibitem{kausel2013} E.~Kausel, Proc. R. Soc. A (2013), ``El problema de Lamb en su forma
+  más simple''. \emph{[por verificar]}
+\end{thebibliography}
+
+\end{document}

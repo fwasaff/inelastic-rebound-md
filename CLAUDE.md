@@ -26,7 +26,7 @@ nanocúmulo Lennard-Jones sobre una superficie FCC bajo gravedad constante.
 El canal potencial α_VB ≈ α_TB (virial de sólido casi armónico; el exceso
 α_VB − α_TB crece con v y es la parte genuinamente anarmónica).
 
-**REFORMULACIÓN tras arbitraje simulado (2026-07-03, ver docs/arbitraje/carta_respuesta_referi.md):**
+**REFORMULACIÓN tras arbitraje simulado (2026-07-03, ver docs/manuscritos/rbef/arbitraje/carta_respuesta_referi.md):**
 La equipartición se aplica a la energía DISIPADA, no a E₀. Cantidad correcta:
 
 ```
@@ -38,7 +38,7 @@ con N_c^ef ≈ 25 ± 8 CONSTANTE (no ≈290, no =N). Consecuencia: f_ball → 1
 N_c^ef≈25 << N_c^geom≈45-90 << N_c^part≈300-410 (la superficie es un
 reservorio ancho pero casi elástico). El viejo N_c≈290 coincidía por
 accidente con N_c^part. La bola es sólida para v≲1.7 y se funde en v≈2.
-Manuscrito revisado: docs/manuscrito/borrador_rbef_v2.tex.
+Manuscrito revisado: docs/manuscritos/rbef/borrador_rbef_v2.tex.
 
 **Nota sobre N:** Los shells FCC completos centrados en un sitio de red son
 N=13, 55, 79, 87, ... El shell completo N=79 (r < 2.45σ) es el cluster
@@ -61,38 +61,27 @@ git fetch origin && git status
 
 ## Estructura del repositorio
 
+Mapa completo y cómo navegarlo: `docs/README.md`. Equivalencias de rutas
+antiguas: `docs/MAPA_RUTAS.md`.
+
 ```
 inelastic-rebound-md/
-├── CLAUDE.md                           ← este archivo
-├── lammps/
-│   ├── in.bounce_reprod                ← reproducción 2012 (create_atoms, N variable)
-│   ├── in.bounce_cluster               ← versión mejorada: cluster fijo pre-minimizado
-│   ├── in.minimize_cluster             ← minimiza un cluster en vacío
-│   └── clusters/                       ← geometrías de bola pre-minimizadas
-│       ├── cluster_N1_min.dat          (1 átomo)
-│       ├── cluster_N2_min.dat          (2 átomos)
-│       ├── cluster_N7_min.dat          (7 átomos)
-│       ├── cluster_N13_min.dat         (13 átomos)
-│       ├── cluster_N55_min.dat         (55 átomos)
-│       └── cluster_N79_min.dat         (79 átomos — cluster canónico, shell FCC completo)
-├── scripts/
-│   ├── gen_tabla_repulsiva.py          ← genera tabla LJ repulsiva (c=0)
-│   ├── gen_cluster_init.py             ← genera geometría FCC inicial de un cluster
-│   ├── run_reprod.sh                   ← corre las 6 alturas del paper 2012
-│   ├── analizar_reprod.py              ← extrae rebotes, alturas, COR
-│   ├── analizar_reprod_fisica.py       ← partición energética (4 figuras)
-│   └── analizar_gr.py                  ← función de distribución g(r) de la bola
-├── docs/
-│   ├── manuscrito/
-│   │   ├── borrador_rbef_v2.tex        ← manuscrito ACTIVO (RBEF, post-arbitraje)
-│   │   ├── einstein_approach.tex       ← nota teórica complementaria
-│   │   └── historico/                  ← borradores previos (rbef, rbf, rbf_en, rebotes_gravedad)
-│   ├── arbitraje/                      ← informes de arbitraje simulado + carta de respuesta
-│   ├── reunion_gonzalo/                ← material de reuniones (presentación, guiones, videos)
-│   └── figuras_rbef/                   ← figuras compartidas entre manuscrito/ y reunion_gonzalo/
-└── data/
-    └── outputs/
-        └── reprod_2012/                ← resultados (ignorado por git)
+├── CLAUDE.md, README.md
+├── lammps/                 ← inputs (in.bounce_cluster, in.bounce_reprod, in.minimize_cluster)
+│   └── clusters/           ← bolas pre-minimizadas N=1,2,7,13,55,79 (N=79 canónico)
+├── scripts/                ← 76 scripts planos; clasificados en scripts/INDEX.md
+├── data/outputs/           ← corridas y salidas (70 GB, NO versionado): activo/ terminado/ retirado/
+├── resultados/             ← registro de resultados (README.md) + figuras de la línea superficie
+└── docs/
+    ├── bitacora/           ← 00_pregunta_activa.md (UNA pregunta), sesiones/, ideas_aparcadas.md
+    ├── protocolo/          ← declaraciones previas, decisions.md, evidence_matrix.md, roadmap.md
+    ├── auditoria/          ← auditoría 2026-10-15 + matriz de resultados
+    ├── literatura/         ← estado del arte
+    ├── manuscritos/
+    │   ├── rbef/           ← borrador_rbef_v2.tex (ACTIVO), figuras/, arbitraje/
+    │   ├── notas_teoricas/ ← einstein_approach, equiparticion_y_virial, onda_vs_calor_fonones
+    │   └── comparacion_2012/
+    └── reuniones/gonzalo/  ← presentaciones, guiones, videos
 ```
 
 ---
@@ -101,16 +90,16 @@ inelastic-rebound-md/
 
 ### COMPLETADO: Sweep N ∈ {13, 55, 79, 87} × 6 alturas (c_ps=0)
 
-| N   | α_TB plateau (v>1.1) | Nc_eff | Predicción Nc=290 | Estado plateau      |
+| N   | α_TB meseta (v>1.1) | Nc_eff | Predicción Nc=290 | Estado meseta      |
 |-----|----------------------|--------|-------------------|---------------------|
-| 13  | 0.066 (no plateau)   | ~169   | 0.040             | ✗ aún creciendo     |
+| 13  | 0.066 (sin meseta)   | ~169   | 0.040             | ✗ aún creciendo     |
 | 55  | 0.217                | ~195   | 0.157             | ✓ aprox. constante  |
 | 79  | 0.244                | ~241   | 0.212             | ✓ constante         |
 | 87  | 0.250                | ~258   | 0.229             | ✓ constante         |
 
 **Hallazgos del sweep:**
 1. α_TB aumenta monótonamente con N ✓ (confirma la tendencia)
-2. N=13 NO alcanza el plateau en v ≤ 2.0σ/τ — el cluster es demasiado rígido
+2. N=13 NO alcanza la meseta en v ≤ 2.0σ/τ — el cluster es demasiado rígido
 3. Nc_eff crece con N (no constante): sugiere Nc ∝ área de contacto ∝ N^(2/3)
 4. La fórmula captura la tendencia pero subestima α_TB por ~10–25%
 
@@ -126,7 +115,7 @@ inelastic-rebound-md/
 - Esto da la figura clave para el artículo nuevo
 
 ### Paso B — Observar h* (simulación larga)
-Correr h₀=28σ, N=79, 5000τ para verificar convergencia al plateau
+Correr h₀=28σ, N=79, 5000τ para verificar convergencia a la meseta
 h* = T_B/(Mg) predicho por Gutiérrez 2012.
 
 ### Paso C — Adhesión c_ps=1
@@ -272,3 +261,8 @@ se miden relativas a z₀. El parámetro LAMMPS h0 se mide desde z_box_top
 - Argón: ε ≈ 0.0104 eV, σ ≈ 3.4 Å, τ ≈ 2.15 ps, m = 39.95 uma
 - Scripts de análisis: Python simple (numpy + matplotlib + scipy)
 - No usar framework OOP; un script por tarea
+- Terminología (acordada 2026-11-27, sin anglicismo «plateau»):
+  - **converge / convergencia en tamaño, dt, celda** = el valor deja de cambiar al refinar un
+    parámetro numérico (comprobación de artefacto).
+  - **meseta / no depende de v** = una cantidad física deja de variar con la velocidad de
+    impacto (p. ej. α_TB para v > 0.9).

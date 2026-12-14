@@ -4,7 +4,7 @@ Simulación de dinámica molecular (LAMMPS, unidades LJ) del impacto de un
 nanocúmulo Lennard-Jones sobre una superficie FCC bajo gravedad constante:
 ¿a dónde se va la energía de una pelota que rebota?
 
-Manuscrito: `docs/manuscrito/borrador_rbef_v2.tex` (Revista Brasileira de
+Manuscrito: `docs/manuscritos/rbef/borrador_rbef_v2.tex` (Revista Brasileira de
 Ensino de Física, sección Artigos Gerais).
 
 ## Requisitos
@@ -58,10 +58,13 @@ python3 scripts/fig_Nc_escalas.py     # Figura 4 del manuscrito
 
 ```
 inelastic-rebound-md/
-├── lammps/            # scripts de simulación (.in) y cúmulos pre-minimizados
-├── scripts/           # generación de geometrías y análisis (Python)
-├── docs/              # manuscrito/, arbitraje/, reunion_gonzalo/, figuras_rbef/
-└── data/outputs/      # resultados de simulación (no versionado)
+├── lammps/          # scripts de simulación (.in) y cúmulos pre-minimizados
+├── scripts/         # simulación, análisis y figuras (índice en scripts/INDEX.md)
+├── data/outputs/    # corridas y salidas (no versionado)
+├── resultados/      # registro de resultados y figuras de la línea superficie
+└── docs/            # bitácora, protocolo, auditoría, literatura, manuscritos, reuniones
 ```
+
+Punto de entrada para orientarse: `docs/README.md`.
 
 Ver `CLAUDE.md` para el estado detallado del proyecto y la hoja de ruta.

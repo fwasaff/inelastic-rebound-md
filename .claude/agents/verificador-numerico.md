@@ -32,8 +32,8 @@ data/outputs/<run>/bounce.dat        ← crudo (LAMMPS)
       ↓ scripts/analizar_*.py, medir_*.py
 tablas / figuras derivadas           ← data/outputs/*.pdf, tabla_orient.txt
       ↓
-docs/manuscrito/borrador_rbef_v2.tex ← lo que se publica
-docs/reunion_gonzalo/*.tex           ← lo que se presenta
+docs/manuscritos/rbef/borrador_rbef_v2.tex ← lo que se publica
+docs/reuniones/gonzalo/*.tex           ← lo que se presenta
 CLAUDE.md                            ← el estado declarado del proyecto
 ```
 
@@ -79,8 +79,8 @@ los documentos, o se quedó huérfano?).
   las del manuscrito son promedios sobre **5 orientaciones**. Deben diferir.
   Solo repórtalo si `CLAUDE.md` se presenta como el número publicable, o si la
   diferencia excede la σ entre orientaciones.
-- `docs/manuscrito/historico/` y los borradores previos son archivo: no los
-  audites salvo que Felipe lo pida.
+- Los borradores previos se eliminaron del árbol (siguen en el historial de git
+  antes del commit de reorganización): no los audites.
 - Diferencias de redondeo dentro de la última cifra significativa declarada.
 
 ## Cómo trabajar

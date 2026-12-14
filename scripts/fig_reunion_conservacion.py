@@ -9,7 +9,7 @@ Datos: data/outputs/activo/viz_N79_h28 (N=79, h0=28.15σ, v_imp≈1.16) y
        data/outputs/terminado/cluster_orient/tabla_orient.txt (N=79, 5 orientaciones).
 
 Uso:  python3 scripts/fig_reunion_conservacion.py
-Salida: docs/figuras_reunion/
+Salida: docs/reuniones/gonzalo/figuras_reunion/
 """
 
 import re
@@ -23,7 +23,7 @@ from estilo_figuras import aplicar_estilo, ANCHO, plt
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "data/outputs/activo/viz_N79_h28"
-OUT = ROOT / "docs/figuras_reunion"
+OUT = ROOT / "docs/reuniones/gonzalo/figuras_reunion"
 OUT.mkdir(exist_ok=True)
 
 M, G, N = 79.0, 0.026, 79

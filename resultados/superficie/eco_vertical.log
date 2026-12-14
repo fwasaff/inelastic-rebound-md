@@ -1,0 +1,74 @@
+================================================================================================
+PARTE A — velocidad vertical medida (máximo de KE por plano, antes de cualquier eco)
+================================================================================================
+   altura      v  planos   c [σ/τ]   ± σ_c  c/9.534  c/8.28  lectura
+       10  0.597      46     7.181   0.310    0.753   0.867  ni una ni otra
+       17  0.849      46     5.367   0.189    0.563   0.648  ni una ni otra
+    28.15  1.140      46     6.699   0.206    0.703   0.809  ni una ni otra
+    56.93  1.672      46     7.041   0.261    0.739   0.850  ni una ni otra
+    79.03  1.986      46     6.408   0.184    0.672   0.774  ni una ni otra
+      109  2.346      46     6.521   0.173    0.684   0.788  ni una ni otra
+      140  2.667      46     6.297   0.194    0.661   0.761  ni una ni otra
+
+  mediana de c = 6.521 σ/τ (rango 5.367–7.181)
+
+================================================================================================
+PARTE B — b y b′ con cortes por eco (primer cruce / integral; u=0.15, anillo 10σ; nboot=200)
+================================================================================================
+  t_eco(ρ) con c=9.534: ρ=20: 12.21 τ  ρ=35: 12.58 τ  ρ=45: 12.92 τ
+
+  --- estimador cruce ---
+
+    A sin corte
+      τ_th  :  2.43  2.47  1.76  1.29  1.22  1.15  1.18
+      quita :     0     0     0     0     0     0     0   (total 0; por anillo 0/0/0)
+      b  = +0.272 ± 0.036 (+7.6σ)   b′ = +0.039 ± 0.036 (+1.1σ)   alturas sin τ: 0
+
+    B nominal c=9.534
+      τ_th  :  2.43  2.47  1.76  1.29  1.22  1.15  1.18
+      quita :     0     0     0     0     0     0     0   (total 0; por anillo 0/0/0)
+      b  = +0.271 ± 0.036 (+7.6σ)   b′ = +0.037 ± 0.036 (+1.0σ)   alturas sin τ: 0
+
+    C nominal, margen 1 τ
+      τ_th  :  2.43  2.47  1.76  1.29  1.22  1.15  1.18
+      quita :     0     0     0     0     0     0     0   (total 0; por anillo 0/0/0)
+      b  = +0.273 ± 0.037 (+7.3σ)   b′ = +0.039 ± 0.037 (+1.1σ)   alturas sin τ: 0
+
+    D c medida=6.521
+      τ_th  :  2.43  2.47  1.76  1.29  1.22  1.15  1.18
+      quita :     0     0     0     0     0     0     0   (total 0; por anillo 0/0/0)
+      b  = +0.274 ± 0.036 (+7.6σ)   b′ = +0.040 ± 0.036 (+1.1σ)   alturas sin τ: 0
+
+  --- estimador integral ---
+
+    A sin corte
+      τ_th  :  4.07  4.72  3.38  2.91  2.54  2.12  2.06
+      quita :     0     0     0     0     0     0     0   (total 0; por anillo 0/0/0)
+      b  = +0.281 ± 0.062 (+4.5σ)   b′ = +0.042 ± 0.062 (+0.7σ)   alturas sin τ: 0
+
+    B nominal c=9.534
+      τ_th  :  4.07  4.72  3.38  2.91  2.54  2.12  2.06
+      quita :     0     0     0     0     0     0     0   (total 0; por anillo 0/0/0)
+      b  = +0.279 ± 0.067 (+4.2σ)   b′ = +0.041 ± 0.067 (+0.6σ)   alturas sin τ: 0
+
+    C nominal, margen 1 τ
+      τ_th  :  4.07  4.72  3.38  2.91  2.54  2.12  2.06
+      quita :     0     0     0     0     0     0     0   (total 0; por anillo 0/0/0)
+      b  = +0.261 ± 0.064 (+4.1σ)   b′ = +0.026 ± 0.064 (+0.4σ)   alturas sin τ: 0
+
+    D c medida=6.521
+      τ_th  :  4.07  4.72  3.38  2.91  2.54  2.12  2.06
+      quita :     0     0     0     0     0     0     0   (total 0; por anillo 0/0/0)
+      b  = +0.259 ± 0.057 (+4.5σ)   b′ = +0.024 ± 0.057 (+0.4σ)   alturas sin τ: 0
+
+================================================================================================
+Regla de lectura (declaración previa): |Δb| < 1 σ_b(A) en B, C y D, ambos estimadores
+================================================================================================
+  cruce    B nominal c=9.534        Δb = -0.002  (-0.05 σ_b(A))
+  cruce    C nominal, margen 1 τ    Δb = +0.000  (+0.01 σ_b(A))
+  cruce    D c medida=6.521         Δb = +0.001  (+0.04 σ_b(A))
+  integral B nominal c=9.534        Δb = -0.002  (-0.03 σ_b(A))
+  integral C nominal, margen 1 τ    Δb = -0.020  (-0.32 σ_b(A))
+  integral D c medida=6.521         Δb = -0.022  (-0.36 σ_b(A))
+
+  VEREDICTO: EL ECO NO MUEVE b (|Δb| < 1 σ_b(A) en todos los cortes y estimadores)

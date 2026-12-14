@@ -1,0 +1,35 @@
+D-014: Hunter con fuerza directa cada paso (24x24x14). Declaracion sha256 b347c403d496...
+Voigt: E=104.49 C0=9.859 K=7.1432e-03; w_c = c_L/a = 4.77; w_max red (aprox. 1os vecinos) = 27.2 1/tau
+
+[C4] muestreo 1 vs 2 pasos: max |dW|/W = 1.46e-05 (< 2e-2): PASA
+[C5] alpha_surf vs S24 original: max |d| = 0.0007 (< 0.005): PASA
+[C2'] FFT vs Parseval: max = 8.06e-03 (< 1e-2): PASA
+
+    h0      v  a_surf  a_orig Wfull/E0  Wlow/E0 R_full  R_low  f>w_c   f>20 f>w_red  F_max
+ 11.03  0.669   0.103   0.103   0.0886   0.0825   1.17   1.25  0.069  0.000   0.000   39.5
+ 18.64  0.921   0.127   0.127   0.1509   0.0667   0.84   1.91  0.558  0.025   0.004   50.2
+ 28.15  1.157   0.125   0.125   0.2900   0.0627   0.43   2.00  0.784  0.173   0.060   74.5
+ 41.47  1.428   0.144   0.144   0.7395   0.0784   0.19   1.84  0.894  0.472   0.305  113.2
+  58.6  1.715   0.162   0.163   1.1846   0.1027   0.14   1.58  0.913  0.693   0.570  163.0
+ 79.53  2.005   0.217   0.217   2.2299   0.1291   0.10   1.68  0.942  0.794   0.657  207.6
+
+P1'. log R = a + s log v
+  6 alturas (principal)  R_full n=6 s = -2.440 +- 0.211 -> DEFICIT QUE CRECE CON v
+  6 alturas (principal)  R_low  n=6 s = +0.151 +- 0.194 -> LINEAL
+  => 6 alturas (principal): DEPENDE DE LA BANDA DE FRECUENCIAS (no se elige)
+  bola solida v<=1.72    R_full n=5 s = -2.435 +- 0.301 -> DEFICIT QUE CRECE CON v
+  bola solida v<=1.72    R_low  n=5 s = +0.233 +- 0.265 -> NO DETERMINADO
+  => bola solida v<=1.72: DEPENDE DE LA BANDA DE FRECUENCIAS (no se elige)
+
+=== EXPLORATORIO POSTERIOR (NO DECLARADO), 2026-12-14 ===
+Corte en la frecuencia maxima aproximada de la red (W_RED) y exponentes del contacto con la fuerza fina.
+    h0      v  a_surf W<=wred/E0  R_red   FWHM   Fmax Fmax_0.1
+ 11.03  0.669   0.103     0.0886   1.17  3.130   39.5     39.5
+ 18.64  0.921   0.127     0.1503   0.85  2.210   50.2     50.2
+ 28.15  1.157   0.125     0.2725   0.46  1.915   74.5     71.7
+ 41.47  1.428   0.144     0.5137   0.28  1.575  113.2    110.3
+  58.6  1.715   0.162     0.5089   0.32  0.735  163.0    137.8
+ 79.53  2.005   0.217     0.7641   0.28  0.685  207.6    174.3
+  FWHM ~ v^p: p = -1.432 +- 0.230   [-0.20 Hertz]
+  Fmax ~ v^p: p = +1.593 +- 0.125   [+1.20 Hertz]
+  R_red ~ v^p: p = -1.416 +- 0.234   [0 = lineal]

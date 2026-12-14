@@ -125,6 +125,24 @@ unfix       f_fix_bot
 
 velocity    all set 0.0 0.0 0.0
 
+# --- Ruido térmico inicial opcional (réplicas independientes) ------------------
+# Sin esto el sistema es determinista: repetir una altura da la MISMA trayectoria.
+# T_ball>0 da a los átomos de la bola velocidades gaussianas (T_ball en unidades
+# LJ, semilla `seed`), con momento lineal y angular totales NULOS (no cambia v_imp
+# ni la orientación). `loop geom` hace el resultado independiente del número de
+# procesos MPI. Solo se perturba la BOLA por defecto: la superficie queda fría, de
+# modo que el ruido no contamina C_amp(d) medido sobre el campo de velocidades.
+# T_surf>0 (defecto 0) añade lo mismo a la superficie móvil, solo para controles.
+# Con T_ball=T_surf=0 el comportamiento es idéntico al de las corridas previas.
+variable    T_ball   index 0.0
+variable    T_surf   index 0.0
+variable    seed     index 12345
+if "${T_ball} > 0.0" then &
+    "velocity ball create ${T_ball} ${seed} mom yes rot yes dist gaussian loop geom"
+if "${T_surf} > 0.0" then &
+    "velocity mobile_surf create ${T_surf} $(v_seed+1) mom yes rot yes dist gaussian loop geom" &
+    "print 'RUIDO: T_ball=${T_ball} T_surf=${T_surf} seed=${seed}'"
+
 # El contador de pasos NO se reinicia solo tras `minimize`: las iteraciones de
 # minimización lo dejan avanzado, y en una cantidad que depende del tamaño del
 # sistema y de cuándo converge (medido: 180 pasos con Nz=6, 766 con Nz=40). Como
@@ -289,7 +307,33 @@ if "${dump_freq} > 0" then &
     "print 'DUMP: grupo=dump_atoms  z_dump_bot=${z_dump_bot}  delay=${dump_delay}'"
 
 # --- Correr -------------------------------------------------------------------
+# Fuerza de contacto con muestreo fino (D-014). Por defecto (ffine_t0 < 0) no cambia nada.
+# Con -var ffine_t0 T0 -var ffine_t1 T1 la corrida se parte en 3 tramos y, entre T0 y T1
+# (tiempo de simulacion en tau), escribe fuerza_fina.dat cada ${ffine_every} pasos con la fuerza
+# DIRECTA de la superficie sobre la bola (compute group/group, vector = fuerza sobre 'ball').
+variable    ffine_t0     index -1
+variable    ffine_t1     index -1
+variable    ffine_every  index 1
+if "${ffine_t0} < 0" then "jump SELF corrida_normal"
+variable    Fxc equal c_Uc[1]
+variable    Fyc equal c_Uc[2]
+variable    Fzc equal c_Uc[3]
+variable    n1  equal round(${ffine_t0}/${dt})
+variable    n2  equal round((${ffine_t1}-${ffine_t0})/${dt})
+variable    n3  equal ${steps_total}-${n1}-${n2}
+run     ${n1}
+fix         f_fina all print ${ffine_every} &
+    "${time} ${Zcm} ${Vcmz} ${Uc_out} ${Fxc} ${Fyc} ${Fzc}" &
+    file fuerza_fina.dat &
+    title "# time Zcm Vcmz Uc Fx Fy Fz" &
+    screen no
+run     ${n2}
+unfix       f_fina
+run     ${n3}
+jump SELF fin_corrida
+label corrida_normal
 run     ${steps_total}
+label fin_corrida
 
 print "======================================================="
 print "BOUNCE CLUSTER COMPLETO"

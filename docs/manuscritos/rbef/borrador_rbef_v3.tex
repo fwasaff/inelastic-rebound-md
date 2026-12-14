@@ -1,0 +1,818 @@
+% =============================================================================
+% VERSIÓN 3 — RBEF (Artigos Gerais). Correcciones tras la ronda 3 de arbitraje simulado y la
+% verificación numérica del 2026-10-28; el detalle está en CAMBIOS_v2_a_v3.md.
+% Protocolo RBEF: .tex UTF-8, sin TikZ, \bibitem, título/resumen/palabras
+% clave bilingües (español + inglés), referencias en orden de citación,
+% ecuaciones citadas como "ecuación (n)".
+% Compilar: pdflatex borrador_rbef_v3.tex  (dos pasadas)
+% =============================================================================
+
+% Layout tipo RBEF publicada: cabecera y resúmenes a ancho completo,
+% cuerpo a dos columnas (los fascículos recientes de la revista usan
+% este formato; el protocolo no exige columnas para la submissão).
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[margin=2cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gstar}{g^*}
+\newcommand{\lammps}{\textsc{Lammps}}
+
+\begin{document}
+
+% --- Cabecera y resúmenes a ancho completo -------------------------------------
+\twocolumn[{%
+\begin{center}
+    {\LARGE\bfseries ¿A dónde se va la energía de una pelota que rebota?\\
+    Partición energética del impacto de nanocúmulos de Lennard-Jones\\
+    mediante dinámica molecular\par}
+    \vspace{6pt}
+    {\large\itshape Where does the energy of a bouncing ball go?
+    Energy partition in the\\ impact of Lennard-Jones nanoclusters via
+    molecular dynamics\par}
+    \vspace{12pt}
+    % TODO: ORCID de G. Gutiérrez (pendiente).
+    Felipe Wasaff$^{1,*}$ \quad y \quad Gonzalo Gutiérrez$^{2}$\\[4pt]
+    {\small $^{1}$Instituto de Matemáticas, Pontificia Universidad
+    Católica de Valparaíso, Valparaíso, Chile}\\
+    {\small $^{2}$Departamento de Física, Facultad de Ciencias,
+    Universidad de Chile, Santiago, Chile}\\[2pt]
+    {\small $^{*}$Autor de correspondencia: felipe.wasaff.g@mail.pucv.cl
+    --- ORCID: \href{https://orcid.org/0009-0006-0280-4215}%
+    {0009-0006-0280-4215}}\\[4pt]
+    {\small Versión 3 --- octubre de 2026}
+\end{center}
+\vspace{8pt}
+\begin{quotation}
+\small
+\noindent
+En los cursos de mecánica, el coeficiente de restitución $e<1$ resume toda
+la física del rebote inelástico en un número, y la energía ``perdida'' se
+atribuye genéricamente a fricción, calor o sonido. En este trabajo abrimos
+esa caja negra con un experimento computacional accesible: la caída y el
+rebote de un nanocúmulo de Lennard-Jones de $N$ átomos sobre una superficie
+cristalina, simulados con el programa abierto \lammps{} en un computador
+personal. Midiendo la energía en el primer apogeo identificamos cuatro
+canales que dan cuenta de la energía de impacto $E_0$ (el cierre se
+verifica en las 210 corridas): la energía recuperada por el centro de
+masa ($\alpha_{\rm cm}=e_1^2$), el calentamiento vibracional interno de la
+bola ($\alpha_{T_B}\approx0.2$), el calentamiento potencial interno de la
+bola ($\alpha_{\Delta V_B}\approx0.2$--$0.3$) y los fonones de la
+superficie ($\alpha_{\rm surf}\approx0.08$--$0.27$). La mayor parte de la
+energía no recuperada queda \emph{dentro de la propia pelota}, no en el
+piso. Promediando sobre las orientaciones del cúmulo y contando los átomos
+de superficie activados, mostramos que la superficie es un reservorio ancho
+pero casi elástico: la fracción de la energía \emph{disipada} que queda en
+la bola se describe con un reparto proporcional a los grados de libertad,
+$3N-3$ modos internos frente a una capacidad neta pequeña de la superficie
+($N_c^{\rm ef}=24\pm8$, ajustada), de modo que esa fracción tiende a $1$
+---no a $1/2$--- para bolas grandes. El sistema conecta en un solo problema
+la mecánica newtoniana, la física estadística y los métodos computacionales;
+se incluyen los archivos de entrada, los scripts de análisis y actividades
+propuestas para el aula.
+
+\medskip
+\noindent\textbf{Palabras clave:} dinámica molecular, coeficiente de
+restitución, partición de energía, equipartición, nanocúmulos, enseñanza
+de física computacional.
+
+\bigskip
+\noindent In mechanics courses, the coefficient of restitution $e<1$
+summarizes all the physics of an inelastic bounce in a single number, and
+the ``lost'' energy is generically attributed to friction, heat or sound.
+In this work we open that black box with an accessible computational
+experiment: the fall and bounce of a Lennard-Jones nanocluster of $N$
+atoms on a crystalline surface, simulated with the open-source code
+\lammps{} on a personal computer. Measuring the energy at the first apex we identify four channels that
+account for the impact energy $E_0$ (the energy balance closes in all 210
+runs): the energy recovered by the center of mass ($\alpha_{\rm cm}=e_1^2$),
+the internal vibrational heating of the ball ($\alpha_{T_B}\approx0.2$), the
+internal potential-energy heating of the ball
+($\alpha_{\Delta V_B}\approx0.2$--$0.3$) and the surface phonons
+($\alpha_{\rm surf}\approx0.08$--$0.27$). Most of the non-recovered energy
+stays \emph{inside the ball itself}, not in the floor. Averaging over cluster
+orientations and counting the activated surface atoms, we show that the
+surface is a broad but nearly elastic reservoir: the fraction of the
+\emph{dissipated} energy retained by the ball is described by a split
+proportional to the degrees of freedom, $3N-3$ internal modes against a
+small net surface capacity ($N_c^{\rm ef}=24\pm8$, fitted), so that this
+fraction tends to $1$ ---not $1/2$--- for large balls. The system connects
+Newtonian mechanics, statistical physics and computational methods in a
+single problem; input files, analysis scripts and proposed classroom
+activities are included.
+
+\medskip
+\noindent\textbf{Keywords:} molecular dynamics, coefficient of
+restitution, energy partition, equipartition, nanoclusters, computational
+physics teaching.
+\end{quotation}
+\vspace{14pt}
+}]
+
+% =============================================================================
+\section{Introducción}
+\label{sec:intro}
+% =============================================================================
+
+Una pelota que se suelta desde una altura $h_0$ rebota hasta una altura
+$h_1<h_0$. En los cursos de mecánica este hecho se codifica en el
+coeficiente de restitución,
+\begin{equation}
+    e = \frac{|v_{\rm despegue}|}{|v_{\rm impacto}|}, \qquad
+    \frac{h_1}{h_0} = e^2 < 1,
+    \label{eq:cor}
+\end{equation}
+y la energía faltante, $(1-e^2)Mgh_0$, se atribuye a ``fricción'',
+``calor'' o ``sonido'' sin mayor detalle~\cite{Cross1999,Aguiar2003}.
+Esa respuesta, aunque correcta, esconde la pregunta físicamente
+interesante: ¿\emph{dónde} queda esa energía inmediatamente después del
+rebote? ¿En la pelota o en el piso? ¿Como movimiento térmico o como
+deformación? Para una pelota macroscópica el desglose es inaccesible en la
+práctica, pero para una pelota \emph{nanométrica} simulada átomo a átomo
+la contabilidad energética puede hacerse exacta: la dinámica molecular
+(MD) permite medir cada término del hamiltoniano en cada instante
+\cite{AllenTildesley,FrenkelSmit}.
+
+Este problema fue propuesto como experimento computacional por Gutiérrez
+et al.~\cite{Gutierrez2012}, quienes estudiaron con MD el rebote de un
+cúmulo de argón de $N\approx79$ átomos sobre una superficie cristalina
+bajo gravedad, con interacción bola--superficie puramente repulsiva. Sus
+resultados principales fueron que la secuencia de alturas $h_n$ decae más
+rápido que una serie geométrica, que durante la colisión la energía de
+contacto almacena transitoriamente la mayor parte de la energía
+``disipada'', y que para caídas grandes la bola se funde en el impacto.
+Aquel análisis, sin embargo, se concentró en lo que ocurre \emph{durante}
+el contacto; no cuantificó cómo queda repartida la energía una vez que la
+bola se separa y alcanza su primer apogeo. Por otra parte, la restitución
+en colisiones simuladas ha mostrado comportamientos anómalos: el coeficiente
+normal puede exceder la unidad en modelos de red bidimensionales
+\cite{Kuninaka2004} o volverse negativo en choques oblicuos de
+nanocúmulos \cite{Saitoh2010}. Aquí nos limitamos al impacto frontal.
+
+En este artículo retomamos y extendemos ese experimento con el programa
+abierto \lammps~\cite{Thompson2022}, con tres objetivos pedagógicos:
+\textbf{(i)}~mostrar que con herramientas gratuitas y un computador
+personal (cada simulación toma $\sim$1--2 minutos) un estudiante puede
+responder cuantitativamente la pregunta ``¿a dónde se va la energía?'',
+descomponiéndola en \emph{cuatro canales} que dan cuenta de $E_0$ (el cierre se verifica en cada corrida);
+\textbf{(ii)}~conectar ese resultado con la física estadística: un
+argumento de equipartición propone cómo escala con el número de átomos $N$
+la fracción disipada que retiene la bola, y el barrido
+$N\in\{1,2,7,13,55,79,87\}$ lo contrasta mediante un único parámetro
+ajustado; \textbf{(iii)}~ilustrar buenas prácticas de la simulación
+computacional ---conservación de energía, reproducibilidad, análisis de
+convenciones de medición--- que rara vez se discuten en textos
+introductorios. Todos los archivos de entrada y scripts de análisis están
+disponibles en un repositorio público (Sección~\ref{sec:metodos}).
+
+El trabajo está pensado para cursos de mecánica clásica avanzada, física
+estadística o física computacional (pregrado superior o posgrado inicial).
+Requiere mecánica newtoniana, la noción de energía mecánica y una idea
+básica de temperatura; no requiere haber usado antes dinámica molecular.
+% TODO (autores): precisar público y prerrequisitos; añadir referencias a la RBEF.
+
+% =============================================================================
+\section{El sistema: una pelota de \texorpdfstring{$N$}{N} átomos}
+\label{sec:modelo}
+% =============================================================================
+
+Trabajamos en unidades reducidas de Lennard-Jones (LJ): las longitudes se
+miden en $\sigma$, las energías en $\eps$ y el tiempo en
+$\tau=\sqrt{m\sigma^2/\eps}$. Para el argón, $\sigma\approx3.4$~\AA,
+$\eps\approx0.0104$~eV y $\tau\approx2.15$~ps, de modo que todo el
+experimento ocurre en decenas de nanosegundos y en una caja de pocos
+nanómetros: es la versión nanométrica de la pelota que rebota.
+
+Todos los pares de átomos interactúan mediante el potencial LJ
+\begin{equation}
+    U_{\mathrm{LJ}}(r) = 4\eps \left[ \left(\frac{\sigma}{r}\right)^{12}
+    - c_{ij}\left(\frac{\sigma}{r}\right)^{6} \right],
+    \quad r < r_c = 2.5\,\sigma,
+    \label{eq:lj}
+\end{equation}
+con $c_{ij}=1$ (atracción y repulsión) para pares bola--bola y
+superficie--superficie. Para el par bola--superficie consideramos dos
+casos: $c_{ps}=0$ (rebote puro, sin adhesión, el caso
+de~\cite{Gutierrez2012}) y $c_{ps}=1$ (con adhesión,
+Sección~\ref{sec:adhesion}).
+
+La ``pelota'' es un cúmulo FCC de $N$ átomos construido con las capas
+esféricas completas de la red ($N=1, 13, 55, 79, 87,\ldots$), minimizado
+en vacío antes de soltarlo; agregamos $N=2$ y $7$ como controles del
+régimen molecular. El ``piso'' es una losa FCC de $8\times8\times6$ celdas
+($N_s\approx1540$ átomos) con las dos capas inferiores fijas y condiciones
+periódicas laterales. La gravedad reducida $\gstar=0.026\,\sigma/\tau^2$
+actúa solo sobre la bola, que se suelta desde el reposo a una altura
+$h_0$. No hay termostato: la dinámica es puramente newtoniana (NVE) y la
+temperatura inicial es $T=0$, así que \emph{toda} la energía del problema
+proviene de la caída.
+
+La contabilidad energética se organiza en cuatro términos, medidos en el
+primer apogeo (cuando la bola, ya separada, alcanza su altura máxima
+$h_1$) y normalizados por la energía de impacto $E_0=Mg\,h_0^{\rm ef}$:
+\begin{align}
+    \alpha_{\rm cm}     &= \frac{h_1}{h_0^{\rm ef}} = e_1^2
+        &&\text{(energía recuperada por el CM),} \label{eq:acm}\\
+    \alpha_{T_B}        &= \frac{T_B^{(1)}}{E_0}
+        &&\text{(KE vibracional interna de la bola),} \label{eq:atb}\\
+    \alpha_{\rm surf}   &= \frac{\Delta(K_S + V_{\rm surf})}{E_0}
+        &&\text{(fonones de la superficie),} \label{eq:asurf}\\
+    \alpha_{\Delta V_B} &= \frac{V_B^{(1)}-V_B^{(0)}}{E_0}
+        &&\text{(calentamiento potencial de la bola),} \label{eq:avb}
+\end{align}
+donde $h_0^{\rm ef}$ es la altura de caída medida desde el nivel de
+contacto, $T_B$ es la energía cinética de los átomos de la bola
+\emph{descontado} el movimiento del centro de masa, y $V_B$ es la energía
+potencial interna de la bola. La conservación de la energía garantiza que
+estos cuatro canales sumen $1$ salvo un quinto término pequeño: la energía
+cinética \emph{lateral} que el CM retiene cuando el rebote no es
+perfectamente vertical. En las tablas reportamos $\alpha_{\Delta V_B}$ por
+cierre ($1-\alpha_{\rm cm}-\alpha_{T_B}-\alpha_{\rm surf}$), de modo que ese
+retroceso lateral queda incluido en él; comparando con la medición directa
+de $V_B$ en la simulación lo cuantificamos: mediana $5\times10^{-4}\,E_0$
+sobre las 210 corridas, con un máximo de $\approx0.02\,E_0$ para $N\ge55$, y
+llega a $\sim0.06\,E_0$ en los cúmulos moleculares ($N=2$, $13$). Esta comprobación es el primer control de calidad de la
+simulación (Sección~\ref{sec:metodos}).
+
+% =============================================================================
+\section{La simulación con LAMMPS}
+\label{sec:metodos}
+% =============================================================================
+
+\lammps{}~\cite{Thompson2022} es un programa de dinámica molecular
+gratuito y de código abierto, disponible en los repositorios de las
+distribuciones de Linux habituales. Nuestro archivo de entrada
+(\texttt{in.bounce\_cluster}) tiene unas 300 líneas comentadas y expone
+como variables externas la altura $h_0$, el tamaño del cúmulo, la gravedad
+y el interruptor de adhesión $c_{ps}$, de modo que el barrido completo de
+este artículo se corre con un lazo de shell. En un computador portátil
+(un solo núcleo, $\sim1.4\times10^6$ átomos$\cdot$paso/s) cada rebote de
+$400\,\tau$ toma alrededor de 1.5 minutos. Los archivos de entrada, los
+cúmulos pre-minimizados y los scripts de análisis en Python (numpy +
+matplotlib + scipy) están disponibles en
+\url{https://github.com/fwasaff/inelastic-rebound-md}.
+
+Tres detalles técnicos merecen discutirse porque son, en sí mismos,
+lecciones de simulación:
+
+\textbf{(a) Cúmulos de tamaño exacto.} Crear la bola recortando una esfera
+de una red (\texttt{create\_atoms region sphere}) produce un número de
+átomos que depende de dónde caiga el centro de la esfera (79--84 átomos
+para radio $2.64\,\sigma$). Construir el cúmulo por capas esféricas
+completas y minimizarlo antes de soltarlo garantiza el mismo $N$ en todas
+las corridas y una bola inicialmente fría, sin energía interna residual
+que contamine la medición de $\alpha_{T_B}$.
+
+\textbf{(b) Conservación de energía y potencial desplazado.} Con el
+potencial de la ecuación~(\ref{eq:lj}) truncado en $r_c$ \emph{sin
+desplazar}, cada par de átomos que cruza $r_c$ introduce un salto de
+$\pm|U(r_c)|=0.016\,\eps$ en la energía potencial registrada; el error
+acumulado alcanza 2--6\% de $E_0$ por impacto y arruina la contabilidad de
+los canales. Truncando \emph{y desplazando} el potencial
+(\texttt{pair\_modify shift yes}) ---lo que no altera fuerzas ni
+trayectorias--- la energía total se conserva a
+$|\Delta E|\lesssim0.06\,\eps$ por impacto ($\le3\times10^{-4}E_0$ al
+apogeo) con paso de tiempo $\Delta t=5\times10^{-3}\,\tau$, y la partición
+medida de forma directa (usando $V_B$ de la simulación en vez del cierre)
+reproduce $\sum\alpha_i=1$ hasta la KE lateral del CM discutida en la
+Sección~\ref{sec:modelo} (en el caso de referencia $N=79$,
+$h_0=28.15\,\sigma$, entre $4\times10^{-5}$ y $1.3\times10^{-3}\,E_0$ según
+la orientación). Comprobar este
+cierre es un excelente ejercicio de control numérico para el estudiante.
+
+\textbf{(c) Convenciones de medición.} La altura ``$h_0$'' puede medirse
+desde el tope de la caja, desde la superficie o como altura absoluta del
+centro de masa; comparar resultados de distintos trabajos exige
+homogeneizar la convención. De hecho, al digitalizar las alturas de
+rebote del estudio original~\cite{Gutierrez2012} encontramos que su $h_0$
+es la altura absoluta del CM, mientras que la nuestra se mide desde el
+tope de la losa: a igual $h_0$ nominal las caídas efectivas difieren en
+$\sim8\,\sigma$. Comparadas a caída efectiva similar, ambas simulaciones
+coinciden en el régimen cuasi-elástico ($e_1=0.90$ en 2012 frente a
+$0.87\pm0.05$ en este trabajo, a $h_0^{\rm ef}\approx8$--$9\,\sigma$) y
+dentro de $\sim0.1$ a alta energía. En el punto intermedio
+$h_0^{\rm ef}\approx17$--$18\,\sigma$ la diferencia es mayor ($e_1=0.43$ en
+2012 frente a $0.70\pm0.14$ promediado sobre orientaciones); no hemos podido
+explicarla (la receta, la orientación del cúmulo o el tamaño de la losa son
+posibles causas) y no la usamos como validación.
+
+\textbf{(d) Tamaño finito de la losa.} Los fonones generados en el impacto se
+reflejan en el fondo fijo y reingresan por los bordes periódicos; si vuelven a
+la bola antes de que se separe, subestiman $\alpha_{\rm surf}$. Repetimos un
+caso ($N=79$, $v_{\rm imp}\approx1.43$, una sola orientación) con una losa el
+doble de grande en las tres direcciones ($16\times16\times12$ frente a
+$8\times8\times6$): $\alpha_{\rm surf}$ sube de $0.083$ a $0.143$,
+$\alpha_{\rm cm}$ de $0.364$ a $0.422$ y $\alpha_{\rm ball}$ baja de $0.553$ a
+$0.435$ ($f_{\rm ball}$ de $0.87$ a $0.75$). La conclusión cualitativa (la
+bola retiene la mayor parte de la energía disipada) no cambia, pero este
+único test no permite separar el efecto del tamaño del de cambiar la
+trayectoria: la dispersión de $\alpha_{\rm surf}$ entre las cinco orientaciones
+a esa velocidad ($\sigma=0.09$) es mayor que el cambio de $+0.06$. Queda como
+incertidumbre sistemática abierta; como sensibilidad gruesa, sumar $0.06$ a
+$\alpha_{\rm surf}$ en todos los $N$ llevaría $N_c^{\rm ef}$ de $24\pm8$ a
+$41\pm12$ (compatibles a $\sim1\sigma$) sin alterar el límite
+$f_{\rm ball}\to1$. Repetir el test con las cinco orientaciones es el control
+pendiente.
+
+% =============================================================================
+\section{¿A dónde se va la energía? Los cuatro canales}
+\label{sec:canales}
+% =============================================================================
+
+La Figura~\ref{fig:secuencia} muestra cuatro instantes del primer rebote
+para $N=79$, $h_0=28.15\,\sigma$ ($h_0^{\rm ef}=25.9\,\sigma$) y una
+orientación del cúmulo, con los átomos coloreados por
+su energía cinética y, bajo cada panel, la partición instantánea de $E_0$.
+La secuencia cuenta la historia completa: durante la caída la energía es
+puramente mecánica del CM; en la compresión máxima la energía está
+almacenada como deformación (PE intra-bola y de contacto); y al primer
+apogeo la bola se lleva la mayor parte de la energía no recuperada como
+energía \emph{interna} ---visible en el moteado caliente de sus átomos---
+mientras la superficie recibe solo $\sim6$\% de $E_0$ en esta corrida.
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig_sequence.png}
+    \caption{Cuatro instantes del primer rebote ($N=79$,
+    $h_0=28.15\,\sigma$, $c_{ps}=0$, una orientación del cúmulo): (a)~caída libre, (b)~compresión
+    máxima, (c)~expansión post-impacto y (d)~primer apogeo. Los átomos de
+    la bola se colorean por su KE interna (sin el movimiento del CM) y los
+    de la superficie por su KE en una escala $\times30$ más sensible. La
+    barra bajo cada panel es la partición instantánea de $E_0$; la energía
+    de contacto $U_c$ (gris) solo existe durante la colisión.}
+    \label{fig:secuencia}
+\end{figure*}
+
+La Tabla~\ref{tab:particion4} cuantifica la partición al primer apogeo
+para seis alturas de caída. Tres observaciones para discutir con
+estudiantes:
+
+\begin{table*}[tp]
+\centering
+\small
+\caption{Partición de la energía del primer rebote para $N=79$,
+$c_{ps}=0$, $T=0$, promediada sobre 5 orientaciones iniciales del cúmulo
+(media $\pm\sigma$; losa $8\times8\times6$). $\alpha_{\Delta V_B}$ se
+reporta por cierre ($\sum\alpha_i=1$) e incluye la pequeña KE lateral del
+CM (Sec.~\ref{sec:modelo}). La
+dispersión entre orientaciones domina la incertidumbre. $\alpha_{\rm surf}$
+puede estar además subestimado por tamaño finito de losa: el único test
+(una orientación, $v=1.43$) da $+0.06$, comparable a esa dispersión
+(Sec.~\ref{sec:metodos}d).}
+\label{tab:particion4}
+\begin{tabular}{cccccc}
+\toprule
+$v_{\rm imp}$ ($\sigma/\tau$) & $e_1$ &
+$\alpha_{\rm cm}$ & $\alpha_{T_B}$ & $\alpha_{\Delta V_B}$ &
+$\alpha_{\rm surf}$ \\
+\midrule
+0.70 & $0.87\!\pm\!0.05$ & $0.76\!\pm\!0.08$ & $0.13\!\pm\!0.09$ & $0.04\!\pm\!0.02$ & $0.08\!\pm\!0.02$ \\
+0.93 & $0.70\!\pm\!0.14$ & $0.51\!\pm\!0.17$ & $0.17\!\pm\!0.05$ & $0.21\!\pm\!0.17$ & $0.11\!\pm\!0.05$ \\
+1.16 & $0.62\!\pm\!0.10$ & $0.40\!\pm\!0.12$ & $0.22\!\pm\!0.10$ & $0.24\!\pm\!0.10$ & $0.14\!\pm\!0.07$ \\
+1.43 & $0.59\!\pm\!0.06$ & $0.35\!\pm\!0.06$ & $0.21\!\pm\!0.06$ & $0.26\!\pm\!0.09$ & $0.18\!\pm\!0.09$ \\
+1.72 & $0.53\!\pm\!0.05$ & $0.28\!\pm\!0.05$ & $0.19\!\pm\!0.04$ & $0.31\!\pm\!0.05$ & $0.23\!\pm\!0.10$ \\
+2.02 & $0.49\!\pm\!0.05$ & $0.24\!\pm\!0.05$ & $0.18\!\pm\!0.02$ & $0.31\!\pm\!0.05$ & $0.27\!\pm\!0.10$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Primero}, el rebote lento ($v_{\rm imp}=0.70\,\sigma/\tau$) es
+casi elástico: en promedio, el $76\pm8$\% de la energía vuelve al CM. Apenas
+la velocidad de impacto supera $\sim0.9\,\sigma/\tau$, la fracción cinética
+interna sube a $\alpha_{T_B}\approx0.2$ y se mantiene en ese orden hasta la
+máxima velocidad estudiada ($0.22$, $0.21$, $0.19$ y $0.18$ de $v=1.16$ a
+$2.02$): no crece con la velocidad, pero tampoco es exactamente constante.
+
+\textbf{Segundo}, el calentamiento interno tiene una mitad potencial:
+$\alpha_{\Delta V_B}$. Por el teorema del virial, un sólido casi armónico
+almacena en promedio tanta energía potencial como cinética en sus
+vibraciones, de modo que $\Delta V_B\approx T_B$ es la firma de una bola
+que se comporta como sólido termalizado ---y así ocurre:
+$\alpha_{\Delta V_B}\approx0.21$--$0.31$, comparable al canal cinético.
+El \emph{exceso} $\Delta V_B-T_B$, que crece con la velocidad de impacto,
+sí es genuinamente anarmónico: la bola queda vibrando alrededor de un
+estado expandido (el potencial de la ecuación~(\ref{eq:lj}) es más blando
+hacia afuera que hacia adentro), y esa energía potencial ``viaja'' con la
+bola.
+En conjunto, la bola retiene como energía interna
+$\alpha_{\rm bola}=\alpha_{T_B}+\alpha_{\Delta V_B}\approx0.4$--$0.5$ de
+$E_0$ para $v_{\rm imp}\ge0.93$.
+
+\textbf{Tercero}, el piso se lleva poco:
+$\alpha_{\rm surf}\approx0.08$--$0.27$ (sin corregir por tamaño finito
+de losa, Sec.~\ref{sec:metodos}d). La intuición macroscópica ---``la
+energía se disipa en el suelo''--- falla a esta escala: la respuesta
+correcta a ``¿a dónde se fue la energía?'' es, en su mayor parte,
+\emph{a la propia pelota}. Este desglose complementa el análisis
+de~\cite{Gutierrez2012}, que describió el balance \emph{durante} el
+contacto. En nuestra corrida de referencia, en la compresión máxima la
+energía de contacto $U_c$ es el $13$\% de $E_0$, frente al $54$\%
+almacenado como deformación interna de la bola ($\Delta V_B$,
+Fig.~\ref{fig:secuencia}b); cuánta energía se asigna a ``contacto'' o a
+``deformación interna'' depende de cómo se separe el potencial
+bola--superficie del intra-bola, y en ambos casos es transitoria y regresa
+en buena parte a la bola cuando esta se separa.
+
+% =============================================================================
+\section{Equipartición: el tamaño de la pelota importa}
+\label{sec:equiparticion}
+% =============================================================================
+
+¿Por qué la bola retiene justamente esa fracción? Un argumento de física
+estadística da la respuesta, siempre que se aplique a la cantidad correcta.
+La energía que \emph{no} regresa al CM, $1-\alpha_{\rm cm}$, es la única que se
+reparte entre modos internos de la bola y de la superficie; el canal del CM no
+participa de ese reparto. La fracción de esa energía disipada que queda en la
+bola,
+\begin{equation}
+    f_{\rm ball} \equiv
+    \frac{\alpha_{\rm bola}}{\alpha_{\rm bola}+\alpha_{\rm surf}},
+    \label{eq:fball}
+\end{equation}
+es lo que la equipartición entre los $3N-3$ modos internos de la bola y
+$3N_c^{\rm ef}$ osciladores \emph{netos} de la superficie propone:
+\begin{equation}
+    f_{\rm ball}(N) = \frac{3N-3}{3N-3+3N_c^{\rm ef}}.
+    \label{eq:equiparticion}
+\end{equation}
+Conviene precisar su alcance. No hay equilibrio térmico entre bola y
+superficie: para $N=79$ a $v_{\rm imp}\approx1.43$, los $\sim38\,\eps$ que
+retiene la bola repartidos en sus $234$ modos corresponden a $T\approx0.16$,
+mientras los $\sim15\,\eps$ de la superficie repartidos en los
+$\sim400$ átomos que participan ($\sim1200$ grados de libertad) dan
+$T\approx0.01$, un orden de magnitud menos. La ecuación~(\ref{eq:equiparticion})
+es por tanto un modelo de un parámetro para el \emph{cociente} de energías,
+expresado en unidades de la capacidad de la bola, y no la afirmación de que
+ambas partes alcanzan la misma temperatura.
+
+Corrimos las seis alturas para $N\in\{1,2,7,13,55,79,87\}$, promediando cada
+punto sobre cinco orientaciones iniciales del cúmulo; la
+Tabla~\ref{tab:sweep_N} da las fracciones de la meseta
+($1.1<v_{\rm imp}<1.8\,\sigma/\tau$, 15 corridas por $N$) con su dispersión;
+$f_{\rm ball}$ es la media de los cocientes de cada corrida, no el cociente de
+las medias.
+
+\begin{table*}[tp]
+\centering
+\small
+\caption{Fracciones del primer rebote en la meseta
+($1.1<v_{\rm imp}<1.8\,\sigma/\tau$), media $\pm\sigma$ sobre
+orientaciones y alturas, vs $N$. Las dos últimas columnas son $N_c$ \emph{medido} en el
+dump, en una orientación y a $v_{\rm imp}\approx1.47$ (huella geométrica y número de
+participación de la KE de superficie, este último promediado en una ventana;
+Sec.~\ref{sec:equiparticion}); no son ajustes.}
+\label{tab:sweep_N}
+\begin{tabular}{ccccccc}
+\toprule
+$N$ & $\alpha_{T_B}$ & $\alpha_{\rm bola}$ & $\alpha_{\rm surf}$ &
+$f_{\rm ball}$ & $N_c^{\rm geom}$ & $N_c^{\rm part}$ \\
+\midrule
+ 1  & $0.00$          & $0.00$          & $0.12\!\pm\!0.06$ & ---            & --- & --- \\
+ 2  & $0.10\!\pm\!0.13$ & $0.15\!\pm\!0.15$ & $0.17\!\pm\!0.08$ & $0.37\!\pm\!0.30$ & --- & --- \\
+ 7  & $0.26\!\pm\!0.16$ & $0.36\!\pm\!0.20$ & $0.20\!\pm\!0.05$ & $0.57\!\pm\!0.25$ & 47 & 284 \\
+13$^a$ & $0.07\!\pm\!0.04$ & $0.16\!\pm\!0.10$ & $0.27\!\pm\!0.05$ & $0.35\!\pm\!0.13$ & 43 & 318 \\
+55  & $0.13\!\pm\!0.08$ & $0.29\!\pm\!0.18$ & $0.25\!\pm\!0.04$ & $0.47\!\pm\!0.20$ & 67 & 341 \\
+79  & $0.21\!\pm\!0.07$ & $0.48\!\pm\!0.15$ & $0.18\!\pm\!0.09$ & $0.71\!\pm\!0.15$ & 65 & 414 \\
+87  & $0.25\!\pm\!0.04$ & $0.57\!\pm\!0.08$ & $0.15\!\pm\!0.07$ & $0.80\!\pm\!0.08$ & 93 & 397 \\
+\bottomrule
+\end{tabular}\\
+\footnotesize $^a$ $N=13$ no alcanza la meseta de $\alpha_{T_B}$ en el rango estudiado
+(ver texto); en este régimen molecular parte de su $\alpha_{\rm bola}$
+(hasta $\sim0.05$) es retroceso lateral del CM, no energía interna.
+\end{table*}
+
+Además de ajustar $N_c^{\rm ef}$, medimos en la simulación dos escalas de la
+superficie con estimadores independientes de la partición: la huella
+geométrica $N_c^{\rm geom}$ (átomos de superficie a $<r_c$ de algún átomo de la
+bola, en la compresión máxima) y el número de participación de la energía
+cinética de superficie, $N_c^{\rm part}=(\sum_i K_i)^2/\sum_i K_i^2$
+(cuántos átomos comparten esa energía), promediado sobre los instantes en que
+la KE de superficie supera el $5$\% de su máximo. Ese umbral es una elección
+del estimador: en el instante exacto de compresión máxima $N_c^{\rm part}$
+vale $87$, $117$, $372$, $362$ y $381$ para $N=7$, $13$, $55$, $79$ y $87$, de
+modo que en los cúmulos moleculares la separación de escalas es menos clara.
+La Figura~\ref{fig:sweep_N}(a) muestra \emph{tres escalas} separadas,
+\begin{equation}
+    N_c^{\rm ef}\approx24 \;\ll\; N_c^{\rm geom}\approx40\text{--}90
+    \;\ll\; N_c^{\rm part}\approx280\text{--}410,
+    \label{eq:escalas}
+\end{equation}
+donde $N_c^{\rm ef}$ es la capacidad \emph{neta} que se obtiene invirtiendo la
+ecuación~(\ref{eq:equiparticion}). La lectura física resuelve la aparente
+paradoja: cientos de átomos de la superficie se mueven \emph{transitoriamente}
+durante el contacto ($N_c^{\rm part}$), pero la superficie es casi elástica y
+\emph{devuelve} la mayor parte de esa energía cuando la bola despega; el sumidero
+neto equivale a solo $\sim24$ osciladores.
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figuras/fig_Nc_escalas.pdf}
+    \caption{(a)~Las tres escalas de $N_c$ vs $N$: participación de la KE de
+    superficie $N_c^{\rm part}$ y huella geométrica $N_c^{\rm geom}$
+    \emph{medidas} en el dump, y capacidad neta $N_c^{\rm ef}\approx24$ (banda
+    gris) ajustada a la partición; la recta punteada es $N_c=N$, que daría el
+    límite $1/2$ y que los datos descartan. (b)~Fracción de la energía disipada retenida por
+    la bola, $f_{\rm ball}(N)$, con barras de error sobre orientaciones y el
+    ajuste de la ecuación~(\ref{eq:equiparticion}) con
+    $N_c^{\rm ef}=24\pm8$; tiende a $1$, no a $1/2$ (punteada).}
+    \label{fig:sweep_N}
+\end{figure*}
+
+Ajustando la ecuación~(\ref{eq:equiparticion}) a $f_{\rm ball}(N)$ con
+$N_c^{\rm ef}$ constante (para $N\ge7$, ponderando con la dispersión entre
+corridas) se obtiene $N_c^{\rm ef}=24\pm8$ ($\chi^2=3.6$ con 4 grados de
+libertad; Figura~\ref{fig:sweep_N}b). Dos precisiones sobre ese valor.
+Primero, es un parámetro \emph{ajustado}: lo que medimos directamente son
+$N_c^{\rm geom}$ y $N_c^{\rm part}$. Segundo, el $\pm8$ usa como peso la
+dispersión de $f_{\rm ball}$ entre velocidades y orientaciones, no el error
+estándar de la media; con el error estándar el $\chi^2$ sería $\approx50$, es
+decir, una $N_c^{\rm ef}$ estrictamente constante no describe los datos dentro
+del error estadístico. De hecho, el valor invertido deriva con la velocidad
+dentro de la meseta (para $N=79$, de $29$ a $42$ entre $v=1.16$ y $2.02$; para
+$N=87$, de $16$ a $39$), contra lo que daría una equipartición exacta, y esa
+deriva explica buena parte del $\pm8$. Los datos tampoco distinguen una
+constante de un crecimiento sublineal: $N_c=AN^{2/3}$ con $A\approx1.9$ ajusta
+igual ($\chi^2=4.3$). Lo robusto es que $N_c=N$ queda descartado
+($\chi^2=15.7$) y que, para cualquier $N_c$ sublineal en $N$,
+\begin{equation}
+    f_{\rm ball} \xrightarrow{N\to\infty} 1,
+    \label{eq:limite}
+\end{equation}
+una pelota nanométrica grande, fría y sin adhesión retiene \emph{casi toda} la
+energía que no devuelve al CM, porque sus $3N-3$ modos internos superan de largo
+la capacidad $\sim3N_c^{\rm ef}$ de la superficie. El límite $1/2$ resultaría
+de suponer $N_c=N$ (un oscilador de superficie por átomo de la bola), hipótesis
+que tanto la medición directa (ecuación~(\ref{eq:escalas})) como el análisis
+sobre la energía disipada descartan.
+
+
+Los cúmulos moleculares merecen un comentario. $N=13$ no alcanza la meseta
+de $\alpha_{T_B}$ ($0.07$ frente a $\approx0.2$ para $N\ge79$): una sola capa
+FCC parece demasiado rígida para termalizar durante el contacto, y se
+comporta más como molécula que como sólido. Sin embargo, su $f_{\rm ball}$ cae
+sobre la curva ajustada ($+0.2\sigma$); el punto que más se aparta es $N=7$
+($+1.5\sigma$), seguido de $N=55$ ($-1.1\sigma$). Con cinco puntos y esa
+dispersión, el ajuste no permite afirmar una transición molécula--sólido
+nítida.
+
+\textbf{¿Sigue siendo sólida la bola?} El conteo de $3N-3$ modos supone una
+bola sólida. Medimos su temperatura interna efectiva
+$T_{\rm ef}=2T_B/(3N-3)$ en el apogeo y su estructura $g(r)$
+(Figura~\ref{fig:fusion}). Para $N=79$, $T_{\rm ef}$ promediada sobre
+orientaciones crece de $0.02$ (rango $0.003$--$0.04$) a $v_{\rm imp}=0.70$ hasta
+$0.25$ (rango $0.23$--$0.28$) a $v_{\rm imp}=2.02$; la orientación de la
+Figura~\ref{fig:secuencia} da los extremos $0.003$ y $0.28$. Comparado con la
+temperatura de fusión de un cúmulo LJ de $\sim80$ átomos, que tomamos como
+$T^*\approx0.30$--$0.35$ (valor orientativo; falta la referencia),
+$T_{\rm ef}$ no llega a ese rango en el promedio. % TODO: cita para T* de fusión
+La $g(r)$ se midió en una sola orientación y en dos velocidades: a
+$v_{\rm imp}=1.47$ los picos FCC son nítidos (contraste pico/valle
+$\approx11$) y a $2.03$ la estructura se colapsa (contraste $\approx2$); no se
+midió a $1.7$. % TODO: definir el contraste pico/valle
+Mediciones posteriores de supervivencia de enlaces, en corridas con una losa
+más profunda, sitúan la frontera entre $v_{\rm imp}\approx1.7$ y $2.0$, sin una
+discontinuidad nítida. Por eso restringimos la meseta y el conteo de modos de
+sólido a $v_{\rm imp}<1.8\,\sigma/\tau$; el punto de $v\approx2$ pertenece ya
+al régimen de fusión de~\cite{Gutierrez2012}.
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figuras/fig_fusion_gr.pdf}
+    \caption{Estructura de la bola $g(r)$ a $t=0$ (FCC, azul) y en el primer
+    apogeo (rojo), para $N=79$. (a)~A $v_{\rm imp}=1.47$ los picos FCC
+    (líneas punteadas) sobreviven: la bola sigue sólida. Una sola orientación. (b)~A
+    $v_{\rm imp}=2.03$ los picos se funden: la bola se ha desordenado. Esto
+    delimita el rango de validez del conteo de modos de sólido.}
+    \label{fig:fusion}
+\end{figure*}
+
+% =============================================================================
+\section{Rebotes sucesivos: una predicción y su límite}
+\label{sec:hstar}
+% =============================================================================
+
+La meseta $\alpha_{T_B}\approx0.2$ sugiere una escala de altura para el
+primer rebote: si $\alpha_{\rm cm}\approx\alpha_{T_B}$, entonces
+\begin{equation}
+    h_1 \approx h^* = \frac{T_B^{(1)}}{Mg}.
+    \label{eq:hstar}
+\end{equation}
+Esa premisa se cumple en una orientación del cúmulo ($\alpha_{\rm cm}=0.30$,
+$\alpha_{T_B}=0.32$, $h_1/h^*=0.96$) pero no en promedio: a $h_0=28.15\,\sigma$,
+el promedio sobre cinco orientaciones da $\alpha_{\rm cm}=0.40$ y
+$\alpha_{T_B}=0.22$ (cociente $1.8$), y el cociente por orientación va de $0.6$
+a $4.6$. La ecuación~(\ref{eq:hstar}) no es entonces una predicción general
+sino una coincidencia de esa orientación, y ilustra por qué hay que promediar.
+Una simulación larga ($5000\,\tau$, $N=79$, $h_0=28.15\,\sigma$, esa misma
+orientación) permite seguir la ecuación~(\ref{eq:hstar}) rebote a rebote
+(Figura~\ref{fig:largo}). La altura cae rápido en los tres primeros rebotes
+($h_n=7.9$, $2.8$ y $1.2\,\sigma$) y después fluctúa entre $0.6$ y
+$2.1\,\sigma$ hasta el colapso, tras $23$ apogeos; la energía interna
+``depositada'' $h^*_n$ sube de $8.3$ a $10.8\,\sigma$ en los cuatro primeros
+rebotes y luego decrece lentamente ($5.7\,\sigma$ en $n=23$). La razón
+$h_n/h^*_n$ pasa de $0.96$ a $\approx0.1$--$0.25$: la altura de rebote deja de
+estar fijada por la energía interna de la bola, y esta queda rebotando con
+alturas del orden de $1\,\sigma$, comparables a la amplitud de sus vibraciones.
+(El posterior ``colapso'' de la bola a través de la red, en
+$t\approx713\,\tau$, es un artefacto del potencial puramente repulsivo, que no
+tiene barrera lateral; detectarlo y explicarlo es otro buen ejercicio de
+análisis crítico de simulaciones.)
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig_paso_B_convergencia.pdf}
+    \caption{Simulación larga ($5000\,\tau$, $N=79$,
+    $h_0=28.15\,\sigma$). (a)~Trayectoria del CM; la línea roja marca el
+    colapso a través de la red (artefacto del caso puramente repulsivo).
+    (b)~Alturas de apogeo $h_n$ y predicción $h^*_n=T_B^{(n)}/(Mg)$.
+    (c)~Razón $h_n/h^*_n$: solo el primer rebote se aproxima a la unidad. Una
+    sola orientación.}
+    \label{fig:largo}
+\end{figure*}
+
+% =============================================================================
+\section{¿Y si la pelota es pegajosa? Adhesión}
+\label{sec:adhesion}
+% =============================================================================
+
+Restaurando la atracción bola--superficie ($c_{ps}=1$ en la
+ecuación~(\ref{eq:lj})), el experimento cambia cualitativamente: en los 24
+casos estudiados ($N\in\{13,55,79,87\}$, seis alturas, $v_{\rm imp}$ hasta
+$2\,\sigma/\tau$) la bola \emph{no rebota}: queda adherida al primer
+contacto. La razón es un simple balance: la energía de adhesión medida,
+$E_{\rm adh}\propto N^{0.73}$ (cercana al escalado del área de contacto,
+$N^{2/3}$), supera con holgura a la energía que el CM logra retener tras
+el impacto. Extrapolando ese balance, el umbral de rebote se ubicaría en
+alturas de caída del orden de $h_0^*\sim10^2$--$10^3\,\sigma$ ---una
+estimación de orden de magnitud, pues a esas velocidades la bola ya se
+funde al impactar~\cite{Gutierrez2012}---, con la particularidad
+contraintuitiva de que los cúmulos \emph{grandes} escapan más fácil
+($h_0^*\propto N^{-0.27}$: la masa crece como $N$ pero la adhesión solo
+como $N^{0.73}$). Este régimen conecta el experimento de aula con la
+física de la deposición de cúmulos sobre superficies, en el régimen
+intermedio entre el aterrizaje suave (\emph{soft landing}) y la
+fragmentación~\cite{Awasthi2007}, y con el impacto energético de cúmulos
+(del orden de $10$ eV por átomo) usado para rellenar huecos
+nanométricos~\cite{Haberland1994}.
+
+\begin{figure*}[tp]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/fig_paso_C_adhesion.pdf}
+    \caption{Caso con adhesión ($c_{ps}=1$). (a)~Trayectorias del CM para
+    $N=79$ y seis alturas: la bola pega al primer contacto en todos los
+    casos. (b)~Umbral de rebote extrapolado $h_0^*(N)$ (estimación de
+    orden de magnitud) y su escalado $\propto N^{-0.27}$.}
+    \label{fig:adhesion}
+\end{figure*}
+
+% =============================================================================
+\section{Actividades propuestas}
+\label{sec:actividades}
+% =============================================================================
+
+El repositorio incluye todo lo necesario para reproducir el artículo.
+Proponemos las siguientes actividades, en orden de dificultad creciente
+(no se han evaluado en aula):
+
+\begin{enumerate}
+    \item \textbf{El COR no es constante.} Correr las seis alturas con
+    $N=79$ y graficar $e_1$ vs $v_{\rm imp}$. Se espera $e_1\approx0.9$ a baja
+    velocidad y $\approx0.5$ a $v_{\rm imp}=2$ (Tabla~\ref{tab:particion4}).
+    Discutir por qué a bajas velocidades el rebote es casi elástico y
+    contrastar con la hipótesis ``$e$ = constante del material'' de los textos
+    de mecánica.
+
+    \item \textbf{Cierre energético.} Medir los cuatro canales de las
+    ecuaciones~(\ref{eq:acm})--(\ref{eq:avb}) y verificar
+    $\sum\alpha_i=1$; identificar el pequeño déficit restante como la KE
+    lateral del CM. Repetir con el potencial truncado sin desplazar (editando
+    la línea \texttt{pair\_modify} del archivo de entrada) y explicar el origen
+    del error de cierre, de $2$--$6$\% de $E_0$.
+
+    \item \textbf{Predecir antes de simular.} Con la
+    ecuación~(\ref{eq:equiparticion}) y $N_c^{\rm ef}\approx24$, predecir
+    $f_{\rm ball}$ para un tamaño no simulado (por ejemplo $N=43$,
+    capa completa; da $\approx0.64$, con un intervalo de $0.57$ a $0.72$ para
+    $N_c^{\rm ef}$ entre $32$ y $16$). El cúmulo se genera con
+    \texttt{gen\_cluster\_init.py} y se minimiza con
+    \texttt{in.minimize\_cluster}. Como la dispersión entre orientaciones es
+    $\sigma\approx0.1$--$0.2$, una sola corrida no basta: promediar sobre
+    cinco orientaciones. Medir además $N_c^{\rm part}$ en el dump con
+    \texttt{medir\_Nc.py} y discutir por qué difiere de $N_c^{\rm ef}$.
+
+    \item \textbf{¿Cuándo vale $h_1\approx h^*$?} Calcular
+    $\alpha_{\rm cm}/\alpha_{T_B}$ para cada orientación a una altura fija y
+    comparar con la simulación larga: discutir por qué la ecuación~(\ref{eq:hstar})
+    acierta en una orientación y falla en promedio, y por qué después del
+    tercer rebote $h_n$ deja de seguir a $h^*_n$.
+
+    \item \textbf{Gravedad como perilla.} Repetir el experimento con
+    $\gstar$ diez veces mayor y comprobar si cambia la partición a igual
+    $v_{\rm imp}$. No es obvio que no cambie: con $\gstar$ el impulso
+    gravitatorio durante el contacto ($\gstar$ por la duración del contacto,
+    de $\sim3$ a $\sim5\,\tau$) es del orden de $5$\% de $v_{\rm imp}$ a
+    $v_{\rm imp}\approx2$ pero $\sim20$\% a $v_{\rm imp}\approx0.6$, y con
+    $10\gstar$ llega a ser comparable a la propia $v_{\rm imp}$.
+\end{enumerate}
+
+% =============================================================================
+\section{Comentarios finales}
+\label{sec:conclusiones}
+% =============================================================================
+
+La pelota que rebota, uno de los sistemas más familiares de la física
+introductoria, se convierte a escala nanométrica en un laboratorio
+completo: la dinámica molecular permite abrir la caja negra del
+coeficiente de restitución y mostrar, con contabilidad exacta, que la
+energía ``perdida'' se reparte en cuatro canales bien definidos
+---y que la mayor parte queda dentro de la propia pelota, no en el piso.
+El escalado con el tamaño conecta el resultado con el teorema de
+equipartición: aplicado a la energía disipada, y con una capacidad neta de la superficie
+ajustada ($N_c^{\rm ef}\approx24$) que se contrasta con dos escalas medidas en
+la simulación, propone que la fracción retenida por la bola tiende a $1$ ---no a $1/2$--- para bolas grandes
+(ecuaciones~(\ref{eq:equiparticion}) y~(\ref{eq:limite})). La lección
+metodológica es doble: promediar sobre orientaciones es imprescindible para
+separar señal de ruido, y un mismo símbolo ($N_c$) puede esconder tres
+cantidades físicas distintas si no se lo mide. La simulación larga enseña que una coincidencia de una orientación no es una
+ley: $h_1\approx h^*$ se cumple en una y falla en promedio; y el caso con
+adhesión abre la puerta a la física de deposición de nanocúmulos. El costo computacional es el
+de un computador personal y las herramientas son gratuitas: el experimento
+completo cabe en un curso de física computacional, de física estadística o en
+un trabajo de titulación.
+
+Como extensiones naturales quedan la temperatura inicial finita, la medición
+del momento angular post-rebote, la convergencia sistemática de
+$\alpha_{\rm surf}$ con el tamaño de la losa (con las cinco orientaciones), y los tamaños intermedios $N=19$
+y $43$ para poblar la transición molécula--sólido entre $N=13$ y $N=55$.
+
+% =============================================================================
+\section*{Agradecimientos}
+% =============================================================================
+
+Los autores agradecen al programa de Magíster del Instituto de Matemáticas
+de la PUCV por el apoyo académico. Las simulaciones se realizaron con
+\lammps{}~\cite{Thompson2022}. El código fuente y las tablas de resultados por corrida (210 corridas) están
+disponibles en \url{https://github.com/fwasaff/inelastic-rebound-md}; las
+trayectorias completas se entregan bajo solicitud.
+
+% =============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Cross1999}
+R. Cross, Am. J. Phys. \textbf{67}, 222 (1999).
+
+\bibitem{Aguiar2003}
+C.E. Aguiar y F. Laudares, Am. J. Phys. \textbf{71}, 499 (2003).
+
+\bibitem{AllenTildesley}
+M.P. Allen y D.J. Tildesley, \textit{Computer Simulation of Liquids}
+(Oxford University Press, Oxford, 1987).
+
+\bibitem{FrenkelSmit}
+D. Frenkel y B. Smit, \textit{Understanding Molecular Simulation: From
+Algorithms to Applications} (Academic Press, San Diego, 2002), 2.ª ed.
+
+\bibitem{Gutierrez2012}
+G. Gutiérrez, S. Davis, C. Loyola, J. Peralta, F. González, Y. Navarrete
+y F. González-Wasaff, ``Inelastic Collisions and Hypervelocity Impacts at
+Nanoscopic Level: A Molecular Dynamics Study'', en \textit{Molecular Dynamics
+-- Theoretical Developments and Applications in Nanotechnology and Energy},
+editado por L. Wang (InTech, Rijeka, 2012),
+DOI:10.5772/37511.
+
+\bibitem{Thompson2022}
+A.P. Thompson, H.M. Aktulga, R. Berger, D.S. Bolintineanu, W.M. Brown,
+P.S. Crozier, P.J. in 't Veld, A. Kohlmeyer, S.G. Moore, T.D. Nguyen,
+R. Shan, M.J. Stevens, J. Tranchida, C. Trott y S.J. Plimpton,
+Comput. Phys. Commun. \textbf{271}, 108171 (2022).
+
+\bibitem{Awasthi2007}
+A. Awasthi, S.C. Hendy, P. Zoontjens, S.A. Brown y F. Natali,
+``Molecular dynamics simulations of reflection and adhesion behavior in
+Lennard-Jones cluster deposition'', Phys. Rev. B \textbf{76}, 115437 (2007).
+
+\bibitem{Haberland1994}
+H. Haberland, M. Mall, M. Moseler, Y. Qiang, T. Reiners y Y. Thurner,
+``Filling of micron-sized contact holes with copper by energetic cluster
+impact'', J. Vac. Sci. Technol. A \textbf{12}, 2925 (1994).
+
+\bibitem{Kuninaka2004}
+H. Kuninaka y H. Hayakawa, ``Anomalous behavior of the coefficient of
+normal restitution in oblique impact'', Phys. Rev. Lett. \textbf{93}, 154301
+(2004).
+
+\bibitem{Saitoh2010}
+K. Saitoh, A. Bodrova, H. Hayakawa y N.V. Brilliantov, ``Negative normal
+restitution coefficient found in simulation of nanocluster collisions'',
+Phys. Rev. Lett. \textbf{105}, 238001 (2010).
+
+\end{thebibliography}
+
+\end{document}

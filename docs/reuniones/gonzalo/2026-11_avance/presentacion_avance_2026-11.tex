@@ -1,0 +1,333 @@
+% =============================================================================
+% Presentación de avance para Gonzalo — noviembre 2026.
+% Resume el estado de las dos líneas (A: canales de energía / RBEF;
+% B: superficie, onda o calor) y la verificación numérica del 15–16 nov.
+% Compilar desde esta carpeta:  python3 generar_figuras.py
+%                                pdflatex presentacion_avance_2026-11.tex (x2)
+% Fuentes de cada cifra: resultados/README.md, docs/protocolo/decisions.md
+% (D-009 a D-012), resultados/superficie/*.log, docs/bitacora/00_pregunta_activa.md
+% =============================================================================
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\graphicspath{{figuras/}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ok}{\textcolor{green!50!black}{\textbf{sí}}}
+\newcommand{\no}{\textcolor{red!70!black}{\textbf{no}}}
+\newcommand{\abierto}{\textcolor{orange!80!black}{\textbf{abierto}}}
+
+\title[Rebote de nanocúmulos LJ --- avance]{Rebote de nanocúmulos LJ:\\
+\large qué está firme, qué cambió y qué falta decidir}
+\author[F. Wasaff]{Felipe Wasaff\\
+\footnotesize reunión con Gonzalo Gutiérrez}
+\institute[IMA-PUCV]{Instituto de Matemáticas, PUCV}
+\date{Noviembre 2026}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+\begin{frame}
+\titlepage
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{En una lámina}
+\begin{enumerate}
+\setlength\itemsep{1.1em}
+\item \textbf{Línea A --- reparto de la energía (manuscrito RBEF).}
+  El resultado central se sostiene: la bola se queda con
+  $\alpha_{T_B}\approx0.2$ y $f_{\rm ball}\to1$ para $N$ grande.\\
+  \textcolor{red!70!black}{Pero} la verificación numérica nueva muestra que la losa
+  $8\times8\times6$ subestima $\alpha_{\rm surf}$ en 0.04--0.06 $\Rightarrow$
+  hay que rehacer las cifras antes de enviar.
+\item \textbf{Línea B --- ¿frente coherente y estela térmica?}
+  $\tau_{\rm th}$ sí se acorta con la energía ($b=0.275\pm0.037$), pero la
+  duración del contacto se acorta casi igual. Con un solo barrido en $v$ no se
+  separan: \textbf{H1 ni se confirma ni se descarta}.
+\item \textbf{Propuesta:} cerrar y enviar la línea A; dejar B en pausa con
+  una ruta concreta si se retoma.
+\end{enumerate}
+\end{frame}
+
+% =============================================================================
+\section{Línea A}
+% -----------------------------------------------------------------------------
+\begin{frame}{Línea A: los cuatro canales, recordatorio}
+\begin{columns}[c]
+\column{0.50\textwidth}
+\centering
+\includegraphics[height=0.80\textheight]{fig_sequence_4ch.png}
+\column{0.48\textwidth}
+\small
+Partición al \textbf{primer apogeo}:
+\[
+1=\alpha_{\rm cm}+\alpha_{T_B}+\alpha_{\Delta V_B}+\alpha_{\rm surf}
+\]
+\begin{itemize}
+  \item 210 corridas: $N\in\{1,2,7,13,55,79,87\}$ $\times$ 6 alturas
+  $\times$ 5 orientaciones
+  \item El cierre se cumple en las 210 (4$\times10^{-5}$ a
+  1.3$\times10^{-3}\,E_0$)
+  \item Equipartición de la energía \emph{disipada}:
+  \[
+  f_{\rm ball}=\frac{3N-3}{3N-3+3N_c^{\rm ef}}
+  \]
+\end{itemize}
+Borrador v3: 3 rondas de arbitraje simulado, cifras recalculadas como
+promedio de orientaciones.
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Línea A: lo que está firme}
+\begin{columns}[c]
+\column{0.52\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig_Nc_escalas.pdf}
+\column{0.46\textwidth}
+\small
+\begin{itemize}
+  \setlength\itemsep{0.5em}
+  \item $\alpha_{T_B}\approx0.2$ en $1.1<v<1.8$ (0.22, 0.21, 0.19, 0.18: no
+  estrictamente constante)
+  \item Tres escalas de $N_c$: ef $\approx24$ $\ll$ geom $\approx$ 43--93
+  $\ll$ part $\approx$ 284--414
+  \item $N_c=N$ descartado ($\chi^2=15.7$); $f_{\rm ball}\to1$ para
+  cualquier $N_c$ sublineal
+  \item Bola sólida hasta $v\approx1.7$; fundida en $v\approx2$
+  \item Con adhesión ($c_{ps}=1$) ninguna bola rebota; $h_0^*\propto N^{0.73}$
+\end{itemize}
+\medskip
+\footnotesize Corregido en v3: $h_1/h^*=0.96$ era una coincidencia de una
+orientación; con 5, $\alpha_{\rm cm}/\alpha_{T_B}=1.8$ (0.6--4.6).
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Verificación numérica nueva (15--16 nov), criterios fijados antes}
+\footnotesize
+\begin{tabular}{p{4.2cm}p{5.6cm}c}
+\toprule
+Prueba & Resultado & ¿Pasa? \\
+\midrule
+A1. Caída libre vs.\ solución exacta & $|\Delta v|\sim10^{-15}$,
+$|\Delta z|\sim10^{-13}$ (3 corridas con desfase de $t_0$; corregido, pasan) & \ok \\
+A2. Deriva de energía total & máx.\ $9.8\times10^{-4}\,E_0$ en 13 corridas
+($<10^{-3}$) & \ok \\
+B1. Convergencia en $dt$ & $\alpha_{\rm cm},\alpha_{T_B}$ cambian hasta 0.025--0.029;
+sin orden monótono. $\alpha_{\rm surf}$ estable ($<0.004$) & \no \\
+B1b. Réplicas (4 semillas, $v\approx2$) & dispersión entre semillas
+$\sigma\approx0.03$ en $e_1,\alpha_{\rm cm},\alpha_{T_B}$ & \no \\
+B2. Tamaño de losa & $\alpha_{\rm surf}$ crece con la losa; a $v\approx2$ no
+converge entre $12^2\!\times8$ y $16^2\!\times10$ & \no \\
+B3. Caso $N=1$ analítico & mal planteado (la superficie móvil absorbe
+energía); criterio por redefinir & \abierto \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{Lectura:} el integrador está bien. Lo que no converge es físico: la bola
+es caótica (ruido intrínseco $\pm0.03$ por corrida $\Rightarrow$ promediar
+orientaciones es necesario, no opcional) y la losa chica retiene menos energía.
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Recálculo con losa grande: cambia $\alpha_{\rm surf}$ y $N_c^{\rm ef}$}
+\centering
+\includegraphics[width=0.85\textwidth]{fig_superficie_tamano.pdf}
+
+\small
+$N=79$, una orientación, $dt=0.005$. Entre $16^2\!\times10$ y $24^2\!\times14$
+$\alpha_{\rm surf}$ ya cambia $\le0.011$: \textbf{$16\times16\times10$ basta}.\\
+La media de $N_c^{\rm ef}$ con losa grande (26.2) coincide con lo publicado
+(25 $\pm$ 8), pero \textbf{deriva con $v$} (19 $\to$ 36).
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Qué implica para el manuscrito}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Se mantiene}
+\begin{itemize}
+  \item Cierre energético y método de 4 canales
+  \item $\alpha_{T_B}\approx0.2$ (cambia menos que el ruido entre corridas)
+  \item $f_{\rm ball}\to1$, $N_c\ne N$
+  \item Fusión, adhesión
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Hay que rehacer}
+\begin{itemize}
+  \item $\alpha_{\rm surf}$ y $\alpha_{\rm bola}$ de las Tablas I--II con losa
+  $16\times16\times10$ (y 5 orientaciones)
+  \item Reescribir «$N_c^{\rm ef}$ constante» como parámetro efectivo que
+  crece con $v$
+  \item Declarar el ruido intrínseco $\pm0.03$ por corrida
+\end{itemize}
+\end{columns}
+
+\bigskip
+\textbf{Costo:} 7 $N$ $\times$ 6 alturas $\times$ 5 orientaciones con losa
+grande (la más cara es $N=87$). Es cómputo, no análisis nuevo: los scripts
+ya existen.
+\end{frame}
+
+% =============================================================================
+\section{Línea B}
+% -----------------------------------------------------------------------------
+\begin{frame}{Línea B: tu hipótesis, frente coherente y estela térmica}
+\begin{itemize}
+\setlength\itemsep{0.8em}
+\item \textbf{H1 (Gonzalo).} La energía que entra a la superficie se separa en un
+frente balístico coherente y una estela que termaliza en $\tau_{\rm th}$.
+Firma falsable: \textbf{$\tau_{\rm th}$ se acorta al subir la energía}
+(la anarmonicidad crece con la amplitud).
+\item \textbf{H0.} Respuesta elástica lineal + campo difuso: $\tau_{\rm th}$ no
+depende de la energía.
+\item Siete corridas de losa profunda ($N_z=40$), $v$ de 0.60 a 2.67
+($\times4.5$), modelo $\tau=A\,\eps^{-b}$ declarado antes de ver los datos.
+\end{itemize}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Lo medido: $\tau_{\rm th}$ sí se acorta con la energía}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig_tau_th.pdf}
+\column{0.43\textwidth}
+\small
+\begin{itemize}
+  \setlength\itemsep{0.5em}
+  \item $b=0.275\pm0.037$ (7.5$\sigma$), $\chi^2/{\rm gl}=2.4/5$
+  \item Robusto a quitar puntos (0.29--0.33) y al eco del fondo
+  ($|\Delta b|<0.4\sigma$)
+  \item Frente balístico: $c=5.7$--$6.2\,\sigma/\tau$, energía conservada
+\end{itemize}
+\medskip
+\textbf{Esto es lo que H1 predice.}\\
+La pregunta es si \emph{solo} H1 lo explica.
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{El problema: la fuente también se acorta}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\centering
+\includegraphics[width=\textwidth]{fig_pulso_contacto.png}
+\column{0.43\textwidth}
+\small
+\begin{itemize}
+  \setlength\itemsep{0.5em}
+  \item La duración del contacto escala como $\eps^{-0.24\pm0.03}$:
+  \textbf{el mismo tamaño que $b$}.
+  \item Un medio lineal excitado por un pulso más corto también da un
+  $\tau_{\rm th}$ más corto.
+  \item Residuo tras descontar la fuente, $b'$: $0.04\pm0.04$ con la definición
+  principal; entre $-0.05$ y $+0.16$ sobre 60 definiciones (malla fijada antes).
+\end{itemize}
+\medskip
+$\Rightarrow$ \textbf{$b'$ no determinado.}
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Otros dos resultados de la línea B}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Constantes elásticas del cristal LJ}\\[0.3em]
+\small
+$C_{11}=97.7$, $C_{12}=C_{44}=55.6$ (Cauchy)\\
+$c_L=9.53$, $c_T=7.19$, $c_R=5.26\,\sigma/\tau$
+
+\medskip
+El frente medido (5.7--6.2) queda \textbf{entre $c_R$ y $c_T$}: no basta para
+llamarlo onda de Rayleigh. (Y el $c_L=8.28$ de notas anteriores estaba mal.)
+\column{0.5\textwidth}
+\textbf{El observable de coherencia}\\[0.3em]
+\small
+Cayeron tres candidatos: $\eta$ (mide polarización), $\chi$ (no converge con
+la celda), $\xi$ (mezcla escala con fracción coherente).
+
+\medskip
+\textbf{Consecuencia:} $\tau_{\rm th}$ es un número bien medido, pero no se
+puede leer como «tiempo de termalización».
+\end{columns}
+
+\bigskip
+\centering
+\includegraphics[width=0.85\textwidth]{fig_coherencia_frente_estela.png}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Qué se puede decir hoy sobre H1}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textcolor{green!50!black}{\textbf{Se puede decir}}
+\begin{itemize}
+  \item $\tau_{\rm th}$ se acorta con la energía ($b\approx0.28$)
+  \item El acortamiento es del tamaño del de la fuente
+  \item Un residuo anarmónico de hasta $\sim0.15$ no se descarta
+  \item Hay un frente balístico que conserva energía
+\end{itemize}
+\column{0.5\textwidth}
+\textcolor{red!70!black}{\textbf{No se puede decir}}
+\begin{itemize}
+  \item que la superficie termaliza
+  \item que $\tau_{\rm th}/\tau_c$ no depende de la energía
+  \item que $\xi$ mide coherencia
+  \item que el frente es una onda de Rayleigh
+\end{itemize}
+\end{columns}
+
+\bigskip
+\textbf{Qué lo decidiría:} separar fuente y amplitud.
+\begin{itemize}
+  \item Surrogate lineal (Lamb) forzado con la fuerza de contacto medida
+  --- sin MD, ya tenemos $C_{ij}$
+  \item Parejas $(N,v)$ con igual fuerza máxima --- requiere MD nueva
+\end{itemize}
+\end{frame}
+
+% =============================================================================
+\section{Propuesta}
+% -----------------------------------------------------------------------------
+\begin{frame}{Propuesta y preguntas para ti}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Propuesta}
+\begin{enumerate}
+  \item Rehacer Tablas I--II con losa $16^2\!\times10$ y 5 orientaciones
+  \item Cerrar v4 del manuscrito y enviarlo a la RBEF
+  \item Línea B en pausa; si se retoma, empezar por el surrogate lineal
+  (barato, decide $b'$)
+\end{enumerate}
+\column{0.5\textwidth}
+\textbf{Necesito de ti}
+\begin{enumerate}
+  \item ¿Enviamos a la RBEF? ¿Es la revista correcta?
+  \item ¿Atribuimos bien el resultado de 2012 sobre la energía de contacto?
+  \item Tu ORCID y una cita para $T^*$ de fusión de cúmulos LJ
+  \item ¿Te interesa seguir H1, o la dejamos como trabajo futuro?
+\end{enumerate}
+\end{columns}
+
+\vfill
+\centering\footnotesize
+Todo el detalle, con scripts y logs: repositorio \texttt{inelastic-rebound-md}
+(\texttt{resultados/README.md}, \texttt{docs/protocolo/decisions.md}).
+\end{frame}
+
+\end{document}

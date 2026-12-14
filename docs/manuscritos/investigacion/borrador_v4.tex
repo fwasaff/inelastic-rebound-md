@@ -1,0 +1,398 @@
+% =============================================================================
+% borrador_v4.tex — Reescritura como artículo de investigación (2026-12-14) del borrador
+% RBEF v3. Modelo de género: docs/manuscritos/analisis_genero_articulos_impacto.md
+% Procedencia de los números (cada cifra del texto sale de uno de estos registros):
+%   [T]  resultados/superficie/tabla_articulo_S24.log      (partición, contacto, 24x24x14)
+%   [H]  resultados/superficie/hunter_lineal.log            (Hunter, tamaños de losa; D-013)
+%   [F]  resultados/superficie/fuerza_fina.log              (fuerza fina cada paso; D-014)
+%   [V]  docs/protocolo/decisions.md D-012                  (verificación: deriva, dt, tamaño)
+%   [B4] docs/bitacora/00_pregunta_activa.md, B.4           (estructura de la bola / fusión)
+%   [P3] resultados/superficie/p3_constantes_elasticas.log (constantes elásticas; D-010)
+% Lo marcado con \pend{...} requiere datos que aún no existen con la losa convergida.
+% Las etiquetas [T], [H], ... del texto son de trabajo: se quitan antes de enviar.
+% =============================================================================
+\documentclass[pre,twocolumn,superscriptaddress,amsmath,amssymb]{revtex4-2}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\newcommand{\pend}[1]{\textcolor{red}{[PENDIENTE: #1]}}
+\newcommand{\lammps}{\textsc{lammps}}
+\AtBeginDocument{\def\andname{y}}
+
+\begin{document}
+
+\title{¿A dónde va la energía cuando rebota un nanocúmulo? Partición de la energía con un
+sustrato dinámico y límites de la radiación elástica de contacto puntual}
+
+\author{Felipe Wasaff}
+\email{felipe.wasaff.g@mail.pucv.cl}
+\affiliation{Instituto de Matemáticas, Pontificia Universidad Católica de Valparaíso, Valparaíso, Chile}
+\affiliation{Dirección de Docencia Experimental, Facultad de Ciencias, Universidad de Chile, Santiago, Chile}
+\author{Gonzalo Gutiérrez}
+\affiliation{Departamento de Física, Facultad de Ciencias, Universidad de Chile, Santiago, Chile}
+
+
+\begin{abstract}
+Los estudios de dinámica molecular sobre impactos de nanopartículas suelen representar el
+blanco como una pared rígida o como un absorbente termostatizado, de modo que la energía que
+recibe el sustrato nunca se mide. Simulamos el impacto normal de un cúmulo Lennard-Jones de 79
+átomos sobre una losa fcc completamente dinámica y cerramos el balance de energía canal por
+canal en el primer apogeo, con un error menor que $3\times10^{-4}$ de la energía de impacto
+$E_0$. Para velocidades de impacto entre $0.67$ y $2.0\,\sigma/\tau$ (106--317~m/s para argón),
+la energía se reparte entre el movimiento recuperado del centro de masa, la energía cinética y
+potencial interna del cúmulo y la excitación del sustrato. Por encima de
+$v\approx0.9\,\sigma/\tau$ la fracción cinética interna casi no depende de la velocidad
+($\alpha_{T_B}=0.22$, rango 0.19--0.23), y cerca de tres cuartos de la energía disipada
+queda en el cúmulo, no en el sustrato. La fracción del sustrato
+($\alpha_{\rm surf}=0.10$--$0.22$) no la predice la teoría de Hunter de radiación por una fuerza
+puntual evaluada con la fuerza de contacto medida en cada paso de integración: con el espectro
+completo la predicción excede la energía medida por un factor que crece con la velocidad, hasta
+diez veces en $v=2$; restringida a su banda de validez ($\omega a/c_L<1$) la subestima por un
+factor 1.3--2.0 sin tendencia resoluble con la velocidad. La fuerza de contacto no es hertziana:
+su máximo crece como $v^{1.59\pm0.13}$, frente a $v^{6/5}$ en Hertz, y a alta velocidad se
+fragmenta en picos de duración menor que $1\,\tau$. El tamaño finito de la losa importa: una losa
+de $8\times8\times6$ celdas subestima la fracción del sustrato en 28--47\%, y el déficit
+disminuye con la velocidad, como se espera si la onda reflejada en el fondo de la losa vuelve
+al contacto antes de que termine el impacto.
+\end{abstract}
+
+\maketitle
+
+% =============================================================================
+\section{Introducción}
+% =============================================================================
+
+El coeficiente de restitución $e$ resume un choque inelástico en un solo número, y la energía
+faltante, $(1-e^2)E_0$, suele atribuirse a ``calor'' o ``sonido'' sin decir a dónde va. Para
+esferas elásticas macroscópicas la respuesta se conoce: la única pérdida en el problema de
+Hertz es la onda elástica radiada al blanco, y Hunter mostró que es una fracción pequeña de
+$E_0$ que escala como $(v/C_0)^{3/5}$ con la velocidad de impacto $v$ y la velocidad de barra
+$C_0$~\cite{Hunter1957}. Dos tercios de esa energía viajan como onda de
+Rayleigh~\cite{MillerPursey1955,Hutchings1979}. Simulaciones de elementos finitos confirmaron
+esa ley de escala y mostraron que solo vale cuando la onda reflejada en la cara posterior del
+blanco no regresa al contacto antes de que termine el impacto~\cite{Wu2005}. Las mediciones
+de laboratorio separan el frente directo del campo difuso tardío y cierran el balance de
+energía del impacto de esferas~\cite{Farin2016}.
+
+A escala nanométrica el panorama es distinto, y la dinámica molecular (DM) se ha usado para
+preguntar si los conceptos macroscópicos sobreviven. Los cúmulos Lennard-Jones (LJ) muestran
+adhesión reentrante controlada por un número de Weber~\cite{Awasthi2006,Awasthi2007},
+coeficientes de restitución mayores que uno o
+negativos~\cite{Kuninaka2004,Kuninaka2009,Kuninaka2012,Saitoh2010} y generación de giro en
+choques oblicuos~\cite{Nietiadi2022}; los modelos continuos viscoelásticos y adhesivos
+describen sorprendentemente bien muchos de estos resultados~\cite{Saitoh2010,Brilliantov1996,Takato2015}.
+Cuando se ha seguido el balance de energía, la disipación se ha atribuido a modos internos de
+la partícula: rotación a baja velocidad y transiciones sólido--sólido a alta velocidad en una
+partícula LJ de 1055 átomos~\cite{Jung2010}, o una transformación transitoria
+diamante$\to\beta$-estaño en nanoesferas de Si~\cite{Valentini2007,Valentini2008}. Sin
+embargo, en casi todos estos estudios el blanco es una pared
+estática~\cite{Jung2010,Saitoh2009,Kuninaka2009} o una losa cuya región exterior es un
+absorbente de Langevin~\cite{Awasthi2007,Valentini2007}, así que la energía que entra al
+sustrato se elimina por construcción y no se cuantifica. La excepción que conocemos trata
+cúmulos de sílice que se deforman fuertemente a 1.5--4.3~km/s y quedan adheridos al
+sustrato~\cite{Chen2009}. Las revisiones del área se concentran en depósito, anclaje e
+implantación~\cite{Popok2011}.
+
+Aquí respondemos tres preguntas para un cúmulo que rebota sobre un sustrato completamente
+dinámico: (i)~¿cómo se reparte $E_0$ entre el centro de masa, los grados de libertad internos
+del cúmulo y el sustrato, y cómo cambia ese reparto con $v$? (ii)~¿Predice la teoría
+macroscópica de ondas elásticas la fracción del sustrato a esta escala? (iii)~¿Es hertziano
+el contacto? El sistema es el estudiado en la Ref.~\cite{Gutierrez2012}, un cúmulo LJ tipo
+argón que cae bajo gravedad sobre una losa fcc con interacción cúmulo--losa puramente
+repulsiva, ahora con una losa convergida y un balance de energía completo.
+
+% =============================================================================
+\section{Modelo y métodos}
+\label{sec:metodos}
+% =============================================================================
+
+\paragraph*{Sistema.} Todas las cantidades están en unidades LJ ($\sigma$, $\varepsilon$, $m$,
+$\tau=\sigma\sqrt{m/\varepsilon}$); para argón, $\sigma=3.4$~\AA, $\varepsilon/k_B=121$~K,
+$\tau=2.15$~ps y $\sigma/\tau=158$~m/s. El cúmulo tiene $N=79$ átomos: el conjunto completo de
+sitios fcc a menos de $2.45\,\sigma$ de un sitio de red (diámetro $\approx1.7$~nm), relajado
+por minimización de energía y con temperatura interna inicial nula. El sustrato es una losa fcc
+con parámetro de red $a_0=1.5496\,\sigma$ (el valor a presión cero del potencial
+truncado~[P3]), superficie $(001)$ y $24\times24\times14$ celdas convencionales (32\,256
+átomos, $37.2\times37.2\times21.7\,\sigma^3$), periódica en $x$ e $y$; las dos celdas inferiores
+están fijas. Los pares cúmulo--cúmulo y losa--losa interactúan con el potencial LJ truncado y
+desplazado en $2.5\,\sigma$; los pares cúmulo--losa, con su parte puramente repulsiva, de modo
+que la adhesión no interviene (número de Weber $\to\infty$). Las losas menores,
+$8\times8\times6$, $12\times12\times8$ y $16\times16\times10$, se usan solo para estudiar la
+convergencia en tamaño.
+
+\paragraph*{Dinámica.} Todo el sistema evoluciona en el colectivo microcanónico (Verlet de
+velocidades, $\Delta t=0.005\,\tau$), sin termostato. Un campo uniforme $g=0.026\,\sigma/\tau^2$
+actúa solo sobre el cúmulo; fija la velocidad de impacto mediante la altura de caída $h_0$,
+$v=\sqrt{2gh_0}$, y define las alturas de rebote. Durante el contacto su fuerza es el 1--5\% de
+la fuerza de contacto máxima. Seis alturas de caída dan $v=0.67$--$2.01\,\sigma/\tau$. Las
+simulaciones usan \lammps~\cite{Thompson2022}; los archivos de entrada y los scripts de análisis
+son públicos \pend{URL del repositorio y commit}.
+
+\paragraph*{Canales de energía.} En el primer apogeo del centro de masa (CM) escribimos
+\begin{equation}
+1=\alpha_{\rm CM}+\alpha_{T_B}+\alpha_{\Delta V_B}+\alpha_{\rm lat}+\alpha_{\rm surf},
+\label{eq:cierre}
+\end{equation}
+donde $\alpha_{\rm CM}=h_1/h_0=e_1^2$ es la energía vertical recuperada por el CM,
+$\alpha_{T_B}$ la energía cinética interna del cúmulo (total menos la del CM),
+$\alpha_{\Delta V_B}$ el cambio de su energía potencial interna, $\alpha_{\rm lat}$ la energía
+cinética lateral del CM y $\alpha_{\rm surf}$ el cambio de la energía total (cinética más
+potencial) de la losa, todas divididas por $E_0=Mgh_0$. Las alturas se miden desde la media de
+los mínimos sucesivos del CM. Cada término se mide de forma independiente, de modo que la
+Ec.~(\ref{eq:cierre}) es una prueba y no una definición. Usamos además la fracción de la energía
+\emph{disipada} que retiene el cúmulo,
+$f_{\rm ball}=\alpha_{\rm ball}/(\alpha_{\rm ball}+\alpha_{\rm surf})$, con
+$\alpha_{\rm ball}=\alpha_{T_B}+\alpha_{\Delta V_B}+\alpha_{\rm lat}$.
+
+\paragraph*{Fuerza de contacto y predicción por ondas elásticas.} La fuerza normal de contacto
+se obtiene del balance de momento del CM, $F(t)=M\dot V_{\rm cm,z}+Mg$; coincide con la fuerza
+calculada directamente de las fuerzas de pares cúmulo--losa a $4\times10^{-5}F_{\max}$. El
+resultado de Hunter para la energía radiada a un semiespacio isótropo por una fuerza normal
+$F(t)$~\cite{Hunter1957} es
+\begin{equation}
+W_H=\frac{8\beta(1+\nu)}{\rho C_0^3}\left(\frac{1-\nu^2}{1-2\nu}\right)^{1/2}
+\int_0^\infty\omega^2|f(\omega)|^2\,d\omega,
+\label{eq:hunter}
+\end{equation}
+con $f(\omega)=(2\pi)^{-1}\int F(t)e^{-i\omega t}dt$, densidad $\rho$, razón de Poisson $\nu$,
+$C_0=\sqrt{E/\rho}$ y $\beta(\nu=1/4)=0.5374$. Solo interviene la historia de la fuerza total,
+no la distribución de presiones~\cite{Hutchings1979}. Las constantes elásticas del cristal LJ
+son $C_{11}=97.72$, $C_{12}=C_{44}=55.63\,\varepsilon/\sigma^3$ y $\rho=1.075\,m/\sigma^3$~[P3];
+el promedio de Voigt da exactamente $\nu=1/4$ (relación de Cauchy), $E=104.5$ y
+$C_0=9.86\,\sigma/\tau$. El promedio de Reuss ($\nu=0.29$, $C_0=8.98$) se usa como cota del error
+sistemático. Reportamos $R=\alpha_{\rm surf}/(W_H/E_0)$. La Ec.~(\ref{eq:hunter}) supone un
+blanco semi-infinito y un contacto puntual ($\omega a/c_L\ll1$, con $a\approx2\,\sigma$ el radio
+de contacto).
+
+\paragraph*{Verificación.} La energía total deriva menos de $10^{-3}E_0$ a lo largo de una
+corrida completa; la trayectoria del CM en caída libre coincide con la solución exacta a
+precisión de máquina~[V]. Reducir $\Delta t$ a la mitad cambia $\alpha_{\rm surf}$ en a lo sumo
+$0.004$, y $\alpha_{\rm CM}$ y $\alpha_{T_B}$ hasta en $0.03$; esta última cifra es también la
+dispersión entre trayectorias con distinto ruido térmico inicial del cúmulo ($T=0.01$), así que
+tomamos $\pm0.03$ como la incertidumbre de una trayectoria individual para esos canales~[V].
+\pend{conjunto de orientaciones del cúmulo ($\geq20$ por velocidad) con la losa
+$24\times24\times14$, para reemplazar esta estimación de error de una sola trayectoria por
+desviaciones estándar.}
+
+% =============================================================================
+\section{Resultados}
+% =============================================================================
+
+\subsection{Partición de la energía y regímenes}
+
+La Tabla~\ref{tab:particion} da la partición en las seis velocidades~[T]. Los canales medidos
+de forma independiente cierran la Ec.~(\ref{eq:cierre}) a $3\times10^{-4}E_0$ en todas las
+corridas; $\alpha_{\rm lat}<10^{-4}$, como se espera en un impacto normal.
+
+\begin{table}[t]
+\caption{Partición de la energía en el primer apogeo, $N=79$, losa
+$24\times24\times14$~[T]. $v$ en $\sigma/\tau$ (entre paréntesis, m/s para argón).
+Incertidumbre de una trayectoria: $\pm0.03$ en $\alpha_{\rm CM}$, $\alpha_{T_B}$,
+$\alpha_{\Delta V_B}$; $\pm0.004$ en $\alpha_{\rm surf}$.}
+\label{tab:particion}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+$v$ & $e_1$ & $\alpha_{\rm CM}$ & $\alpha_{T_B}$ & $\alpha_{\Delta V_B}$ & $\alpha_{\rm surf}$ & $f_{\rm ball}$\\
+\hline
+0.67 (106) & 0.910 & 0.828 & 0.017 & 0.052 & 0.103 & 0.40\\
+0.92 (146) & 0.722 & 0.521 & 0.192 & 0.160 & 0.127 & 0.74\\
+1.16 (183) & 0.625 & 0.391 & 0.222 & 0.262 & 0.125 & 0.79\\
+1.43 (225) & 0.643 & 0.413 & 0.223 & 0.220 & 0.144 & 0.75\\
+1.71 (270) & 0.593 & 0.352 & 0.231 & 0.255 & 0.163 & 0.75\\
+2.01 (317) & 0.558 & 0.311 & 0.198 & 0.274 & 0.217 & 0.69\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Aparecen tres regímenes.
+\emph{(I) Casi elástico, $v\lesssim0.7$:} el cúmulo recupera el 83\% de $E_0$; del 17\% perdido,
+un 10\% va al sustrato y solo un 7\% al cúmulo ($f_{\rm ball}=0.40$).
+\emph{(II) Calentamiento interno, $0.9\lesssim v\lesssim1.7$:} $e_1$ baja a cerca de $0.6$ y la
+fracción cinética interna se estabiliza en una meseta, $\alpha_{T_B}=0.22$ (rango 0.19--0.23),
+que no depende de la velocidad dentro de la incertidumbre de una trayectoria; la fracción
+potencial, $\alpha_{\Delta V_B}=0.16$--$0.26$, es del mismo tamaño, como se espera del teorema
+del virial para un sólido casi armónico, y cerca de tres cuartos de la energía disipada queda
+en el cúmulo ($f_{\rm ball}=0.74$--$0.79$). \emph{(III) Cúmulo degradado, $v\gtrsim2$:} la
+fracción cinética interna deja de crecer, la potencial sigue creciendo y la del sustrato sube
+a $0.22$. Un análisis de supervivencia de enlaces muestra que el cúmulo pierde su orden fcc de
+manera gradual desde $v\approx0.85$, sin un umbral nítido, y que en $v\approx2$ cerca del 30\%
+de los enlaces iniciales están rotos y la temperatura efectiva $2T_B/(3N-3)$ alcanza un máximo
+de $0.37\,\varepsilon/k_B$~[B4], por encima de la temperatura de fusión informada para cúmulos LJ
+de 147 átomos ($0.33$)~\cite{Awasthi2007}. \pend{supervivencia de enlaces recalculada en las
+corridas $24\times24\times14$; [B4] usó otra losa.}
+
+La intuición macroscópica de que la energía perdida ``se va al piso'' falla en los regímenes II
+y III: el sustrato se lleva el 13--22\% de $E_0$, mientras el cúmulo retiene el 35--49\%.
+
+\subsection{El contacto no es hertziano}
+
+Con la fuerza directa cúmulo--losa registrada en cada paso ($0.005\,\tau$)~[F], la fuerza máxima
+va de $39.5$ a $207.6\,\varepsilon/\sigma$ y crece como $v^{1.59\pm0.13}$, frente a $v^{6/5}$ en
+Hertz~\cite{Johnson1985}. El intervalo con energía de contacto no nula se acorta de $7.8\,\tau$ a
+$5.1\,\tau$~[T], pero la fuerza no es un pulso suave: a $v\gtrsim1.7$ se compone de picos de
+ancho a media altura de $\approx0.7\,\tau$, de modo que el ancho a media altura deja de medir la duración del contacto.
+Muestrear la fuerza cada $0.1\,\tau$ subestima el máximo hasta en 16\% y produce exponentes
+distintos ($v^{1.39}$ para el máximo); por eso aquí usamos solo la fuerza fina. El contacto
+se comporta como una sucesión de choques entre unas pocas capas atómicas con una repulsión
+empinada, no como la indentación de un continuo elástico.
+
+\subsection{Fracción del sustrato y radiación de ondas elásticas}
+
+La Ec.~(\ref{eq:hunter}) puede evaluarse de dos maneras, y antes de las corridas declaramos
+ambas junto con la regla de que, si daban veredictos distintos sobre la dependencia con la
+velocidad, el resultado sería que esa dependencia ``depende de la banda'' y no se elegiría
+ninguna~[F]. Con el espectro completo de la fuerza fina, $W_H/E_0$ va de $0.089$ a $2.23$: la
+fórmula de contacto puntual predice, a $v=2$, más energía radiada que la energía de impacto, y
+$R=\alpha_{\rm surf}/(W_H/E_0)$ cae de $1.17$ a $0.10$ ($R\propto v^{-2.44\pm0.21}$). Restringida
+a $\omega\le c_L/a$, donde la aproximación de contacto puntual es válida, la integral da
+$R=1.25$--$2.00$ sin tendencia resoluble ($R\propto v^{+0.15\pm0.19}$). Los dos veredictos
+difieren, así que la dependencia de $R$ con $v$ depende de la banda. La fracción del espectro
+de la fuerza por encima de $c_L/a$ pasa de 7\% en $v=0.67$ a 94\% en $v=2$, y una parte grande
+está también por encima de la frecuencia máxima de la red, $\approx27\,\tau^{-1}$ (66\% en $v=2$).
+Cortar la integral en esa frecuencia no basta: $R$ sigue cayendo hasta $0.28$ (análisis
+posterior, no declarado~[F]).
+
+Con la fuerza muestreada cada $0.1\,\tau$ se obtenía $R=0.93$--$1.23$~[H]. Ese acuerdo es un
+efecto del muestreo, que filtraba precisamente las componentes rápidas de la fuerza, y no lo
+usamos. Lo que se sostiene es que la radiación de baja frecuencia de un contacto puntual
+explica entre la mitad y cuatro quintos de la energía medida en el sustrato, y que la teoría
+de contacto puntual no sirve para las componentes rápidas de la fuerza. Una explicación
+posible, que no hemos probado, es que el contacto no es puntual ($a\approx2\,\sigma$, con
+$\omega a/c_L>1$ para la mayor parte del espectro), de modo que el área de contacto promedia
+las componentes rápidas de la fuerza y suprime su radiación.
+\pend{probar la hipótesis del contacto extendido: fuerza resuelta por átomo de la superficie
+y su espectro en número de onda.}
+
+\subsection{Criterio de losa finita}
+
+La fracción del sustrato depende fuertemente del espesor de la losa (Fig.~\pend{fig. tamaño}).
+Respecto de la losa $24\times24\times14$, la losa $8\times8\times6$ subestima $\alpha_{\rm surf}$
+en 28--47\% en las seis velocidades, y la $16\times16\times10$ en 1--9\% para $v\ge0.92$ y en
+23\% en $v=0.67$~[H]. La diferencia entre las dos losas mayores disminuye monótonamente con la
+velocidad ($+0.024$, $+0.011$, $+0.009$, $+0.008$, $+0.006$, $+0.003$), tal como se predijo antes
+de analizar las cuatro corridas no vistas~[H]. Este es el comportamiento que se espera del
+criterio de reflexión de la Ref.~\cite{Wu2005}: la energía radiada se suprime cuando la onda
+reflejada en el fondo fijo regresa durante el contacto, es decir, cuando
+$N_e=\tau_c c_L/(2L)\gtrsim1$, con $L$ el espesor móvil y $c_L=9.53\,\sigma/\tau$ en la
+dirección $[001]$~[P3]. Como $\tau_c$ es más largo a baja velocidad, la convergencia en
+tamaño debe ser más lenta allí, que es lo observado. \pend{el criterio no queda cuantificado:
+con $\tau_c$ igual al intervalo con energía de contacto no nula (5--8~$\tau$, definición
+declarada en D-013) $N_e>1$ en todas las losas y no discrimina; con $\tau_c$ igual al ancho a
+media altura de la fuerza (definición posterior) sí discrimina, pero ese ancho depende del
+muestreo y deja de medir la duración del contacto a alta velocidad (D-014).} La consecuencia práctica es que las simulaciones de impacto con un blanco
+dinámico finito necesitan $L\gtrsim c_L\tau_c/2$, o una frontera absorbente, para que la
+fracción del sustrato sea confiable.
+
+\subsection{Tamaño del cúmulo}
+\pend{La dependencia con $N$ ($N=13$, 55, 79, 87) y la descripción de $f_{\rm ball}$ basada en
+equipartición (capacidad efectiva del sustrato $N_c^{\rm ef}$) solo existen con la losa
+$8\times8\times6$, que subestima $\alpha_{\rm surf}$ en 28--47\%. Con la losa
+$24\times24\times14$ y $N=79$, $N_c^{\rm ef}=(3N-3)(1-f_{\rm ball})/(3f_{\rm ball})=20$--$28$ en
+el régimen II~[T]. Hay que repetir el barrido en $N$ con una losa convergida antes de escribir
+esta sección.}
+
+% =============================================================================
+\section{Discusión}
+% =============================================================================
+
+\emph{Comparación con blancos rígidos y absorbentes.} Para una partícula LJ de 1055 átomos
+sobre una pared estática, Jung \textit{et~al.} encontraron que la energía perdida va
+principalmente a rotación a baja velocidad, y a energía potencial y térmica de la partícula a
+alta velocidad~\cite{Jung2010}. En nuestro impacto normal no hay rotación, y con un sustrato
+dinámico el cúmulo sigue reteniendo la mayor parte de la energía disipada en el régimen II
+($f_{\rm ball}\approx0.75$). El sustrato no es, por tanto, el sumidero principal, pero tampoco
+es despreciable (10--22\% de $E_0$). \pend{comparar con la estimación macroscópica de Hunter,
+Ec.~(44) de la Ref.~\cite{Hunter1957}, evaluada con nuestro $v/C_0$ y nuestra razón de masas.}
+
+\emph{Validez de los conceptos del continuo.} Saitoh \textit{et~al.} concluyeron que la
+elasticidad, la viscosidad y la tensión superficial del continuo siguen valiendo para cúmulos
+de unos cientos de átomos~\cite{Saitoh2010}, y Valentini y Dumitric\u{a} encontraron contacto
+hertziano bajo 500~m/s en esferas de Si de 5~nm~\cite{Valentini2007}. Nuestros resultados
+matizan esa afirmación para un cúmulo de 79 átomos con sustrato dinámico: ni el
+\emph{contacto} es hertziano ni la \emph{radiación} de energía al sustrato sigue la teoría de
+contacto puntual cuando se usa la historia real de la fuerza. Solo la parte de baja
+frecuencia de la fuerza, donde esa teoría es válida, da el orden de magnitud correcto, y
+queda por debajo de la energía medida por un factor 1.3--2.0. Reducir el canal del sustrato a
+una propiedad del pulso de fuerza exige, por tanto, una teoría que tenga en cuenta la
+extensión espacial del contacto.
+
+\emph{Amortiguamiento del modo coherente de contacto.} En la Ref.~\cite{Valentini2007} la
+oscilación de la partícula depositada sobre la superficie se amortigua mucho más rápido a alta
+velocidad, y la causa es una transformación de fase dentro de la partícula. El mecanismo
+análogo aquí es la pérdida de orden del cúmulo por encima de $v\approx1.7$ (régimen III), que
+coincide con el aumento de $\alpha_{\rm surf}$ y la saturación de $\alpha_{T_B}$. \pend{si la
+excitación del propio sustrato pierde coherencia más rápido a mayor velocidad (línea B,
+$\tau_{\rm th}$) no forma parte de este artículo.}
+
+\emph{Limitaciones.} Un solo tamaño de cúmulo con losa convergida; una trayectoria por
+velocidad; interacción cúmulo--sustrato puramente repulsiva (sin adhesión); temperatura
+inicial nula; un continuo isótropo para un cristal cúbico en la Ec.~(\ref{eq:hunter}).
+
+% =============================================================================
+\section{Conclusiones}
+% =============================================================================
+
+Para un cúmulo LJ de 79 átomos que rebota sobre un sustrato LJ dinámico, con el balance de
+energía cerrado a $3\times10^{-4}E_0$:
+\begin{enumerate}
+\item Para $v\lesssim0.7\,\sigma/\tau$ el impacto es casi elástico ($e_1=0.91$) y la pequeña
+  pérdida va principalmente al sustrato.
+\item Para $0.9\lesssim v\lesssim1.7\,\sigma/\tau$ el cúmulo retiene cerca del 75\% de la
+  energía disipada, con una fracción cinética interna $\alpha_{T_B}\approx0.22$ que no depende
+  de la velocidad y una fracción potencial del mismo tamaño.
+\item Para $v\gtrsim2\,\sigma/\tau$ el cúmulo pierde su orden cristalino y la fracción del
+  sustrato sube a 0.22.
+\item El contacto no es hertziano ($F_{\max}\propto v^{1.59}$; a alta velocidad la fuerza se
+  fragmenta en picos de duración menor que $1\,\tau$). La teoría de Hunter de radiación por
+  una fuerza puntual, evaluada con la fuerza medida en cada paso, no predice la fracción del
+  sustrato: con el espectro completo la sobreestima hasta diez veces, y en su banda de
+  validez la subestima por un factor 1.3--2.0.
+\item Las losas finitas subestiman la fracción del sustrato a menos que su espesor móvil supere
+  aproximadamente $c_L\tau_c/2$.
+\end{enumerate}
+
+\begin{acknowledgments}
+\pend{agradecimientos y financiamiento.}
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{Hunter1957} S. C. Hunter, J. Mech. Phys. Solids \textbf{5}, 162 (1957).
+\bibitem{MillerPursey1955} G. F. Miller y H. Pursey, Proc. R. Soc. London A \textbf{233}, 55 (1955).
+\bibitem{Hutchings1979} I. M. Hutchings, J. Phys. D: Appl. Phys. \textbf{12}, 1819 (1979).
+\bibitem{Wu2005} C.-Y. Wu, L.-Y. Li y C. Thornton, Int. J. Impact Eng. \textbf{32}, 593 (2005).
+\bibitem{Farin2016} M. Farin, A. Mangeney, J. de Rosny, R. Toussaint, J. Sainte-Marie y
+  N. M. Shapiro, J. Sound Vib. \textbf{362}, 176 (2016).
+\bibitem{Awasthi2006} A. Awasthi, S. C. Hendy, P. Zoontjens y S. A. Brown,
+  Phys. Rev. Lett. \textbf{97}, 186103 (2006).
+\bibitem{Awasthi2007} A. Awasthi, S. C. Hendy, P. Zoontjens, S. A. Brown y F. Natali,
+  Phys. Rev. B \textbf{76}, 115437 (2007).
+\bibitem{Kuninaka2004} H. Kuninaka y H. Hayakawa, Phys. Rev. Lett. \textbf{93}, 154301 (2004).
+\bibitem{Kuninaka2009} H. Kuninaka y H. Hayakawa, Phys. Rev. E \textbf{79}, 031309 (2009).
+\bibitem{Kuninaka2012} H. Kuninaka y H. Hayakawa, Phys. Rev. E \textbf{86}, 051302 (2012).
+\bibitem{Saitoh2010} K. Saitoh, A. Bodrova, H. Hayakawa y N. V. Brilliantov,
+  Phys. Rev. Lett. \textbf{105}, 238001 (2010).
+\bibitem{Nietiadi2022} M. L. Nietiadi y H. M. Urbassek, Sci. Rep. \textbf{12}, 10699 (2022).
+\bibitem{Brilliantov1996} N. V. Brilliantov, F. Spahn, J.-M. Hertzsch y T. P\"oschel,
+  Phys. Rev. E \textbf{53}, 5382 (1996).
+\bibitem{Takato2015} Y. Takato, M. E. Benson y S. Sen, Phys. Rev. E \textbf{92}, 032403 (2015).
+\bibitem{Jung2010} S.-C. Jung, D. Suh y W.-S. Yoon, J. Aerosol Sci. \textbf{41}, 745 (2010).
+\bibitem{Valentini2007} P. Valentini y T. Dumitric\u{a}, Phys. Rev. B \textbf{75}, 224106 (2007).
+\bibitem{Valentini2008} P. Valentini y T. Dumitric\u{a}, J. Nano Res. \textbf{1}, 31 (2008).
+\bibitem{Saitoh2009} K. Saitoh y H. Hayakawa, Prog. Theor. Phys. \textbf{122}, 1081 (2009).
+\bibitem{Chen2009} R. Chen, J. Luo, D. Guo y X. Lu, J. Nanopart. Res. \textbf{11}, 589 (2009).
+\bibitem{Popok2011} V. N. Popok, I. Barke, E. E. B. Campbell y K.-H. Meiwes-Broer,
+  Surf. Sci. Rep. \textbf{66}, 347 (2011).
+\bibitem{Gutierrez2012} G. Gutiérrez, S. Davis, C. Loyola, J. Peralta, F. González,
+  Y. Navarrete y F. González-Wasaff, en \textit{Molecular Dynamics -- Theoretical
+  Developments and Applications in Nanotechnology and Energy}, editado por L. Wang (InTech,
+  Rijeka, 2012), doi:10.5772/37511.
+\bibitem{Thompson2022} A. P. Thompson \textit{et al.}, Comput. Phys. Commun. \textbf{271},
+  108171 (2022).
+\bibitem{Johnson1985} K. L. Johnson, \textit{Contact Mechanics} (Cambridge University Press,
+  Cambridge, 1985).
+\end{thebibliography}
+
+\end{document}

@@ -17,6 +17,8 @@
 #   bash scripts/run_ondas_profunda.sh                  # h0=28.15, en 2º plano
 #   bash scripts/run_ondas_profunda.sh --h0 79.03       # otra velocidad
 #   bash scripts/run_ondas_profunda.sh --fg             # en 1er plano (bloquea)
+#   bash scripts/run_ondas_profunda.sh --t-ball 0.02 --seed 7   # réplica con ruido
+#                                                       # térmico en la bola
 #   bash scripts/run_ondas_profunda.sh --np 4           # menos procesos
 #   bash scripts/run_ondas_profunda.sh --recorte        # dump solo capas de
 #                                                       # arriba (~2.7 GB vs 5)
@@ -55,6 +57,8 @@ FG=0
 RECORTE=0
 NOMBRE=""
 MARGEN=16
+T_BALL=0.0
+SEED=12345
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -63,6 +67,8 @@ while [[ $# -gt 0 ]]; do
         --nz)      NZ="$2"; shift 2 ;;
         --nombre)  NOMBRE="$2"; shift 2 ;;
         --margen)  MARGEN="$2"; shift 2 ;;
+        --t-ball)  T_BALL="$2"; shift 2 ;;
+        --seed)    SEED="$2"; shift 2 ;;
         --fg)      FG=1; shift ;;
         --recorte) RECORTE=1; shift ;;
         *) echo "Opción desconocida: $1"; exit 1 ;;
@@ -88,10 +94,13 @@ print(f'{t_imp:.1f} {t_imp+margen:.0f} {round((t_imp-2)/dt)}')
 ")"
 
 EXTRA=""
+if [[ "$T_BALL" != "0.0" && "$T_BALL" != "0" ]]; then
+    EXTRA="-var T_ball $T_BALL -var seed $SEED"
+fi
 if [[ "$RECORTE" == "1" ]]; then
     # 27 sigma de arriba en una losa de 62: contiene de sobra el modo de
     # Rayleigh, que decae en ~1 lambda (~17 sigma).
-    EXTRA="-var z_dump_bot 35.0"
+    EXTRA="$EXTRA -var z_dump_bot 35.0"
 fi
 
 echo "=============================================================="

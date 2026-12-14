@@ -2,7 +2,7 @@
 fig_virial_check.py — Contraste directo del teorema del virial (T_B ~ Delta V_B)
 contra los datos del sweep con orientaciones (data/outputs/terminado/cluster_orient).
 
-Para la nota docs/manuscrito/equiparticion_y_virial.tex:
+Para la nota docs/manuscritos/notas_teoricas/equiparticion_y_virial.tex:
   - Panel (a): alpha_TB y alpha_VB vs v_imp para N=79 (cluster canonico),
     media +/- sigma sobre 5 orientaciones. El virial armonico predice
     que ambas curvas coincidan.

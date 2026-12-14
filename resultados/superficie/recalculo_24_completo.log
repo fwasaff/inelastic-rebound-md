@@ -1,0 +1,11 @@
+Casos (4), 4 en paralelo -> /home/felipe/investigacion/inelastic-rebound-md/data/outputs/activo/recalculo_superficie
+Referencia de tiempos (B2, dt=0.005): (16,16,10) ~12 min a h0=79.53; (24,24,14) ~3x atomos => ~40 min
+  S24_h11.03 11.03 24 24 14
+  S24_h28.15 28.15 24 24 14
+  S24_h41.47 41.47 24 24 14
+  S24_h58.6 58.6 24 24 14
+[ok]   S24_h11.03 (2060 s)
+[ok]   S24_h28.15 (2165 s)
+[ok]   S24_h41.47 (2205 s)
+[ok]   S24_h58.6 (2236 s)
+FIN vie 27 nov 2026 11:22:00 -03

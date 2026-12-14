@@ -26,6 +26,7 @@ build/
 *.png
 *.eps
 !docs/**/*.png
+!docs/manuscritos/rbef/figuras/*.pdf
 
 # Media derivada (regenerable con scripts/render_video_*.py sobre los dumps;
 # el podcast es un artefacto de NotebookLM, no un resultado)
@@ -56,3 +57,6 @@ texput.log
 
 # PID de procesos en segundo plano (basura de sesion, nunca versionar)
 *.pid
+
+# Literatura descargada (PDF y texto extraído; con derechos de autor, no versionar)
+docs/literatura/pdf/

@@ -14,7 +14,7 @@ De aqui salen:
   - lambda_dom = c * 2*pi/w_dom                   -> espesor minimo de esponja
 
 Se reporta con la velocidad MEDIDA del frente de superficie (~4.6 sigma/tau,
-Rayleigh) y con la longitudinal nominal (8.28), porque la esponja tiene que
+Rayleigh) y con la longitudinal nominal (9.534), porque la esponja tiene que
 absorber ambas.
 
 Uso:
@@ -34,7 +34,7 @@ p = argparse.ArgumentParser()
 p.add_argument("--bounce", required=True)
 p.add_argument("--out", required=True)
 p.add_argument("--c-rayleigh", type=float, default=4.6)
-p.add_argument("--c-long", type=float, default=8.28)
+p.add_argument("--c-long", type=float, default=9.534)
 args = p.parse_args()
 
 COLS = "time Zcm Vcmz KB TB VB Uc UF KB3d KS PE_surf".split()
