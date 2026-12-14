@@ -361,3 +361,39 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   frecuencia es física (límite de Hunter ωa/c_L < 1 frente al espectro completo). Requiere
   autorización (D-004).
 - **Estado:** registrada. No cambia CLAUDE.md ni el manuscrito.
+
+## D-014 — 2026-12-14 — Hunter con la fuerza de contacto muestreada en cada paso (MD nueva)
+
+- **Declaración previa:** `docs/protocolo/2026-12-14_fuerza_fina_declaracion_previa.md`
+  (sha256 `b347c403d4961c00…`, escrita ~11:23 antes de lanzar; hash comprobado igual al
+  analizar). Autorización de MD (D-004): «sí, haz el commit y lanza las corridas».
+- **Corridas:** `scripts/run_fuerza_fina.sh` (opción `ffine_*` de `in.bounce_cluster`), losa
+  (24,24,14) × 6 alturas, fuerza directa cuerpo–superficie (`c_Uc[3]`) cada paso (0.005 τ) en
+  una ventana alrededor del primer contacto. 6/6 completas (2547–2740 s, en paralelo).
+  Datos: `data/outputs/activo/fuerza_fina/`. Análisis: `scripts/analizar_fuerza_fina.py`;
+  log `resultados/superficie/fuerza_fina.log`.
+- **Controles:** C4 (muestreo 1 vs 2 pasos) **pasa** (1.5e-5). C5 (α_surf vs S24 original)
+  **pasa** (máx 0.0007). C2' (FFT vs Parseval) **pasa** (8e-3).
+- **P1' (resultado, según la regla declarada):** R_full: s = −2.44 ± 0.21 («DÉFICIT QUE CRECE
+  CON v»); R_low (ω ≤ c_L/a): s = +0.15 ± 0.19 («LINEAL»). **Difieren → «DEPENDE DE LA BANDA
+  DE FRECUENCIAS»; no se elige uno.** Secundario con bola sólida (v ≤ 1.72): igual (R_full
+  déficit, R_low no determinado → depende de la banda).
+- **Números:** R_full = 1.17, 0.84, 0.43, 0.19, 0.14, 0.10 (W_full/E₀ llega a 2.23 en v = 2:
+  la fórmula de contacto puntual con el espectro completo predice más energía que E₀).
+  R_low = 1.25, 1.91, 2.00, 1.84, 1.58, 1.68. Fracción de ∫ω²|F|² sobre c_L/a: 0.07 (v = 0.67)
+  a 0.94 (v = 2.0). F_max fino 39.5–207.6 (el muestreo de 0.1 τ lo subestimaba hasta 16 %).
+- **Consecuencia para D-013 y el borrador v4:** el «R ≈ 1 con Voigt» de D-013 se obtuvo con la
+  fuerza muestreada cada 0.1 τ, que filtraba la parte de alta frecuencia. **Con la fuerza fina
+  ese acuerdo desaparece**: no es un resultado sino un efecto del muestreo. Lo que se sostiene:
+  α_surf es 1.3–2.0 veces la predicción de Hunter restringida a su banda de validez, sin
+  tendencia resoluble con v.
+- **Exploratorio posterior (no declarado), al final del log:** (i) cortando en la frecuencia
+  máxima aproximada de la red (ω ≈ 27 τ⁻¹) R sigue cayendo, 1.17 → 0.28 (p = −1.42 ± 0.23): el
+  exceso de la predicción no está solo sobre la banda fonónica. (ii) Con la fuerza fina,
+  FWHM ∝ v^(−1.43 ± 0.23) y F_max ∝ v^(+1.59 ± 0.13); a v ≥ 1.7 el FWHM (0.7 τ) mide un pico
+  aislado de una fuerza con espigas, no la duración del contacto. El exponente −0.63 de
+  `tabla_articulo_S24.py` (muestreo 0.1 τ) tampoco es fiable. Lectura posible, no probada: el
+  contacto no es puntual (a ≈ 2σ, ωa/c_L > 1), y el área de contacto promedia y suprime la
+  radiación de las componentes rápidas de la fuerza.
+- **Estado:** registrada. Corrige la lectura de D-013 sobre el nivel de R. Se ajusta el
+  borrador v4 (resumen, §III.B, §III.C, discusión y conclusiones). No cambia CLAUDE.md.
