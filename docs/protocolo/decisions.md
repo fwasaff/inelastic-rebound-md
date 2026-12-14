@@ -429,3 +429,13 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   enlaces se recupera casi entera.
 - **Estado:** registrada. Se ajustan el borrador v4 (§III.A régimen III, §III.E, discusión,
   conclusiones) y CLAUDE.md.
+
+## D-016 — 2026-12-14 — Conjunto de orientaciones de la bola, losa 24×24×14 (MD nueva, en curso)
+
+- **Declaración previa:** `docs/protocolo/2026-12-14_orientaciones_S24_declaracion_previa.md`
+  (sha256 `d359faad294a4136…`, escrita ~17:22 antes de lanzar). La línea «Autorización:
+  pendiente» de la declaración queda resuelta aquí: Felipe autorizó a las ~17:25 («sí, lanza las
+  orientaciones y haz el commit»).
+- **Corridas:** 20 orientaciones (`lammps/clusters/orientaciones_D016.txt`) × 6 alturas, N = 79,
+  `scripts/run_orientaciones_S24.sh --go --jobs 6`, lanzado 17:25. Fin estimado ~08:30–09:30.
+- **Estado:** en curso; el análisis se escribe según la declaración cuando terminen.
