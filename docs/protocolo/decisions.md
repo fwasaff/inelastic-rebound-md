@@ -316,3 +316,48 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
 - **Estado:** registrada. Pendientes: decidir si se reescriben los α_surf/α_ball de CLAUDE.md
   y del manuscrito con (16,16,10); decidir si «N_c^ef constante» se mantiene dado que varía
   19–36 con v; B3 sigue sin decidir.
+
+## D-013 — 2026-12-14 — Base lineal de Hunter para α_surf y criterio de Wu (post-proceso)
+
+- **Declaración previa:** `docs/protocolo/2026-12-14_hunter_lineal_declaracion_previa.md`
+  (sha256 `78571a109a8804d1…`, escrita 11:16 antes del código). Autorizada por el investigador
+  («hazlo»). Sin MD nueva. Origen: revisión bibliográfica del mismo día
+  (`docs/literatura/lecturas_frontera_sonido_calor.md`: Hunter 1957, Wu et al. 2005).
+- **Código y salida:** `scripts/hunter_lineal.py`; log `resultados/superficie/hunter_lineal.log`
+  (al final, una sección **exploratoria posterior, no declarada**); fuerzas en
+  `data/outputs/activo/hunter_lineal_fuerzas.npz`. 20 corridas: (8,8,6), (16,16,10) y
+  (24,24,14) × 6 alturas; (12,12,8) × 2.
+- **Controles:** C1 (código vs ec. 41 de Hunter) **pasa** (1e-5). C3 (fuerza nula en caída libre)
+  **pasa**. **C2 (Parseval vs FFT) FALLA: hasta 54 %.** Diagnóstico posterior (no declarado):
+  no es un error de código. La FFT con la transferencia sin(ωΔt)/Δt de `np.gradient` reproduce
+  Parseval a 1e-12. **La fuerza F(t) tiene contenido apreciable a ω altas que el muestreo de
+  `bounce.dat` (0.1 τ, Nyquist 31 τ⁻¹) no resuelve**: a v ≈ 2 el 11 % de ∫ω²|F|² está por
+  encima de 20 τ⁻¹, y en todas las corridas con v > 0.9 entre el 42 % y el 68 % está a
+  ω > c_L/a (fuera de la validez de Hunter).
+- **P1 (forma de R(v) = α_surf/(W_H/E₀)):** según la regla, «LINEAL» en la principal
+  (24,24,14: s = −0.18 ± 0.09, pasa por 0.001 en ambas cláusulas); «DÉFICIT» con bola sólida
+  en (24,24,14) (s = −0.30 ± 0.07); «LINEAL» en (16,16,10). **Como C2 falla, P1 queda NO
+  INTERPRETABLE.** El exploratorio lo confirma: con la banda válida (ω ≤ c_L/a) s = +0.15 ± 0.20,
+  y con el espectro completo s = −0.56 ± 0.15. El signo depende de la banda no resuelta.
+- **Nivel (contexto, sin regla):** R ≈ 1 en (16,16,10) y (24,24,14) con Voigt (0.75–0.82 con
+  Reuss). Hunter da el orden de magnitud correcto de α_surf (0.08–0.22) sin parámetros
+  ajustables, a partir de la fuerza medida.
+- **P2 (Wu explica D-012 B2):** PARCIAL. D(8,8,6) > 0 en 6/6 (déficit de 28–47 % frente a
+  (24,24,14)), pero Spearman(N_e, D) = +0.09. Con T_c definido por Uc > 0 (5–8 τ: incluye las
+  colas de baja fuerza), N_e > 1 en **todas** las losas, incluida la (24,24,14), así que el
+  criterio no discrimina. En el exploratorio, con T_c = FWHM de F (1.5–3.1 τ): N_e(8,8,6) =
+  1.15–2.31 (> 1 en 6/6), N_e(16,16,10) = 0.58–1.19, N_e(24,24,14) = 0.38–0.79 (< 1 en 6/6).
+  Esto es cualitativamente lo que pide Wu, pero no estaba declarado.
+- **P3 (ciega, 4 alturas de (24,24,14) nunca vistas):** cláusula 1 (Δ = α₂₄ − α₁₆ > 0 en las 4)
+  **se cumple**: +0.024, +0.009, +0.008, +0.006. Cláusula 2 (Δ no crece con v, Spearman ≤ −0.5)
+  **se cumple**: ρ = −1.00 sobre las 6. Cláusula 3 **se cumple de forma vacía**: con la T_c
+  declarada ninguna corrida tiene N_e(16) < 1.
+- **Subproducto para la línea A:** con (24,24,14), α_surf a h0 = 11.03 (v = 0.67) es 0.103,
+  frente a 0.079 en (16,16,10) (+0.024, mayor que el criterio de 0.01). **La convergencia en
+  tamaño a v baja no está alcanzada**; a v ≥ 1.16, 16→24 cambia ≤ 0.009.
+- **Qué hace falta para decidir P1:** la fuerza de contacto con muestreo fino (≤ 0.01 τ)
+  durante el contacto, es decir, **MD nueva** (repetir las corridas imprimiendo cada 1–2 pasos
+  en una ventana de ~10 τ alrededor del impacto), y decidir de antemano qué banda de
+  frecuencia es física (límite de Hunter ωa/c_L < 1 frente al espectro completo). Requiere
+  autorización (D-004).
+- **Estado:** registrada. No cambia CLAUDE.md ni el manuscrito.

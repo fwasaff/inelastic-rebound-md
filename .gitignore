@@ -57,3 +57,6 @@ texput.log
 
 # PID de procesos en segundo plano (basura de sesion, nunca versionar)
 *.pid
+
+# Literatura descargada (PDF y texto extraído; con derechos de autor, no versionar)
+docs/literatura/pdf/
