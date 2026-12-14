@@ -20,9 +20,17 @@ nanocúmulo Lennard-Jones sobre una superficie FCC bajo gravedad constante.
 - α_ball = 1 − α_CM − α_surf = α_TB + α_VB  (energía interna total; α_VB = PE
   vibracional ≈ T_B por virial, su exceso sobre T_B es la parte anarmónica.
   Al calcularse por cierre, α_VB incluye la pequeña KE lateral del CM:
-  mediana 5×10⁻⁴E₀, <0.02E₀ para N≥55)
+  mediana 5×10⁻⁴E₀, <0.02E₀ para N≥55). Con la losa 24×24×14, α_ΔVB y α_lat se
+  miden directamente y el cierre independiente da |1 − Σα| ≤ 3×10⁻⁴ E₀
+  (`scripts/tabla_articulo_S24.py`).
 
-**Observable clave:** α_TB ≈ 0.22 constante para v > 0.9 σ/τ (con N=79).
+**LOSA DE REFERENCIA = 24×24×14 (desde 2026-12-14).** La losa 8×8×6 de los sweeps
+antiguos subestima α_surf en 28–47 % (D-012, D-013). Todo valor de α_surf,
+α_ball, f_ball o N_c^ef obtenido con 8×8×6 está sesgado; solo existe la 24×24×14
+para N=79. A v=0.67 ni siquiera 16→24 converge (+0.024).
+
+**Observable clave:** α_TB ≈ 0.22 (rango 0.19–0.23) en meseta para 0.9 < v < 1.75 σ/τ
+(N=79, losa 24×24×14).
 El canal potencial α_VB ≈ α_TB (virial de sólido casi armónico; el exceso
 α_VB − α_TB crece con v y es la parte genuinamente anarmónica).
 
@@ -33,12 +41,24 @@ La equipartición se aplica a la energía DISIPADA, no a E₀. Cantidad correcta
 f_ball = α_ball/(α_ball + α_surf) = (3N-3)/(3N-3 + 3·N_c^ef)
 ```
 
-con N_c^ef ≈ 25 ± 8 CONSTANTE (no ≈290, no =N). Consecuencia: f_ball → 1
-(no 1/2) para N grande. N_c medido directamente en el dump da TRES escalas:
+con N_c^ef ≈ 25 ± 8 CONSTANTE (no ≈290, no =N), ajustado con la losa 8×8×6.
+Con la losa 24×24×14 y N=79: f_ball = 0.74–0.79 y N_c^ef = 20–28 (media 25) en
+0.9 < v < 1.75; la constancia en N NO está verificada con la losa grande
+(falta el sweep N). Consecuencia propuesta: f_ball → 1 (no 1/2) para N grande.
+N_c medido en el dump (losa 8×8×6) da TRES escalas:
 N_c^ef≈25 << N_c^geom≈45-90 << N_c^part≈300-410 (la superficie es un
 reservorio ancho pero casi elástico). El viejo N_c≈290 coincidía por
-accidente con N_c^part. La bola es sólida para v≲1.7 y se funde en v≈2.
-Manuscrito revisado: docs/manuscritos/rbef/borrador_rbef_v2.tex.
+accidente con N_c^part. La bola pierde orden fcc gradualmente desde v≈0.85
+(sin umbral nítido, B.4); a v≈2 está degradada (≈30 % de enlaces rotos).
+
+**Hunter (D-013, D-014):** con la fuerza de contacto muestreada cada paso, la
+radiación de contacto puntual NO predice α_surf: con el espectro completo la
+sobreestima hasta ×10 (v=2); en su banda válida (ω ≤ c_L/a) la subestima ×1.3–2.0.
+El «R ≈ 1» de D-013 era un efecto del muestreo cada 0.1 τ. El contacto no es
+hertziano (F_max ∝ v^1.59).
+
+Manuscrito activo: docs/manuscritos/investigacion/borrador_v4.tex (artículo de
+investigación, español, formato PRE). El v3 de la RBEF queda como versión docente.
 
 **Nota sobre N:** Los shells FCC completos centrados en un sitio de red son
 N=13, 55, 79, 87, ... El shell completo N=79 (r < 2.45σ) es el cluster
@@ -49,13 +69,17 @@ método `create_atoms region sphere` con el centro fuera de un sitio de red.
 
 ## Rama y remote
 
-**Rama activa:** `claude/review-lammps-project-hra1A`
+**Rama principal:** `main` (PR #1 de `reorg/estructura-investigacion` integrado el 2026-12-14).
 **Remote:** `https://github.com/fwasaff/inelastic-rebound-md`
 
 ```bash
-git checkout claude/review-lammps-project-hra1A
+git checkout main
 git fetch origin && git status
 ```
+
+La cuenta activa de `gh` puede no ser `fwasaff` (dueña del repo). Para push/PR sin
+cambiarla: `GH_TOKEN="$(gh auth token --user fwasaff)" git -c credential.helper= -c
+'credential.helper=!gh auth git-credential' push`.
 
 ---
 
@@ -78,7 +102,8 @@ inelastic-rebound-md/
     ├── auditoria/          ← auditoría 2026-10-15 + matriz de resultados
     ├── literatura/         ← estado del arte
     ├── manuscritos/
-    │   ├── rbef/           ← borrador_rbef_v2.tex (ACTIVO), figuras/, arbitraje/
+    │   ├── investigacion/  ← borrador_v4.tex (ACTIVO, artículo de investigación)
+    │   ├── rbef/           ← borrador_rbef_v3.tex (versión docente), figuras/, arbitraje/
     │   ├── notas_teoricas/ ← einstein_approach, equiparticion_y_virial, onda_vs_calor_fonones
     │   └── comparacion_2012/
     └── reuniones/gonzalo/  ← presentaciones, guiones, videos
@@ -86,9 +111,27 @@ inelastic-rebound-md/
 
 ---
 
-## Estado actual — resultados del sweep N
+## Estado actual — valores de referencia (N=79, losa 24×24×14)
 
-### COMPLETADO: Sweep N ∈ {13, 55, 79, 87} × 6 alturas (c_ps=0)
+Fuente: `resultados/superficie/tabla_articulo_S24.log` (corridas
+`data/outputs/activo/recalculo_superficie/S24_h*`, c_ps=0, dt=0.005, T_ball=0, una
+trayectoria por altura; sin dumps). Incertidumbre de una trayectoria: ±0.03 en α_CM,
+α_TB, α_ΔVB; ±0.004 en α_surf (D-012).
+
+| h₀ (LAMMPS) | v (σ/τ) | e₁    | α_CM  | α_TB  | α_ΔVB | α_surf | α_ball | f_ball | N_c^ef |
+|-------------|---------|-------|-------|-------|-------|--------|--------|--------|--------|
+| 11.03       | 0.669   | 0.910 | 0.828 | 0.017 | 0.052 | 0.103  | 0.069  | 0.40   | 117    |
+| 18.64       | 0.922   | 0.722 | 0.521 | 0.192 | 0.160 | 0.127  | 0.352  | 0.74   | 28     |
+| 28.15       | 1.157   | 0.625 | 0.391 | 0.222 | 0.262 | 0.125  | 0.484  | 0.79   | 20     |
+| 41.47       | 1.427   | 0.643 | 0.413 | 0.223 | 0.220 | 0.144  | 0.443  | 0.75   | 25     |
+| 58.6        | 1.711   | 0.593 | 0.352 | 0.231 | 0.255 | 0.163  | 0.486  | 0.75   | 26     |
+| 79.53       | 2.006   | 0.558 | 0.311 | 0.198 | 0.274 | 0.217  | 0.472  | 0.69   | 36     |
+
+Contacto (fuerza fina, D-014, `resultados/superficie/fuerza_fina.log`): F_max = 39.5 →
+207.6 ε/σ, ∝ v^(1.59 ± 0.13); intervalo con Uc > 0: 7.8 → 5.1 τ. Regímenes: casi
+elástico (v ≲ 0.7), calentamiento interno en meseta (0.9–1.7), bola degradada (v ≳ 2).
+
+### HISTÓRICO (losa 8×8×6, α_surf sesgado): Sweep N ∈ {13, 55, 79, 87} × 6 alturas (c_ps=0)
 
 | N   | α_TB meseta (v>1.1) | Nc_eff | Predicción Nc=290 | Estado meseta      |
 |-----|----------------------|--------|-------------------|---------------------|
@@ -104,15 +147,21 @@ inelastic-rebound-md/
 4. La fórmula captura la tendencia pero subestima α_TB por ~10–25%
 
 **Figura generada:** `data/outputs/terminado/fig_alpha_TB_vs_N.pdf`
+(Los Nc_eff de esta tabla son de la fórmula antigua con E₀, no la de f_ball.)
 
 ---
 
 ## Hoja de ruta — próximos pasos
 
-### Paso siguiente — Extender sweep a N más pequeños y confirmar Nc(N)
-- Correr N ∈ {1, 2, 7} con las mismas 6 alturas (clusters ya disponibles)
-- Medir Nc_eff(N) y ajustar relación Nc = A × N^β
-- Esto da la figura clave para el artículo nuevo
+### Corridas pendientes para el borrador v4 (requieren autorización, D-004)
+1. Sweep N ∈ {13, 55, 87} × 6 alturas con losa 24×24×14 (N_c^ef(N), §III.E).
+2. Conjunto de orientaciones de la bola (≥20 por velocidad, N=79, 24×24×14) para
+   barras de error.
+3. Losa mayor que 24×24×14 a v=0.67 (convergencia en tamaño a v baja).
+4. N=79 × 6 alturas con dumps de la bola (supervivencia de enlaces, B.4, con losa 24).
+5. Fuerza resuelta por átomo de superficie (hipótesis del contacto extendido, D-014).
+
+### (Histórico) Extender sweep a N más pequeños — N ∈ {1, 2, 7}, losa 8×8×6
 
 ### Paso B — Observar h* (simulación larga)
 Correr h₀=28σ, N=79, 5000τ para verificar convergencia a la meseta
@@ -192,6 +241,7 @@ lmp -in ../../../lammps/in.bounce_reprod \
 | Un rebote (400τ)    | ~1620  | 80 000    | ~1.5 min        |
 | 6 alturas en serie  | ~1620  | 480 000   | ~9 min          |
 | Largo (5000τ)       | ~1620  | 1 000 000 | ~12 min         |
+| Un rebote, losa 24×24×14 (400τ) | ~32 300 | 80 000 | ~36 min (1 hilo); ~45 min c/u con 6 en paralelo |
 
 ---
 
@@ -199,7 +249,7 @@ lmp -in ../../../lammps/in.bounce_reprod \
 
 ### Partición de energía en el primer rebote
 
-### Reproducción 2012 (in.bounce_reprod, N variable ~79–84, c_ps=0)
+### Reproducción 2012 (in.bounce_reprod, N variable ~79–84, c_ps=0) — HISTÓRICO, losa 8×8×6
 
 | h₀_eff (σ) | v_imp (σ/τ) | e₁    | α_CM  | α_TB  | α_VB  | α_surf | α_ball |
 |------------|-------------|-------|-------|-------|-------|--------|--------|
@@ -214,7 +264,7 @@ lmp -in ../../../lammps/in.bounce_reprod \
 α_ball = α_TB + α_VB ≈ 0.43–0.59 (total interno cinético + potencial).
 α_surf ≈ 0.06–0.16 (mucho más pequeño que α_ball).
 
-### N=79 fijo (in.bounce_cluster, cluster_N79_min.dat, c_ps=0)
+### N=79 fijo (in.bounce_cluster, cluster_N79_min.dat, c_ps=0) — HISTÓRICO, losa 8×8×6 (ver tabla de referencia arriba)
 
 | h₀_eff (σ) | v_imp (σ/τ) | e₁    | α_CM  | α_TB  | α_VB  | α_surf | α_ball |
 |------------|-------------|-------|-------|-------|-------|--------|--------|
@@ -225,10 +275,12 @@ lmp -in ../../../lammps/in.bounce_reprod \
 | 56.93      | 1.721       | 0.614 | 0.378 | 0.197 | 0.328 | 0.098  | 0.525  |
 | 79.03      | 2.027       | 0.587 | 0.345 | 0.204 | 0.294 | 0.156  | 0.499  |
 
-**α_TB ≈ 0.21–0.26 para v > 0.9; predicción teórica α_TB(79) = 0.212 (Nc≈290).** ✓
+α_TB ≈ 0.21–0.26 para v > 0.9. (La «predicción α_TB(79) = 0.212 con Nc≈290» quedó
+superada por la reformulación con f_ball.)
 
 ### Nivel de contacto efectivo
-z₀ ≈ 11.6–11.8 σ (media de los mínimos de Zcm). Todas las alturas h_n
+z₀ ≈ 11.6–11.8 σ en la losa 8×8×6 (media de los mínimos de Zcm; en cada losa se
+recalcula igual). Todas las alturas h_n
 se miden relativas a z₀. El parámetro LAMMPS h0 se mide desde z_box_top
 (= Nz·a₀ ≈ 9.30σ); la diferencia es z₀ - z_box_top ≈ 2.3σ.
 
