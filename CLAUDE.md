@@ -41,15 +41,20 @@ La equipartición se aplica a la energía DISIPADA, no a E₀. Cantidad correcta
 f_ball = α_ball/(α_ball + α_surf) = (3N-3)/(3N-3 + 3·N_c^ef)
 ```
 
-con N_c^ef ≈ 25 ± 8 CONSTANTE (no ≈290, no =N), ajustado con la losa 8×8×6.
-Con la losa 24×24×14 y N=79: f_ball = 0.74–0.79 y N_c^ef = 20–28 (media 25) en
-0.9 < v < 1.75; la constancia en N NO está verificada con la losa grande
-(falta el sweep N). Consecuencia propuesta: f_ball → 1 (no 1/2) para N grande.
+con N_c^ef ≈ 25 ± 8 «constante» ajustado con la losa 8×8×6. **Con la losa 24×24×14
+(D-015) la constancia en N NO se confirma:** N_c^ef = 443 ± 297 (N=13), 35.5 ± 8.6 (55),
+24.9 ± 1.7 (79), 23.1 ± 3.6 (87); β = −1.42 ± 0.32 con los 4 N («decrece»), −0.95 ± 0.62
+sin N=13 («no determinado»). N=13 casi no se calienta (α_TB ≤ 0.06, f_ball ≤ 0.39: cúmulo
+casi rígido). Meseta de α_TB solo para N=79 (0.22) y N=87 (0.25). La consecuencia
+«f_ball → 1 para N grande» queda sin respaldo.
 N_c medido en el dump (losa 8×8×6) da TRES escalas:
 N_c^ef≈25 << N_c^geom≈45-90 << N_c^part≈300-410 (la superficie es un
 reservorio ancho pero casi elástico). El viejo N_c≈290 coincidía por
-accidente con N_c^part. La bola pierde orden fcc gradualmente desde v≈0.85
-(sin umbral nítido, B.4); a v≈2 está degradada (≈30 % de enlaces rotos).
+accidente con N_c^part. Estructura de la bola con la losa 24×24×14 (D-015, criterio B.4):
+sólida hasta v = 1.43; en v = 1.71 y 2.01 T_eff máx = 0.325 y 0.419 (> 0.30) → régimen III =
+v ≳ 1.7. Pero los enlaces se recuperan tras el contacto (S medio 0.995 y 0.96; mínimo 0.74–0.76
+durante el contacto): caliente, no fundida. El «≈30 % de enlaces rotos a v≈2» de B.4 antiguo
+no se reproduce.
 
 **Hunter (D-013, D-014):** con la fuerza de contacto muestreada cada paso, la
 radiación de contacto puntual NO predice α_surf: con el espectro completo la
@@ -129,7 +134,12 @@ trayectoria por altura; sin dumps). Incertidumbre de una trayectoria: ±0.03 en 
 
 Contacto (fuerza fina, D-014, `resultados/superficie/fuerza_fina.log`): F_max = 39.5 →
 207.6 ε/σ, ∝ v^(1.59 ± 0.13); intervalo con Uc > 0: 7.8 → 5.1 τ. Regímenes: casi
-elástico (v ≲ 0.7), calentamiento interno en meseta (0.9–1.7), bola degradada (v ≳ 2).
+elástico (v ≲ 0.7), calentamiento interno en meseta (0.9–1.4), bola caliente (v ≳ 1.7,
+T_eff > 0.30 pero enlaces recuperados; D-015).
+
+Sweep N con la losa 24×24×14 (D-015): `resultados/superficie/sweepN_S24.log`
+(`scripts/analizar_sweepN_S24.py`; corridas `data/outputs/activo/sweepN_S24/N{13,55,87}_h*`
+y dumps de la bola `D79_h*`).
 
 ### HISTÓRICO (losa 8×8×6, α_surf sesgado): Sweep N ∈ {13, 55, 79, 87} × 6 alturas (c_ps=0)
 
@@ -154,11 +164,11 @@ elástico (v ≲ 0.7), calentamiento interno en meseta (0.9–1.7), bola degrada
 ## Hoja de ruta — próximos pasos
 
 ### Corridas pendientes para el borrador v4 (requieren autorización, D-004)
-1. Sweep N ∈ {13, 55, 87} × 6 alturas con losa 24×24×14 (N_c^ef(N), §III.E).
+1. ~~Sweep N ∈ {13, 55, 87} × 6 alturas con losa 24×24×14~~ HECHO (D-015).
 2. Conjunto de orientaciones de la bola (≥20 por velocidad, N=79, 24×24×14) para
    barras de error.
 3. Losa mayor que 24×24×14 a v=0.67 (convergencia en tamaño a v baja).
-4. N=79 × 6 alturas con dumps de la bola (supervivencia de enlaces, B.4, con losa 24).
+4. ~~N=79 × 6 alturas con dumps de la bola~~ HECHO (D-015).
 5. Fuerza resuelta por átomo de superficie (hipótesis del contacto extendido, D-014).
 
 ### (Histórico) Extender sweep a N más pequeños — N ∈ {1, 2, 7}, losa 8×8×6

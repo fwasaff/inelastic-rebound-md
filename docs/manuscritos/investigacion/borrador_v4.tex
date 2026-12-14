@@ -8,6 +8,7 @@
 %   [V]  docs/protocolo/decisions.md D-012                  (verificación: deriva, dt, tamaño)
 %   [B4] docs/bitacora/00_pregunta_activa.md, B.4           (estructura de la bola / fusión)
 %   [P3] resultados/superficie/p3_constantes_elasticas.log (constantes elásticas; D-010)
+%   [N]  resultados/superficie/sweepN_S24.log               (sweep N y enlaces, 24x24x14; D-015)
 % Lo marcado con \pend{...} requiere datos que aún no existen con la losa convergida.
 % Las etiquetas [T], [H], ... del texto son de trabajo: se quitan antes de enviar.
 % =============================================================================
@@ -56,7 +57,10 @@ su máximo crece como $v^{1.59\pm0.13}$, frente a $v^{6/5}$ en Hertz, y a alta v
 fragmenta en picos de duración menor que $1\,\tau$. El tamaño finito de la losa importa: una losa
 de $8\times8\times6$ celdas subestima la fracción del sustrato en 28--47\%, y el déficit
 disminuye con la velocidad, como se espera si la onda reflejada en el fondo de la losa vuelve
-al contacto antes de que termine el impacto.
+al contacto antes de que termine el impacto. Con cúmulos de 13, 55 y 87 átomos la partición
+cambia: el de 13 átomos casi no se calienta y cede al sustrato la mayor parte de lo disipado, y
+la capacidad efectiva del sustrato que describe el reparto por equipartición no resulta
+independiente del tamaño.
 \end{abstract}
 
 \maketitle
@@ -210,19 +214,41 @@ $v$ & $e_1$ & $\alpha_{\rm CM}$ & $\alpha_{T_B}$ & $\alpha_{\Delta V_B}$ & $\alp
 Aparecen tres regímenes.
 \emph{(I) Casi elástico, $v\lesssim0.7$:} el cúmulo recupera el 83\% de $E_0$; del 17\% perdido,
 un 10\% va al sustrato y solo un 7\% al cúmulo ($f_{\rm ball}=0.40$).
-\emph{(II) Calentamiento interno, $0.9\lesssim v\lesssim1.7$:} $e_1$ baja a cerca de $0.6$ y la
+\emph{(II) Calentamiento interno, $0.9\lesssim v\lesssim1.4$:} $e_1$ baja a cerca de $0.6$ y la
 fracción cinética interna se estabiliza en una meseta, $\alpha_{T_B}=0.22$ (rango 0.19--0.23),
 que no depende de la velocidad dentro de la incertidumbre de una trayectoria; la fracción
 potencial, $\alpha_{\Delta V_B}=0.16$--$0.26$, es del mismo tamaño, como se espera del teorema
 del virial para un sólido casi armónico, y cerca de tres cuartos de la energía disipada queda
-en el cúmulo ($f_{\rm ball}=0.74$--$0.79$). \emph{(III) Cúmulo degradado, $v\gtrsim2$:} la
-fracción cinética interna deja de crecer, la potencial sigue creciendo y la del sustrato sube
-a $0.22$. Un análisis de supervivencia de enlaces muestra que el cúmulo pierde su orden fcc de
-manera gradual desde $v\approx0.85$, sin un umbral nítido, y que en $v\approx2$ cerca del 30\%
-de los enlaces iniciales están rotos y la temperatura efectiva $2T_B/(3N-3)$ alcanza un máximo
-de $0.37\,\varepsilon/k_B$~[B4], por encima de la temperatura de fusión informada para cúmulos LJ
-de 147 átomos ($0.33$)~\cite{Awasthi2007}. \pend{supervivencia de enlaces recalculada en las
-corridas $24\times24\times14$; [B4] usó otra losa.}
+en el cúmulo ($f_{\rm ball}=0.74$--$0.79$). \emph{(III) Cúmulo caliente, $v\gtrsim1.7$:}
+$\alpha_{T_B}$ deja de crecer, la fracción potencial sigue creciendo y la del sustrato sube de
+$0.16$ a $0.22$. El límite entre II y III lo fija un criterio declarado antes de medir:
+el cúmulo se considera sólido si su temperatura efectiva $T_{\rm eff}=2T_B/(3N-3)$ no supera
+$0.30\,\varepsilon/k_B$ y si, después del contacto, sobrevive al menos el 88\% de sus enlaces
+iniciales ($r<1.35\,\sigma$) (Tabla~\ref{tab:enlaces})~[N]. Hasta $v=1.43$ se cumplen ambas
+condiciones. En $v=1.71$ y $2.01$, $T_{\rm eff}$ llega a $0.325$ y $0.42$, en el nivel o por encima de la
+temperatura de fusión informada para cúmulos LJ de 147 átomos ($0.33$)~\cite{Awasthi2007}.
+Sin embargo, la red de enlaces se conserva: durante el contacto se rompe hasta un cuarto de los
+enlaces, pero después sobreviven el 99.5\% y el 96\%. El cúmulo del régimen III está caliente
+y deformado transitoriamente, pero no fundido en la escala de un rebote.
+
+\begin{table}
+\caption{\label{tab:enlaces}Estructura del cúmulo ($N=79$, losa $24\times24\times14$; 336
+enlaces iniciales). $S$: fracción de enlaces iniciales que sobrevive (media desde 2\,$\tau$
+después del primer contacto hasta el segundo; mínimo durante el contacto).
+$T_{\rm eff}^{\max}$ en $\varepsilon/k_B$.}
+\begin{ruledtabular}
+\begin{tabular}{cccc}
+$v$ & $S$ (media) & $S$ (mín.) & $T_{\rm eff}^{\max}$\\
+\hline
+0.67 & 1.000 & 0.976 & 0.020\\
+0.92 & 1.000 & 0.964 & 0.105\\
+1.16 & 1.000 & 0.857 & 0.186\\
+1.43 & 1.000 & 0.798 & 0.281\\
+1.71 & 0.995 & 0.762 & 0.325\\
+2.01 & 0.960 & 0.738 & 0.419\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 La intuición macroscópica de que la energía perdida ``se va al piso'' falla en los regímenes II
 y III: el sustrato se lleva el 13--22\% de $E_0$, mientras el cúmulo retiene el 35--49\%.
@@ -287,12 +313,25 @@ dinámico finito necesitan $L\gtrsim c_L\tau_c/2$, o una frontera absorbente, pa
 fracción del sustrato sea confiable.
 
 \subsection{Tamaño del cúmulo}
-\pend{La dependencia con $N$ ($N=13$, 55, 79, 87) y la descripción de $f_{\rm ball}$ basada en
-equipartición (capacidad efectiva del sustrato $N_c^{\rm ef}$) solo existen con la losa
-$8\times8\times6$, que subestima $\alpha_{\rm surf}$ en 28--47\%. Con la losa
-$24\times24\times14$ y $N=79$, $N_c^{\rm ef}=(3N-3)(1-f_{\rm ball})/(3f_{\rm ball})=20$--$28$ en
-el régimen II~[T]. Hay que repetir el barrido en $N$ con una losa convergida antes de escribir
-esta sección.}
+Repetimos las seis velocidades para $N=13$, 55 y 87 con la losa $24\times24\times14$~[N]. Si la
+energía disipada se repartiera por equipartición entre los $3N-3$ grados internos del cúmulo y
+un número efectivo $3N_c^{\rm ef}$ de grados del sustrato, $f_{\rm ball}=(3N-3)/(3N-3+3N_c^{\rm ef})$
+con $N_c^{\rm ef}$ independiente de $N$. Promediando las cuatro velocidades entre 0.9 y 1.75,
+$N_c^{\rm ef}=443\pm297$, $35.5\pm8.6$, $24.9\pm1.7$ y $23.1\pm3.6$ para $N=13$, 55, 79 y 87.
+Antes de medir fijamos un ajuste ponderado $N_c^{\rm ef}\propto N^{\beta}$ con dos versiones,
+con y sin $N=13$, y la regla de informar ambas si no coinciden. Con los cuatro tamaños
+$\beta=-1.42\pm0.32$ (decrece con $N$); sin $N=13$, $\beta=-0.95\pm0.62$, que no distingue
+entre constante y decreciente. La constancia de $N_c^{\rm ef}$ en $N$ queda, por tanto, sin
+demostrar.
+
+El caso $N=13$ es cualitativamente distinto: el cúmulo casi no se calienta
+($\alpha_{T_B}\le0.06$ hasta $v=1.7$, $0.11$ en $v=2$) y el sustrato se lleva el 15--43\% de
+$E_0$, la mayor parte de lo disipado ($f_{\rm ball}\le0.39$). Un cúmulo de 13 átomos se comporta
+como un cuerpo casi rígido, y su $N_c^{\rm ef}$ grande no mide una capacidad del sustrato. La meseta
+de $\alpha_{T_B}$ aparece solo para $N=79$ ($0.22$, rango 0.04) y $N=87$ ($0.25$, rango 0.05);
+para $N=55$ $\alpha_{T_B}$ pasa de $0.09$ en $v=0.93$ a $0.21$--$0.28$, y para $N=13$ sigue
+creciendo. Con la losa de $8\times8\times6$ celdas, $\alpha_{\rm surf}$ en el régimen II era
+casi la mitad para $N=79$ y 87 (0.08 frente a 0.14), pero casi igual para $N=13$ y 55.
 
 % =============================================================================
 \section{Discusión}
@@ -322,13 +361,14 @@ extensión espacial del contacto.
 \emph{Amortiguamiento del modo coherente de contacto.} En la Ref.~\cite{Valentini2007} la
 oscilación de la partícula depositada sobre la superficie se amortigua mucho más rápido a alta
 velocidad, y la causa es una transformación de fase dentro de la partícula. El mecanismo
-análogo aquí es la pérdida de orden del cúmulo por encima de $v\approx1.7$ (régimen III), que
-coincide con el aumento de $\alpha_{\rm surf}$ y la saturación de $\alpha_{T_B}$. \pend{si la
+análogo aquí es el calentamiento del cúmulo por encima de $v\approx1.7$ (régimen III), que
+coincide con el aumento de $\alpha_{\rm surf}$ y la saturación de $\alpha_{T_B}$, aunque aquí
+la red de enlaces se recupera después del contacto (Tabla~\ref{tab:enlaces}). \pend{si la
 excitación del propio sustrato pierde coherencia más rápido a mayor velocidad (línea B,
 $\tau_{\rm th}$) no forma parte de este artículo.}
 
-\emph{Limitaciones.} Un solo tamaño de cúmulo con losa convergida; una trayectoria por
-velocidad; interacción cúmulo--sustrato puramente repulsiva (sin adhesión); temperatura
+\emph{Limitaciones.} Cuatro tamaños de cúmulo, solo dos de ellos ($N=79$, 87) con meseta;
+una trayectoria por velocidad; interacción cúmulo--sustrato puramente repulsiva (sin adhesión); temperatura
 inicial nula; un continuo isótropo para un cristal cúbico en la Ec.~(\ref{eq:hunter}).
 
 % =============================================================================
@@ -340,11 +380,15 @@ energía cerrado a $3\times10^{-4}E_0$:
 \begin{enumerate}
 \item Para $v\lesssim0.7\,\sigma/\tau$ el impacto es casi elástico ($e_1=0.91$) y la pequeña
   pérdida va principalmente al sustrato.
-\item Para $0.9\lesssim v\lesssim1.7\,\sigma/\tau$ el cúmulo retiene cerca del 75\% de la
+\item Para $0.9\lesssim v\lesssim1.4\,\sigma/\tau$ el cúmulo retiene cerca del 75\% de la
   energía disipada, con una fracción cinética interna $\alpha_{T_B}\approx0.22$ que no depende
   de la velocidad y una fracción potencial del mismo tamaño.
-\item Para $v\gtrsim2\,\sigma/\tau$ el cúmulo pierde su orden cristalino y la fracción del
-  sustrato sube a 0.22.
+\item Para $v\gtrsim1.7\,\sigma/\tau$ la temperatura efectiva del cúmulo alcanza o supera la de fusión
+  de cúmulos LJ, pero su red de enlaces se recupera tras el contacto (sobrevive el 96--99.5\%);
+  la fracción del sustrato sube a 0.16--0.22.
+\item La partición depende del tamaño del cúmulo: $N=13$ casi no se calienta y cede la mayor
+  parte de lo disipado al sustrato. La capacidad efectiva del sustrato $N_c^{\rm ef}$ no resulta
+  constante en $N$ con los cuatro tamaños, y sin $N=13$ queda indeterminada.
 \item El contacto no es hertziano ($F_{\max}\propto v^{1.59}$; a alta velocidad la fuerza se
   fragmenta en picos de duración menor que $1\,\tau$). La teoría de Hunter de radiación por
   una fuerza puntual, evaluada con la fuerza medida en cada paso, no predice la fracción del

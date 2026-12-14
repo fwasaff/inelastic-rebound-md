@@ -397,3 +397,35 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   radiación de las componentes rápidas de la fuerza.
 - **Estado:** registrada. Corrige la lectura de D-013 sobre el nivel de R. Se ajusta el
   borrador v4 (resumen, §III.B, §III.C, discusión y conclusiones). No cambia CLAUDE.md.
+
+## D-015 — 2026-12-14 — Sweep N y dumps de la bola con la losa 24×24×14 (MD nueva)
+
+- **Declaración previa:** `docs/protocolo/2026-12-14_sweepN_S24_declaracion_previa.md`
+  (sha256 `f2278c0b4625fbe5…`; corregida antes de lanzar, sin datos: `z_dump_bot` 1000 → 25;
+  hash comprobado igual al analizar). Autorización de MD (D-004): «sí, haz el commit y lanza el
+  sweep N y los dumps».
+- **Corridas:** `scripts/run_sweepN_S24.sh`, 24/24 completas (2412–2935 s, 6 en paralelo, 14:05
+  a 17:01). Datos: `data/outputs/activo/sweepN_S24/`. Análisis: `scripts/analizar_sweepN_S24.py`;
+  log `resultados/superficie/sweepN_S24.log`.
+- **Controles:** C6 (cierre) **pasa**, máx |1 − Σα| = 4.2e-4. C7 **pasa** con diferencia
+  exactamente cero: `D79_h*` reproduce `S24_h*` bit a bit (el dump no altera la dinámica).
+- **P4 (según la regla declarada):** N_c^ef (régimen II) = 443 ± 297 (N=13), 35.5 ± 8.6 (55),
+  24.9 ± 1.7 (79), 23.1 ± 3.6 (87). Principal: β = −1.42 ± 0.32 → «DECRECE CON N». Secundario
+  (sin N=13): β = −0.95 ± 0.62 → «NO DETERMINADO». **Difieren → se informan los dos, no se
+  elige.** La constancia de N_c^ef en N NO se confirma con la losa de referencia. N=13 casi no
+  se calienta (α_TB ≤ 0.06, f_ball ≤ 0.28): su N_c^ef no mide una capacidad del sustrato sino
+  que el cúmulo es casi rígido.
+- **P5:** α_TB en meseta (rango < 0.06) para N=79 (0.039) y N=87 (0.054); sin meseta para N=13
+  (0.001 → 0.063, creciendo) y N=55 (0.09 → 0.28 → 0.21, rango 0.186).
+- **Contexto (sin regla), 8×8×6 → 24×24×14, régimen II:** α_surf 0.080 → 0.140 (N=79),
+  0.073 → 0.132 (N=87); α_TB casi igual. Para N=13 y 55, α_surf apenas cambia (0.288/0.289,
+  0.212/0.237).
+- **Parte B (criterio de B.4: T_eff máx < 0.30 y S medio ≥ 0.88):** sólida en v = 0.67–1.43;
+  **NO sólida en v = 1.71 y 2.01** (T_eff máx = 0.325 y 0.419). En ambas falla solo T_eff: la
+  estructura se conserva, S medio = 0.995 y 0.960 (S mínimo durante el contacto 0.76 y 0.74).
+  T_eff máx antes del segundo contacto (0.309 y 0.405) da el mismo veredicto. **Régimen III =
+  v ≳ 1.7.** La afirmación anterior de [B4] (≈30 % de enlaces rotos a v ≈ 2, pérdida gradual
+  desde v ≈ 0.85) no se reproduce con esta losa y esta ventana: tras el contacto la red de
+  enlaces se recupera casi entera.
+- **Estado:** registrada. Se ajustan el borrador v4 (§III.A régimen III, §III.E, discusión,
+  conclusiones) y CLAUDE.md.
