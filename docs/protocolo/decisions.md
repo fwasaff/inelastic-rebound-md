@@ -531,4 +531,28 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
     las dos dan **SIN TENDENCIA**. Signos opuestos por dirección y nada con la bola sólida: R4 no da
     apoyo limpio a H1. La fracción «otro» (fuera de las ramas lineales) es 45–59 % en [100] y
     16–24 % en [110].
+- **Causa de la cresta lenta en [100] (exploratorio, 2026-12-15; `scripts/dispersion_red_superficie_001.py`,
+  `scripts/explorar_cresta_kw_100.py`, logs en `resultados/superficie/`):**
+  1. **Constantes elásticas correctas.** La dinámica de red armónica de la misma losa (LJ rc = 2.5,
+     a₀ = 1.5496, 80 capas, 2 fijas) da en volumen 7.194 / 9.534 [100] y 4.424 / 7.194 / 11.094
+     [110], idénticas a D-010.
+  2. **Dispersión de la red: −3 %.** La Rayleigh de la red en [100] va de 5.24 (k = 0.15) a 5.06
+     (k = 0.8); el ajuste por el origen en los k de K1 da 5.105 (continuo: 5.258). En [110] da 5.745,
+     y la MD 5.69–5.71 (−1 %).
+  3. **Fuga angular en k descartada.** La onda superficial es más lenta justo en [100] (5.17 a
+     k = 0.4) y más rápida fuera (5.34 a 20°): la fuga subiría la cresta.
+  4. **Forzamiento del contacto descartado.** Con solo t > t_imp + 8 la cresta [100] baja más
+     (4.3–4.8).
+  5. **Causa principal: los bordes laterales libres** (`s s f`). Con t < t_imp + 10 (antes de que el
+     frente llegue a los bordes) c[100] = 4.95–5.04 en h10, h28.15, h56.93 y h140, frente a
+     4.79–4.99 con todo el registro: queda a −1 a −3 % de la red. Quitar 20 σ de borde ayuda menos
+     (4.82–5.14). Con la misma ventana corta [110] baja 0–3 % (5.54–5.72): la ventana de 12 τ
+     sesga hacia abajo en ese orden, así que el residuo de [100] cabe en ese sesgo. La franja de
+     borde sola (y < 12 σ) da crestas ruidosas e inconclusas. Lectura: las aristas paralelas a [100] (y = 0, L) y las reflexiones en los
+     bordes x = 0, L contaminan el corte [100] en la segunda mitad del registro; el corte [110] no
+     es paralelo a ningún borde y no se ve afectado.
+  - **Consecuencia para K1:** los «NO IDENTIFICADA» de h17 y h28.15 en [100] vienen de esa
+    contaminación, no de la física de la onda. El veredicto declarado se mantiene como está (5 de 7);
+    para comparar velocidades la referencia correcta es la dinámica de red (5.105), no el continuo.
+    En los análisis futuros con estas losas: ventana t < t_imp + 10 o una losa periódica.
 - **Estado:** K1 terminado; K2 (SED resuelta en el tiempo, coherente frente a térmico) sin declarar.
