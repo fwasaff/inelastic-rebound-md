@@ -473,3 +473,15 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   promedio; (3) f_ball medio ≈ 0.6–0.66, no 0.75; α_surf medio 0.14–0.34; (4) todo lo demás con
   N = 79 (contacto D-014, Hunter D-013/14, losas D-012/13, sweep N y estructura D-015) es de la
   orientación canónica, que deposita menos energía en la losa que la típica.
+
+## D-017 — 2026-12-15 — Cara plana, fuerza fina en orientaciones típicas y sweep N con orientaciones (MD nueva, en curso)
+
+- **Declaración previa:** `docs/protocolo/2026-12-15_D017_declaracion_previa.md` (sha256
+  `bb6d3f417ee00c83…`, escrita antes de lanzar). Autorización: Felipe, ~10:00 («Sigamos con las
+  corridas que nos faltan»).
+- **Corridas (158):** A = 20 orientaciones nuevas (`orientaciones_D017.txt`) en h0 = 41.47,
+  prueba P9 de la cara plana con el predictor fijado `scripts/planitud_contacto.py`;
+  B = fuerza fina en O11, O20, O09 × 6 alturas (P10 contacto, P11 Hunter);
+  C = N ∈ {13, 55, 87} × O01–O10 × 4 alturas (P12 N_c^ef(N)).
+  `scripts/run_D017.sh --go --jobs 6` → `data/outputs/activo/D017/`. Fin estimado ~06:30 del 16-12.
+- **Estado:** en curso.
