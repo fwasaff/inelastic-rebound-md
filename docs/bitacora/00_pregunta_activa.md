@@ -3,7 +3,10 @@
 > Este archivo tiene UNA pregunta. Si hay dos, una de las dos es un desvío.
 > Se actualiza cuando la pregunta se responde o cuando Gonzalo cambia el rumbo.
 
-**Última actualización:** 2026-10-29 (ver «Estado — 2026-10-29»: la lectura de b > 0 como
+**Última actualización:** 2026-12-15 (ver «Estado — 2026-12-15»: la línea B vuelve a ser la
+prioridad; la pregunta no cambia; la forma operativa pasa a buscarse con técnicas estándar de la
+literatura —dispersión k–ω y densidad espectral de energía— sobre los dumps existentes).
+Anterior: 2026-10-29 (ver «Estado — 2026-10-29»: la lectura de b > 0 como
 anarmonicidad **no se sostiene**; lo que sigue es el estado del 2026-10-12, conservado
 como registro). 2026-10-12 (7 velocidades, v ×4.5: b = 0.275 ± 0.037,
 modelo declarado antes de los datos; con ξ integral b = 0.27 ± 0.07 (4 σ), la
@@ -58,6 +61,61 @@ Candidato vivo: **C_amp(d) = Σ(v_i·v_j)/Σ(|v_i||v_j|)**, que pesa por amplitu
 sigue acotada en [−1,1] (Cauchy-Schwarz término a término). Es el único
 estimador que ha sobrevivido a su propia objeción. Con él, en esta corrida:
 **ξ = 2.12 σ** (~2 vecinos), C ≈ 0 más allá de 4 σ, y plano en el tiempo.
+
+## Estado — 2026-12-15
+
+**Prioridad.** Felipe retoma la línea B (2026-12-15): es lo que pidió Gonzalo. La línea A
+(partición de la energía, `borrador_v4.tex`) sigue en paralelo, pero no es la pregunta activa.
+**La pregunta no cambia;** lo que sigue abierto es su forma operativa.
+
+**Qué cambió desde el 10-29 que toca a la línea B**
+- **Velocidades de onda (D-010), cristal anisótropo, no promedio isótropo:** c_L[100] = 9.534,
+  c_T[100] = 7.194, c_R(001)[100] = 5.258 σ/τ (anisotropía 2.64). El frente de energía medido
+  (5.66–6.20) queda entre c_R y c_T (1.08–1.18 c_R) y crece con v: no demuestra Rayleigh. El
+  c_L = 8.28 que usan 6 scripts NO está verificado.
+- **Eco vertical (D-011):** el pico de KE baja a 5.4–7.2 σ/τ, ni c_L ni 8.28; el filtro lateral
+  deja todos los puntos de ajuste antes de 9.05 τ, así que el eco no mueve b.
+- **Losa finita (D-012, D-013):** la 8×8×6 subestima α_surf en 28–47 %; criterio de Wu
+  (N_e = T_c/T₁) para decidir si una losa es semiespacio.
+- **Hunter (D-013, D-014):** la radiación de contacto puntual con la fuerza medida cada paso NO
+  predice α_surf (×10 de más con el espectro completo a v = 2; ×1.3–2 de menos en ω ≤ c_L/a).
+  El contacto no es hertziano (F_max ∝ v^1.59) y a v ≳ 1.7 la fuerza se rompe en picos de
+  < 1 τ: el espectro de la fuente llega cerca de la frecuencia máxima de la red.
+- **La fuente depende de la orientación (D-016):** ⟨α_surf⟩ por orientación va de 0.12 a 0.40;
+  la orientación canónica (redes alineadas) es la más elástica. **Todas las corridas de la
+  línea B (`ondas_N79_profunda_*`) usan la orientación canónica.** Que b′ (lo que queda tras
+  descontar la fuente) dependa de la orientación no está estudiado.
+
+**Por qué los estimadores caían (lectura con la literatura, 2026-12-15).** η medía polarización;
+χ usaba promedio espacial por celdas, y la literatura define «coherente» como el promedio sobre
+réplicas (con la losa a T = 0 todo es determinista y esa separación no existe); ξ mezclaba
+coherencia espacial con escala (Latour 2017 separa coherencia espacial y temporal). Ninguno
+es un estimador estándar del área.
+
+**Técnicas estándar que no usamos** (fichas pendientes en
+`docs/literatura/lecturas_frontera_sonido_calor.md`):
+1. **Dispersión k–ω de la superficie** (FFT 2D de u_z(x, y, t) en la capa superior): identifica
+   el modo (rama de Rayleigh lineal bajo c_T, ramas de Lamb si es placa, pseudo-onda superficial
+   en direcciones de cúspide; Maznev 2003, Tamura 1994, Shugaev 2020). Cierra la objeción 8.
+2. **Densidad espectral de energía (SED, forma Φ de Larkin 2013, validada en argón LJ) y
+   temperatura espectral de fonones (Feng 2017)**, resueltas en el tiempo: fracción de la
+   energía de la losa en ramas acústicas de k pequeño frente a la repartida por la zona de
+   Brillouin. **Candidata a forma operativa** de «frente coherente / estela térmica».
+3. **Flujo de energía P/S/Rayleigh** a través de semiesferas, contra Miller–Pursey (7/26/67 %).
+4. **Réplicas con la losa a T > 0:** coherente = ⟨u⟩ sobre réplicas, incoherente = fluctuación.
+   Requiere MD.
+5. **Paquete de onda de amplitud controlada** (Schelling 2002): prueba de H1 (τ_th baja con la
+   amplitud por anarmonicidad) sin el confundidor de la fuente que dejó b′ indeterminado
+   (P1, D-009). Requiere MD.
+
+**Datos disponibles para 1–3 sin MD nueva:** `data/outputs/activo/ondas_N79_profunda_h{10,17,
+28.15,56.93,79.03,109,140}_zfull/traj.lammpstrj` (losa 80×80×40 celdas ≈ 124×124×62 σ,
+~1.04 M átomos, dump cada 0.25 τ → ω máx resoluble ≈ 12.6 τ⁻¹ (la red llega a ≈ 27 τ⁻¹: la
+parte alta de la SED queda solapada), ~70 cuadros ≈ 17 τ; x y z vx vy vz ke pe por átomo).
+
+**Siguiente paso.** Declaración previa del análisis k–ω (y luego SED) sobre esos dumps, con la
+regla de identificación escrita antes: qué pendiente y qué rama cuentan como Rayleigh, placa
+o volumen, y cómo se reporta la anisotropía. Ninguna MD nueva sin autorización (D-004).
 
 ## Estado — 2026-10-29
 

@@ -236,3 +236,33 @@ búsquedas realizadas no encontramos…».
 Las 10 se consiguieron el 2026-12-14 (en `pdf/<clave>/`): hunter1957, millerpursey1955,
 millerpursey1954, valentini2007, chen2008, farin2015_jsv, wu2005, jung2010, batgerel2018,
 cleveland1992. Miller & Pursey están escaneados (sin texto); leerlos como imagen.
+
+---
+
+## Ronda 2026-12-15 — técnicas para identificar la onda y separar coherente de térmico
+
+Motivo: la línea B vuelve a ser la prioridad (ver `docs/bitacora/00_pregunta_activa.md`,
+«Estado — 2026-12-15»). Fichas pendientes de escribir tras leer.
+
+**Descargados** (`pdf/<clave>/`, fuera de git; versiones abiertas):
+| clave | referencia | DOI | fuente |
+|---|---|---|---|
+| thomas2010 | Thomas et al., PRB 81, 081411(R) — SED | 10.1103/physrevb.81.081411 | figshare CMU |
+| tamura1994 | Tamura et al., PRB 49, 17378 — enfoque de Rayleigh en (100) cúbica | 10.1103/physrevb.49.17378 | repositorio Hokkaido |
+| stamper2026 | Stamper et al., Appl. Phys. Rev. — fonones de Rayleigh en nanodiamante (MD) | 10.1063/5.0325718 | arXiv 2410.07480 |
+| feng2017 | Feng et al., PRB 95, 195202 — temperatura espectral de fonones | 10.1103/physrevb.95.195202 | arXiv 1703.10957 |
+| zhang2021 | Zhang et al., PRB 103, 184307 — decaimiento de fonones onda/partícula | 10.1103/physrevb.103.184307 | arXiv 2003.02384 |
+| liang2025_pysed | Liang et al., J. Appl. Phys. — pysed | 10.1063/5.0278798 | arXiv 2505.00353 |
+
+**Pendientes (sin versión abierta; bajar con la cuenta de la universidad):**
+| clave | referencia | DOI |
+|---|---|---|
+| maznev2003 | Maznev et al., Eur. Phys. J. B (2003) — ondas superficiales desde fuente puntual en cristales, (001) | 10.1140/epjb/e2003-00295-y |
+| bescond1998 | Bescond et al., JASA (1998) — Green de semiespacio anisótropo, fuerza impulsiva | 10.1121/1.421071 |
+| shugaev2020 | Shugaev et al., J. Appl. Phys. (2020) — MD de ondas superficiales no lineales | 10.1063/5.0013302 |
+| larkin2013 | Larkin et al., J. Comput. Theor. Nanosci. (2013–14) — SED Φ vs Φ′ (argón LJ) | 10.1166/jctn.2014.3345 |
+| latour2017 | Latour et al., PRB 95, 214310 — coherencia espacial vs temporal | 10.1103/physrevb.95.214310 |
+| schelling2002 | Schelling et al., Appl. Phys. Lett. (2002) — paquetes de onda en MD | 10.1063/1.1465106 |
+
+Relacionado, abierto, no bajado: Latour et al. 2014, «Microscopic description of coherent
+transport by thermal phonons», arXiv 1311.5045 (antecesor de latour2017).
