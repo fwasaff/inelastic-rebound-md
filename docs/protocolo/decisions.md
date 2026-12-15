@@ -555,4 +555,26 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
     contaminación, no de la física de la onda. El veredicto declarado se mantiene como está (5 de 7);
     para comparar velocidades la referencia correcta es la dinámica de red (5.105), no el continuo.
     En los análisis futuros con estas losas: ventana t < t_imp + 10 o una losa periódica.
-- **Estado:** K1 terminado; K2 (SED resuelta en el tiempo, coherente frente a térmico) sin declarar.
+- **Estado:** K1 terminado; K2 declarado (D-019).
+
+## D-019 — 2026-12-15 — Declaración previa K2: energía por modo resuelta en el tiempo (línea B, post-proceso)
+
+- **Declaración previa:** `docs/protocolo/2026-12-15_K2_energia_por_modo_declaracion_previa.md`
+  (sha256 `9992508624a42722…`), escrita antes del código y sin proyectar ningún cuadro. Solo se
+  miraron el primer y último cuadro del dump y el intervalo Uc > 0.01 ε de `bounce.dat`, para fijar
+  la ventana [t_c + 1 τ, fin del dump] (≈ 15 τ). Sin MD nueva; mismas 7 corridas que K1.
+- **Idea:** en un cristal armónico la energía de cada modo es constante tras apagarse la fuente
+  (bordes, fondo y conversiones de modo son lineales). El reparto entre frecuencias después del
+  contacto mide anarmonicidad (H1) sin el confundidor de la fuente (P1, D-009).
+- **Estimador:** proyección instantánea de u y v de la losa entera sobre los modos de la losa
+  (001) periódica (234 g.d.l. por k∥, 13 122 k∥ de la FFT por capa); f_hi = fracción de energía
+  sobre la mediana de frecuencias de la base (0.5 en equipartición); f_S = fracción en modos
+  superficiales.
+- **Reglas:**
+  - R1: pendiente de f_hi(t) con ±3 se (bootstrap de bloques de 2 τ); si no se mueve, cota τ_eq.
+  - R2: ¿s crece con v? Globales: «APOYA H1» / «COMPATIBLE CON H0» / «NO CONCLUYENTE».
+  - R3: lo mismo para f_S (mecanismo de Shugaev).
+  - R4: reparto en t_c + 1 τ, descriptivo.
+  - Controles: K2a (un modo sintético), K2b (armonicidad en h10, 5 %), K2c (referencia),
+    K2d (conservación), más el diagnóstico de bordes.
+- **Estado:** declarada; código sin escribir.
