@@ -497,4 +497,38 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   profundidad); R2 lo mismo en [110]; R3 ¿la anisotropía explica el frente 5.66–6.18?; R4 reparto
   de potencia por rama contra v (toca a H1). Controles K1a (campo sintético), K1b (Parseval), K1c
   (corte de k).
-- **Estado:** declarada; análisis pendiente.
+- **Corrección a la descripción de los datos (2026-12-15, al extraer, antes de mirar espectros):**
+  la declaración dice «periódica en x, y»; el log de LAMMPS dice `boundary s s f`: **bordes
+  laterales libres** (81 columnas de átomos, 12 960 por capa, no 12 800). Las reglas no cambian:
+  la relación de dispersión no depende del borde. Cambian dos cosas: a t ≳ 10 τ el frente se refleja
+  en los bordes libres en vez de cruzarse con imágenes, y la malla Δk = 2π/L deja de ser exacta. K1b
+  (Parseval) mide justo eso y pasa: 0.973.
+- **Lecturas de detalles que la declaración no fijaba** (escritas en el código antes de los datos):
+  ±ω plegados; R1(b) con la media de |fase| sobre los k; R1(c) con P_z en la cresta. «5 corridas de
+  bola sólida (v ≤ 1.67)» son 4 con ese corte; se usa el corte en v.
+- **K1a PASA** (c = 5.500 en [100] y [110]); **K1b PASA** (0.973).
+- **Resultados** (`resultados/superficie/kw_superficie.log`, `fig_kw_superficie.png`):
+  - **R1 [100]: RAYLEIGH (5 de 7)**; h17 y h28.15 «NO IDENTIFICADA». En esas dos K1c falla porque la
+    cresta salta a otra rama en k ≥ 0.6; con k ≤ 0.6 (regla declarada) c/c_R = 0.874 y 0.889, que
+    quedan fuera del ±10 % por poco. Polarización elíptica en las 7 (|fase| 86–105°). Localización
+    en las 7: P_z a profundidad λ (capa 16) = 0.034–0.039 de la superficie.
+  - **R2 [110]: RAYLEIGH (7 de 7)**, c = 5.69–5.71 = 0.97 c_R[110]; fase 88–94°; P(λ)/P(0) ≈ 0.02.
+    Es la cresta sagital de [110] (PSAW en el lenguaje de Maznev 2003), no la SH (4.42).
+  - **Objeción 8 («es Rayleigh: no demostrado»): cerrada en lo esencial.** La onda dominante en P_z
+    es superficial, elíptica y lenta (≪ c_T) en las dos direcciones y en todas las v.
+  - **Discrepancia abierta:** en [100] la cresta va a 4.6–4.8 σ/τ = 0.87–0.92 c_R del continuo
+    (5.258), ya desde k ≈ 0.2, donde la dispersión de la red no debería pesar. Candidatos, sin
+    comprobar: (i) c_R[100] sobreestimado (constantes de D-010); (ii) sesgo de la cresta por la
+    duración finita del pulso a k bajo; (iii) dispersión por la profundidad finita a k < 0.3
+    (Shugaev 2020, H ≥ 3λ). En [110] la diferencia es solo del 3 %.
+  - **R3:** el frente (u = 0.15) queda EXPLICADO por la cresta de [110] en h10–h56.93 (−0.6 a
+    +3.3 %) y NO EXPLICADO en h79.03–h140 (+6.1 a +8.5 %): con v alta el frente va más rápido que
+    cualquier cresta lineal. Lectura (no declarada): coherente con la no linealidad positiva del LJ
+    (Shugaev 2020: la fase compresiva va más rápido) o con que el umbral del 15 % es sensible a la
+    amplitud.
+  - **R4:** f_R [100] **SUBE** con v (b = +0.041 ± 0.016); f_R [110] **BAJA CON v** (b = −0.038 ±
+    0.017). Con la bola sólida (v ≤ 1.67, n = 4; la declaración decía «5», pero con ese corte son 4)
+    las dos dan **SIN TENDENCIA**. Signos opuestos por dirección y nada con la bola sólida: R4 no da
+    apoyo limpio a H1. La fracción «otro» (fuera de las ramas lineales) es 45–59 % en [100] y
+    16–24 % en [110].
+- **Estado:** K1 terminado; K2 (SED resuelta en el tiempo, coherente frente a térmico) sin declarar.

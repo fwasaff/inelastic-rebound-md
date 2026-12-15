@@ -254,7 +254,8 @@ Motivo: la línea B vuelve a ser la prioridad (ver `docs/bitacora/00_pregunta_ac
 | zhang2021 | Zhang et al., PRB 103, 184307 — decaimiento de fonones onda/partícula | 10.1103/physrevb.103.184307 | arXiv 2003.02384 |
 | liang2025_pysed | Liang et al., J. Appl. Phys. — pysed | 10.1063/5.0278798 | arXiv 2505.00353 |
 
-**Pendientes (sin versión abierta; bajar con la cuenta de la universidad):**
+**Los 6 pendientes los bajó Felipe el 2026-12-15** (movidos de ~/Descargas a `pdf/<clave>/`).
+Tabla original de pendientes:
 | clave | referencia | DOI |
 |---|---|---|
 | maznev2003 | Maznev et al., Eur. Phys. J. B (2003) — ondas superficiales desde fuente puntual en cristales, (001) | 10.1140/epjb/e2003-00295-y |
@@ -266,3 +267,89 @@ Motivo: la línea B vuelve a ser la prioridad (ver `docs/bitacora/00_pregunta_ac
 
 Relacionado, abierto, no bajado: Latour et al. 2014, «Microscopic description of coherent
 transport by thermal phonons», arXiv 1311.5045 (antecesor de latour2017).
+
+### Fichas de la ronda 2026-12-15 (los 12 leídos)
+
+**Lo que cambia para K1 (k–ω), resumido:**
+1. **Profundidad mínima 3λ** (Shugaev): con H ≈ 62 σ solo k ≥ 0.30 σ⁻¹ está libre de dispersión
+   por espesor finito. «k·H ≥ 3 excluye la placa» era demasiado laxo.
+2. **En (001) de un cúbico con A > 1, cerca de [110] la onda de Rayleigh se vuelve SH y una fuerza
+   vertical casi no la excita** (Maznev, Tamura); en [110] la cresta sagital (5.876) es la
+   **pseudo-onda superficial (PSAW)**, pura solo en [110] exacto.
+3. **Frente ≠ velocidad de fase**: desde una fuente puntual en un cristal el frente sigue la
+   velocidad de grupo, con cúspides y ondas rasantes («skimming») que llegan antes que Rayleigh
+   (Maznev, Bescond). Además r/λ ~ 3–6 en nuestra losa: campo cercano, donde las ondas de volumen
+   rasantes no se pueden despreciar.
+4. **Dispersión de la red en ondas superficiales LJ**: corrección cuadrática en k (no cúbica) ya
+   para λ ≲ 20–30 a₀ (Shugaev). Nuestro k ≤ 0.8 (λ ≥ 5 a₀) está en esa zona: el control K1c importa.
+
+**Lo que abre para K2 y H1:**
+- **Energía por modo instantánea** (Feng, Larkin): proyectar posiciones y velocidades de toda la losa
+  sobre sus modos normales da E_λ = ½|Q̇|² + ½ω²|Q|² en cada cuadro, sin FFT temporal (el muestreo
+  de 0.25 τ deja de ser límite). En un cristal armónico, terminado el contacto, cada E_λ se
+  conserva: **todo reparto posterior entre modos es anarmonicidad**, el mecanismo de H1, sin el
+  confundidor de la fuente que dejó b′ indeterminado.
+- **Coherencia espacial resuelta en frecuencia** (Latour): l_c(ω) = 1/(2 Im k) del ancho en k de la
+  SED a ω fija. Nuestro C(d)/ξ no resolvía en ω: por eso mezclaba escala y fracción coherente.
+- **Mecanismo no lineal concreto en LJ** (Shugaev): onda superficial intensa → subida de frecuencia →
+  choque → emisión de paquetes de fonones de longitud de onda 2–7 a₀ hacia el volumen. La distancia
+  hasta el choque escala como λ/(c·ε₀) (ε₀ = amplitud de deformación). Es una predicción
+  cuantitativa para «τ_th baja con la amplitud».
+
+**maznev2003 — L.** GaAs (111) y (001), fuente láser puntual, campo lejano (r/λ ~ 10³). Frente =
+superficie de velocidad de grupo; cúspides y enfoque (amplitud ∝ r^−1/3 en la cáustica). En (001):
+cerca de [110] la SAW se funde con la cizalla horizontal, su polarización pasa a SH y R₃₃ → 0
+(no se ve en desplazamiento vertical); aparece la PSAW, con fuga salvo en [110] y en otra dirección
+aislada. Con r/λ ~ 10–30 las imágenes muestran contribuciones de volumen (campo cercano).
+GaAs A = 1.8; la nuestra 2.64: los efectos deben ser más fuertes.
+
+**bescond1998 — L (partes).** Función de Green del semiespacio anisótropo bajo fuerza puntual
+impulsiva (Cagniard–de Hoop). Llegadas: ondas rasantes (puntos de rama), Rayleigh (polo), PSAW
+(pseudopolo). Ejemplo: **cobre (001)**, anisotropía 3.2, cercano al nuestro. Es la referencia
+continua exacta contra la que comparar el campo superficial de la MD en el futuro.
+
+**tamura1994 — L (partes).** Enfoque de Rayleigh y PSAW en (100) de cúbicos (Si) con longitud de
+onda finita. La amplitud excitada por una fuente puntual depende de la polarización, no solo del
+factor de enfoque del rayo; cerca de [110] la RSW es casi SH y u_z, u_∥ casi no se excitan.
+
+**shugaev2020 — L.** MD (LJ fcc, r_c = 3σ) de ondas superficiales planas «inyectadas» con el perfil
+analítico de Rayleigh en un cristal cúbico. Profundidad ≥ 3λ con fondo rígido. Dispersión de la red
+cuadrática en k para ondas superficiales. Velocidad de la onda en su LJ a T = 0.15: 4.87 σ/τ.
+No linealidad: choque en la deformación horizontal, picos en la vertical, concentración de energía en
+la superficie, y en el límite de la subida de frecuencia **emisión de paquetes de fonones térmicos
+hacia el volumen** (mecanismo de disipación que los modelos continuos no tienen). A T > 0 promedian
+en subdominios de 3.8 σ y en el tiempo para quitar el ruido térmico.
+
+**stamper2026 — L (partes).** MD + neutrones en nanodiamante. Identifican Rayleigh por: rama lineal
+por debajo de las acústicas de volumen, localización en los átomos de superficie (separan núcleo y
+cáscara) y caída exponencial con la profundidad (biexponencial: Rayleigh + Love). Mismos criterios
+que nuestra R1 (a) y (c).
+
+**thomas2010 — L.** Introduce la SED Φ′ (solo velocidades, sin vectores propios) y la aplica a
+nanotubos.
+
+**larkin2013 — L.** Compara Φ (proyección en modos normales) con Φ′ en **argón LJ**, Si SW y nanotubos.
+Φ′ da bien las frecuencias pero mal los tiempos de vida y la conductividad (no captura toda la
+energía espectral). **Recomiendan Φ.** Para K1 (solo ω(k)) basta Φ′; para K2 (energía por modo) hace
+falta Φ con los vectores propios de la losa.
+
+**feng2017 — L.** Temperatura espectral de fonones T_λ = ⟨Q̇*Q̇⟩/k_B en volúmenes de muestreo, en MD
+fuera del equilibrio (Si, grafeno): muestra no equilibrio local entre fonones balísticos (perfil plano)
+y difusivos. Promedian en tiempos largos de un estado estacionario; nuestro caso es transitorio,
+así que habría que usar la energía instantánea por modo (con Q y Q̇).
+
+**latour2017 — L.** Coherencia temporal (ancho en ω → camino libre medio) y espacial (ancho en k a ω
+fija → l_c = 1/(2 Im k), extensión del paquete) desde MD de equilibrio, con la función de densidad
+espectral cruzada T(ω, R). En sólidos anarmónicos los fonones son paquetes de extensión finita.
+Sirve para definir bien «coherencia espacial» en la losa.
+
+**zhang2021 — L (partes).** Transformada de ondículas de trayectorias MD: un mismo modo térmico tiene
+una distribución de tiempos de coherencia; el número de fonones decae con un retardo ∝ τ_c² antes
+del exponencial. Útil si medimos tiempos de vida por modo en la losa.
+
+**schelling2002 — L.** Paquetes de onda en MD con forma u = A ε(k₀) exp[ik₀(z − z₀)] exp[−η²(z − z₀)²],
+de polarización y frecuencia definidas, para medir transmisión en interfaces. Es el método para la
+prueba de H1 con amplitud controlada (requiere MD).
+
+**liang2025_pysed — (resumen leído).** Paquete en Python para la SED con trayectorias de MD (incluye
+LAMMPS); útil para K2 si no programamos la proyección desde cero.

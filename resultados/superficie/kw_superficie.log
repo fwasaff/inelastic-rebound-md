@@ -1,0 +1,68 @@
+K1 (D-018) — dispersión k–ω de la superficie, losas profundas 80×80×40
+Declaración: docs/protocolo/2026-12-15_kw_superficie_declaracion_previa.md
+
+K1a (onda plana sintética c0 = 5.5 en ambos cortes, ruido 20 %, posiciones y tiempos de h10):
+  [100] c = 5.500 ± 0.001  (error -0.00 %)  → PASA
+  [110] c = 5.500 ± 0.000  (error -0.00 %)  → PASA
+  K1a: PASA
+K1b (Parseval, capa 0 de h10, 12800 k de la malla periódica supuesta, N_capa = 12960: losa NO periódica (borde s s f)): Σ P / (N_capa·E_cin) = 0.9726  → PASA
+
+=== Dirección [100]  (c_R, c_T, c_L) = {'R': 5.258, 'T': 7.194, 'L': 9.534}
+ corrida   v_imp   T   c(k≤0.8)        c(k≤0.6)     K1c    c/c_R  fase|V∥Vz*|  P(λ)/P(0) [capa]  veredicto
+ h10      0.554  88   4.986±0.105   5.165±0.214  NO(3.6%)  0.982    95.2°   0.037 [16]   RAYLEIGH
+ h17      0.819  87   5.097±0.142   4.594±0.029  NO(9.9%)  0.874   101.4°   0.039 [16]   NO IDENTIFICADA
+ h28.15   1.118  88   4.920±0.139   4.676±0.028  NO(5.0%)  0.889    98.9°   0.039 [16]   NO IDENTIFICADA
+ h56.93   1.656  88   4.786±0.014   4.754±0.028  ok(0.7%)  0.910   103.0°   0.034 [16]   RAYLEIGH
+ h79.03   1.973  88   4.798±0.015   4.762±0.029  ok(0.8%)  0.913   104.5°   0.037 [16]   RAYLEIGH
+ h109     2.335  89   4.798±0.018   4.757±0.032  ok(0.9%)  0.913    92.6°   0.035 [16]   RAYLEIGH
+ h140     2.657  88   4.833±0.017   4.796±0.029  ok(0.8%)  0.919    85.7°   0.034 [16]   RAYLEIGH
+ Veredicto global [100]: RAYLEIGH (5 de 7)
+ (c/c_R y el veredicto usan c(k≤0.6) donde K1c falla, como fija la declaración)
+ K1c: 4 de 7 corridas con |Δc|/c < 3 %
+
+=== Dirección [110]  (c_R, c_T, c_L) = {'R': 5.876, 'T': 7.194, 'L': 11.094, 'SH': 4.424}
+ corrida   v_imp   T   c(k≤0.8)        c(k≤0.6)     K1c    c/c_R  fase|V∥Vz*|  P(λ)/P(0) [capa]  veredicto
+ h10      0.554  88   5.710±0.015   5.745±0.024  ok(0.6%)  0.972    90.6°   0.017 [16]   RAYLEIGH
+ h17      0.819  87   5.710±0.018   5.734±0.024  ok(0.4%)  0.972    90.0°   0.020 [16]   RAYLEIGH
+ h28.15   1.118  88   5.697±0.009   5.700±0.009  ok(0.1%)  0.970    92.3°   0.017 [16]   RAYLEIGH
+ h56.93   1.656  88   5.687±0.010   5.712±0.009  ok(0.4%)  0.968    91.1°   0.017 [16]   RAYLEIGH
+ h79.03   1.973  88   5.695±0.019   5.708±0.010  ok(0.2%)  0.969    94.1°   0.021 [16]   RAYLEIGH
+ h109     2.335  89   5.702±0.019   5.707±0.011  ok(0.1%)  0.970    88.4°   0.023 [16]   RAYLEIGH
+ h140     2.657  88   5.698±0.015   5.707±0.010  ok(0.2%)  0.970    87.8°   0.022 [16]   RAYLEIGH
+ Veredicto global [110]: RAYLEIGH (7 de 7)
+ (c/c_R y el veredicto usan c(k≤0.6) donde K1c falla, como fija la declaración)
+ K1c: 7 de 7 corridas con |Δc|/c < 3 %
+
+=== R3: ¿explica la cresta más rápida el frente (u = 0.15)?
+ h10     frente 5.90  max(c100, c110) = 5.710  (+3.3 %) → EXPLICADA
+ h17     frente 5.80  max(c100, c110) = 5.710  (+1.6 %) → EXPLICADA
+ h28.15  frente 5.66  max(c100, c110) = 5.697  (-0.6 %) → EXPLICADA
+ h56.93  frente 5.83  max(c100, c110) = 5.687  (+2.5 %) → EXPLICADA
+ h79.03  frente 6.04  max(c100, c110) = 5.695  (+6.1 %) → NO EXPLICADA
+ h109    frente 6.08  max(c100, c110) = 5.702  (+6.6 %) → NO EXPLICADA
+ h140    frente 6.18  max(c100, c110) = 5.698  (+8.5 %) → NO EXPLICADA
+
+=== R4: reparto por rama (fracción de P_∥+P_⊥+P_z en k ∈ [0.15, 0.8])
+ [100]  corrida  v      f_R    f_T    f_L    otro
+        h10     0.554  0.408  0.054  0.010  0.528
+        h17     0.819  0.354  0.061  0.011  0.573
+        h28.15  1.118  0.340  0.063  0.012  0.585
+        h56.93  1.656  0.413  0.062  0.014  0.511
+        h79.03  1.973  0.428  0.063  0.018  0.490
+        h109    2.335  0.433  0.069  0.023  0.475
+        h140    2.657  0.457  0.069  0.026  0.448
+  f_R vs v (7):  b = +0.0408 ± 0.0159  → SUBE
+  f_R vs v (bola sólida, v ≤ 1.67, n = 4):  b = +0.0140 ± 0.0550  → SIN TENDENCIA
+ [110]  corrida  v      f_R    f_T    f_L    otro
+        h10     0.554  0.758  0.058  0.020  0.164
+        h17     0.819  0.728  0.072  0.013  0.187
+        h28.15  1.118  0.645  0.095  0.017  0.243
+        h56.93  1.656  0.672  0.089  0.022  0.217
+        h79.03  1.973  0.670  0.085  0.029  0.215
+        h109    2.335  0.669  0.080  0.038  0.212
+        h140    2.657  0.655  0.082  0.048  0.215
+  f_R vs v (7):  b = -0.0376 ± 0.0166  → BAJA CON v
+  f_R vs v (bola sólida, v ≤ 1.67, n = 4):  b = -0.0840 ± 0.0498  → SIN TENDENCIA
+
+Notas de lectura de la declaración: ±ω plegados; fase = media de |fase| sobre k; R1(c) con P_z.
+La declaración dice «5 corridas de bola sólida (v ≤ 1.67)»; con v ≤ 1.67 son las que se listan.
