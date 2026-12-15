@@ -485,3 +485,16 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   C = N ∈ {13, 55, 87} × O01–O10 × 4 alturas (P12 N_c^ef(N)).
   `scripts/run_D017.sh --go --jobs 6` → `data/outputs/activo/D017/`. Fin estimado ~06:30 del 16-12.
 - **Estado:** en curso.
+
+## D-018 — 2026-12-15 — Declaración previa K1: dispersión k–ω de la superficie (línea B, post-proceso)
+
+- **Declaración previa:** `docs/protocolo/2026-12-15_kw_superficie_declaracion_previa.md`
+  (sha256 `fed0fc5eea2fea94…`), escrita antes de escribir el código y sin mirar espectros. Sin MD
+  nueva: usa los dumps de `ondas_N79_profunda_*_zfull` (7 velocidades, losa 80×80×40).
+- **Velocidades teóricas fijadas antes:** `scripts/velocidades_superficie_001.py` (valida
+  c_R[100] = 5.258 de D-010): [110] c_L = 11.094, c_T = 7.194 (SV) y 4.424 (SH), c_R = 5.876.
+- **Reglas:** R1 identificación en [100] (velocidad ±10 %, polarización elíptica, localización en
+  profundidad); R2 lo mismo en [110]; R3 ¿la anisotropía explica el frente 5.66–6.18?; R4 reparto
+  de potencia por rama contra v (toca a H1). Controles K1a (campo sintético), K1b (Parseval), K1c
+  (corte de k).
+- **Estado:** declarada; análisis pendiente.
