@@ -29,8 +29,16 @@ antiguos subestima α_surf en 28–47 % (D-012, D-013). Todo valor de α_surf,
 α_ball, f_ball o N_c^ef obtenido con 8×8×6 está sesgado; solo existe la 24×24×14
 para N=79. A v=0.67 ni siquiera 16→24 converge (+0.024).
 
-**Observable clave:** α_TB ≈ 0.22 (rango 0.19–0.23) en meseta para 0.9 < v < 1.75 σ/τ
-(N=79, losa 24×24×14).
+**Observable clave:** α_TB ≈ 0.20 en meseta (media sobre 20 orientaciones, medias 0.19–0.22,
+P6 «MESETA», D-016), ya desde v = 0.67 (N=79, losa 24×24×14).
+
+**ORIENTACIÓN (D-016, `resultados/superficie/orientaciones_S24.log`):** la orientación de la
+bola cambia la partición tanto como v (sd 0.04–0.20 por canal, no ±0.03). La orientación
+canónica (redes alineadas, S24_h*) es atípica: la más elástica, α_surf bajo la media. Medias:
+α_surf 0.14→0.34, α_CM 0.51→0.16, f_ball 0.59–0.66, N_c^ef ≈ 79 ± 16 (no 25). r(α_TB, α_surf)
+≈ −0.9; la orientación conserva su rango en todas las v; exploratorio: cara de contacto plana
+(átomos a < 1σ del punto más bajo, ρ = 0.85) → más α_surf. El régimen I «casi elástico» es solo
+de la canónica. Contacto, Hunter, losas, sweep N y estructura son SOLO de la canónica.
 El canal potencial α_VB ≈ α_TB (virial de sólido casi armónico; el exceso
 α_VB − α_TB crece con v y es la parte genuinamente anarmónica).
 
@@ -118,6 +126,7 @@ inelastic-rebound-md/
 
 ## Estado actual — valores de referencia (N=79, losa 24×24×14)
 
+ORIENTACIÓN CANÓNICA (atípica, ver D-016; el borrador usa las medias sobre orientaciones).
 Fuente: `resultados/superficie/tabla_articulo_S24.log` (corridas
 `data/outputs/activo/recalculo_superficie/S24_h*`, c_ps=0, dt=0.005, T_ball=0, una
 trayectoria por altura; sin dumps). Incertidumbre de una trayectoria: ±0.03 en α_CM,
@@ -165,8 +174,7 @@ y dumps de la bola `D79_h*`).
 
 ### Corridas pendientes para el borrador v4 (requieren autorización, D-004)
 1. ~~Sweep N ∈ {13, 55, 87} × 6 alturas con losa 24×24×14~~ HECHO (D-015).
-2. Conjunto de orientaciones de la bola (≥20 por velocidad, N=79, 24×24×14) para
-   barras de error.
+2. ~~Conjunto de orientaciones de la bola (20 × 6 alturas, N=79, 24×24×14)~~ HECHO (D-016).
 3. Losa mayor que 24×24×14 a v=0.67 (convergencia en tamaño a v baja).
 4. ~~N=79 × 6 alturas con dumps de la bola~~ HECHO (D-015).
 5. Fuerza resuelta por átomo de superficie (hipótesis del contacto extendido, D-014).

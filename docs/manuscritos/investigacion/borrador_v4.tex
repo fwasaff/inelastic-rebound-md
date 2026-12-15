@@ -9,6 +9,9 @@
 %   [B4] docs/bitacora/00_pregunta_activa.md, B.4           (estructura de la bola / fusión)
 %   [P3] resultados/superficie/p3_constantes_elasticas.log (constantes elásticas; D-010)
 %   [N]  resultados/superficie/sweepN_S24.log               (sweep N y enlaces, 24x24x14; D-015)
+%   [O]  resultados/superficie/orientaciones_S24.log        (20 orientaciones, 24x24x14; D-016)
+% Figuras: figuras/fig*.pdf, generadas por scripts/figuras_v4/fig*.py (estilo común en comun.py);
+% la Fig. 1 (esquema) es TikZ en este archivo.
 % Lo marcado con \pend{...} requiere datos que aún no existen con la losa convergida.
 % Las etiquetas [T], [H], ... del texto son de trabajo: se quitan antes de enviar.
 % =============================================================================
@@ -19,6 +22,9 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta}
+\graphicspath{{figuras/}}
 \newcommand{\pend}[1]{\textcolor{red}{[PENDIENTE: #1]}}
 \newcommand{\lammps}{\textsc{lammps}}
 \AtBeginDocument{\def\andname{y}}
@@ -44,11 +50,12 @@ recibe el sustrato nunca se mide. Simulamos el impacto normal de un cúmulo Lenn
 canal en el primer apogeo, con un error menor que $3\times10^{-4}$ de la energía de impacto
 $E_0$. Para velocidades de impacto entre $0.67$ y $2.0\,\sigma/\tau$ (106--317~m/s para argón),
 la energía se reparte entre el movimiento recuperado del centro de masa, la energía cinética y
-potencial interna del cúmulo y la excitación del sustrato. Por encima de
-$v\approx0.9\,\sigma/\tau$ la fracción cinética interna casi no depende de la velocidad
-($\alpha_{T_B}=0.22$, rango 0.19--0.23), y cerca de tres cuartos de la energía disipada
-queda en el cúmulo, no en el sustrato. La fracción del sustrato
-($\alpha_{\rm surf}=0.10$--$0.22$) no la predice la teoría de Hunter de radiación por una fuerza
+potencial interna del cúmulo y la excitación del sustrato. Promediada sobre 20 orientaciones del cúmulo, la fracción cinética interna no depende de la
+velocidad ($\alpha_{T_B}=0.20$; medias entre 0.19 y 0.22), y cerca de dos tercios de la energía
+disipada queda en el cúmulo, no en el sustrato. La orientación pesa tanto como la velocidad:
+cada fracción varía con una desviación estándar de 0.04 a 0.20 entre orientaciones, y las que
+apoyan una cara plana ceden más energía al sustrato y calientan menos el cúmulo. En la
+orientación de referencia, la fracción del sustrato no la predice la teoría de Hunter de radiación por una fuerza
 puntual evaluada con la fuerza de contacto medida en cada paso de integración: con el espectro
 completo la predicción excede la energía medida por un factor que crece con la velocidad, hasta
 diez veces en $v=2$; restringida a su banda de validez ($\omega a/c_L<1$) la subestima por un
@@ -104,7 +111,8 @@ Aquí respondemos tres preguntas para un cúmulo que rebota sobre un sustrato co
 dinámico: (i)~¿cómo se reparte $E_0$ entre el centro de masa, los grados de libertad internos
 del cúmulo y el sustrato, y cómo cambia ese reparto con $v$? (ii)~¿Predice la teoría
 macroscópica de ondas elásticas la fracción del sustrato a esta escala? (iii)~¿Es hertziano
-el contacto? El sistema es el estudiado en la Ref.~\cite{Gutierrez2012}, un cúmulo LJ tipo
+el contacto? Además medimos cuánto cambia el reparto con la orientación del cúmulo respecto de
+la red del sustrato. El sistema es el estudiado en la Ref.~\cite{Gutierrez2012}, un cúmulo LJ tipo
 argón que cae bajo gravedad sobre una losa fcc con interacción cúmulo--losa puramente
 repulsiva, ahora con una losa convergida y un balance de energía completo.
 
@@ -117,7 +125,9 @@ repulsiva, ahora con una losa convergida y un balance de energía completo.
 $\tau=\sigma\sqrt{m/\varepsilon}$); para argón, $\sigma=3.4$~\AA, $\varepsilon/k_B=121$~K,
 $\tau=2.15$~ps y $\sigma/\tau=158$~m/s. El cúmulo tiene $N=79$ átomos: el conjunto completo de
 sitios fcc a menos de $2.45\,\sigma$ de un sitio de red (diámetro $\approx1.7$~nm), relajado
-por minimización de energía y con temperatura interna inicial nula. El sustrato es una losa fcc
+por minimización de energía y con temperatura interna inicial nula. En la orientación de
+referencia la red del cúmulo está alineada con la de la losa; además usamos 20 orientaciones
+aleatorias uniformes en $SO(3)$, fijas para todas las velocidades. El sustrato es una losa fcc
 con parámetro de red $a_0=1.5496\,\sigma$ (el valor a presión cero del potencial
 truncado~[P3]), superficie $(001)$ y $24\times24\times14$ celdas convencionales (32\,256
 átomos, $37.2\times37.2\times21.7\,\sigma^3$), periódica en $x$ e $y$; las dos celdas inferiores
@@ -125,7 +135,48 @@ están fijas. Los pares cúmulo--cúmulo y losa--losa interactúan con el potenc
 desplazado en $2.5\,\sigma$; los pares cúmulo--losa, con su parte puramente repulsiva, de modo
 que la adhesión no interviene (número de Weber $\to\infty$). Las losas menores,
 $8\times8\times6$, $12\times12\times8$ y $16\times16\times10$, se usan solo para estudiar la
-convergencia en tamaño.
+convergencia en tamaño (Fig.~\ref{fig:esquema}).
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+  % losa movil
+  \fill[gray!12] (0,4) rectangle (56,26);
+  \foreach \i in {0,...,27} {\foreach \j in {0,...,10} {
+      \fill[gray!55] ({1+2*\i+mod(\j,2)},{5+2*\j}) circle (0.45);}}
+  % capas fijas
+  \fill[pattern=north east lines,pattern color=gray!70] (0,0) rectangle (56,4);
+  \draw[line width=0.5pt] (0,0) rectangle (56,26);
+  \draw (0,4) -- (56,4);
+  \node[anchor=west,fill=white,inner sep=1pt] at (1,2) {2 celdas fijas};
+  \node[anchor=east,fill=gray!12,inner sep=1pt] at (55,23.6) {losa fcc móvil (NVE)};
+  % cumulo
+  \fill[orange!25] (28,38) circle (6);
+  \foreach \x/\y in {0/0,2/0,-2/0,4/0,-4/0,0/2,2/2,-2/2,0/-2,2/-2,-2/-2,1/4,-1/4,1/-4,-1/-4,3/2,-3/2,3/-2,-3/-2}{
+      \fill[orange!80!black] ({28+\x},{38+\y}) circle (0.55);}
+  \draw[orange!80!black] (28,38) circle (6);
+  \node[anchor=west] at (35,41) {cúmulo LJ, $N=79$};
+  \node[anchor=west] at (35,37.5) {$T=0$, sin termostato};
+  % velocidad y gravedad
+  \draw[-{Latex[length=2mm]},line width=0.8pt] (28,31) -- (28,27.3) node[midway,right] {$v$};
+  \draw[-{Latex[length=2mm]}] (12,42) -- (12,35) node[midway,left] {$g$};
+  % interacciones
+  \node[anchor=west,align=left,font=\scriptsize] at (36,31) {cúmulo--losa: LJ\\ puramente repulsivo};
+  % cotas
+  \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]}] (0,-2.5) -- (56,-2.5)
+     node[midway,below] {$37.2\,\sigma$ ($24$ celdas), periódica en $x,y$};
+  \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]}] (58.5,0) -- (58.5,26)
+     node[midway,right,align=left] {$21.7\,\sigma$\\(14 celdas)};
+  % ejes
+  \draw[->] (-4,30) -- (-4,35) node[above] {$z$};
+  \draw[->] (-4,30) -- (1,30) node[right] {$x$};
+\end{tikzpicture}
+\caption{\label{fig:esquema}Esquema del modelo (no a escala). El cúmulo cae desde la altura
+$h_0$ bajo un campo $g$ que actúa solo sobre él e impacta la cara $(001)$ de una losa fcc de
+$24\times24\times14$ celdas (32\,256 átomos) cuyas dos celdas inferiores están fijas. Todos los
+demás átomos evolucionan sin termostato, de modo que la energía que recibe la losa se mide
+directamente.}
+\end{figure}
 
 \paragraph*{Dinámica.} Todo el sistema evoluciona en el colectivo microcanónico (Verlet de
 velocidades, $\Delta t=0.005\,\tau$), sin termostato. Un campo uniforme $g=0.026\,\sigma/\tau^2$
@@ -174,62 +225,119 @@ de contacto).
 \paragraph*{Verificación.} La energía total deriva menos de $10^{-3}E_0$ a lo largo de una
 corrida completa; la trayectoria del CM en caída libre coincide con la solución exacta a
 precisión de máquina~[V]. Reducir $\Delta t$ a la mitad cambia $\alpha_{\rm surf}$ en a lo sumo
-$0.004$, y $\alpha_{\rm CM}$ y $\alpha_{T_B}$ hasta en $0.03$; esta última cifra es también la
-dispersión entre trayectorias con distinto ruido térmico inicial del cúmulo ($T=0.01$), así que
-tomamos $\pm0.03$ como la incertidumbre de una trayectoria individual para esos canales~[V].
-\pend{conjunto de orientaciones del cúmulo ($\geq20$ por velocidad) con la losa
-$24\times24\times14$, para reemplazar esta estimación de error de una sola trayectoria por
-desviaciones estándar.}
+$0.004$, y $\alpha_{\rm CM}$ y $\alpha_{T_B}$ hasta en $0.03$, del mismo orden que la dispersión
+entre trayectorias con distinto ruido térmico inicial del cúmulo ($T=0.01$)~[V]. La orientación
+del cúmulo produce una dispersión mucho mayor (Sec.~\ref{sec:particion}), así que la
+Tabla~\ref{tab:particion} y la Fig.~\ref{fig:particion} dan medias y desviaciones estándar
+sobre las 20 orientaciones~[O]. Las Secs.~\ref{sec:contacto}--\ref{sec:tamano} usan solo la
+orientación de referencia.
 
 % =============================================================================
 \section{Resultados}
 % =============================================================================
 
 \subsection{Partición de la energía y regímenes}
+\label{sec:particion}
 
-La Tabla~\ref{tab:particion} da la partición en las seis velocidades~[T]. Los canales medidos
-de forma independiente cierran la Ec.~(\ref{eq:cierre}) a $3\times10^{-4}E_0$ en todas las
-corridas; $\alpha_{\rm lat}<10^{-4}$, como se espera en un impacto normal.
+La Tabla~\ref{tab:particion} da la partición en las seis velocidades, promediada sobre las 20
+orientaciones~[O]. Los canales medidos de forma independiente cierran la
+Ec.~(\ref{eq:cierre}) a $3\times10^{-4}E_0$ en las 126 corridas~[T,O]; $\alpha_{\rm lat}<10^{-4}$, como se espera en un impacto normal. La
+Fig.~\ref{fig:historia} muestra cómo se forma la partición en un impacto a $v=1.16$: durante
+los $\approx6\,\tau$ de contacto (orientación de referencia) la energía del CM pasa transitoriamente a la energía de contacto
+y a la energía potencial interna del cúmulo; al despegar, el sustrato ya no cambia y la energía
+interna oscila entre sus partes cinética y potencial alrededor de valores fijos, que son los que
+se leen en el apogeo. La Fig.~\ref{fig:particion} resume las seis velocidades.
 
-\begin{table}[t]
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig2_historia}
+\caption{\label{fig:historia}Un impacto a $v=1.16\,\sigma/\tau$ ($N=79$, losa
+$24\times24\times14$). (a) Altura del CM sobre el nivel de contacto $z_0$. (b) Fuerza directa
+losa--cúmulo, registrada en cada paso. (c) Energía por canal dividida por $E_0$: mecánica
+vertical del CM ($\alpha_{\rm CM}$), cinética interna ($\alpha_{T_B}$), cambio de la potencial
+interna ($\alpha_{\Delta V_B}$), cambio de la energía de la losa ($\alpha_{\rm surf}$) y energía de
+contacto $U_c$ (discontinua). Los marcadores de la derecha son los valores en el primer apogeo
+($t-t_c=32\,\tau$, Tabla~\ref{tab:particion}); $t_c$ es el primer instante de contacto.}
+\end{figure}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig3_particion}
+\caption{\label{fig:particion}Partición de la energía en el primer apogeo en función de la
+velocidad de impacto ($N=79$, losa $24\times24\times14$). (a) Media y desviación estándar sobre
+20 orientaciones del cúmulo (símbolos llenos, desplazados en $v$ para que no se tapen) y
+orientación de referencia (símbolos abiertos). El eje superior da la velocidad para argón.
+(b) Fracción cinética interna contra fracción del sustrato en cada una de las 120 corridas,
+coloreadas por velocidad; círculos abiertos: orientación de referencia.}
+\end{figure}
+
+\begin{table*}[t]
 \caption{Partición de la energía en el primer apogeo, $N=79$, losa
-$24\times24\times14$~[T]. $v$ en $\sigma/\tau$ (entre paréntesis, m/s para argón).
-Incertidumbre de una trayectoria: $\pm0.03$ en $\alpha_{\rm CM}$, $\alpha_{T_B}$,
-$\alpha_{\Delta V_B}$; $\pm0.004$ en $\alpha_{\rm surf}$.}
+$24\times24\times14$: media $\pm$ desviación estándar sobre 20 orientaciones del cúmulo~[O].
+$v$ en $\sigma/\tau$ (entre paréntesis, m/s para argón). La última columna da $\alpha_{\rm CM}$
+de la orientación de referencia~[T].}
 \label{tab:particion}
 \begin{ruledtabular}
-\begin{tabular}{lcccccc}
-$v$ & $e_1$ & $\alpha_{\rm CM}$ & $\alpha_{T_B}$ & $\alpha_{\Delta V_B}$ & $\alpha_{\rm surf}$ & $f_{\rm ball}$\\
+\begin{tabular}{lccccccc}
+$v$ & $e_1$ & $\alpha_{\rm CM}$ & $\alpha_{T_B}$ & $\alpha_{\Delta V_B}$ & $\alpha_{\rm surf}$ & $f_{\rm ball}$ & $\alpha_{\rm CM}^{\rm ref}$\\
 \hline
-0.67 (106) & 0.910 & 0.828 & 0.017 & 0.052 & 0.103 & 0.40\\
-0.92 (146) & 0.722 & 0.521 & 0.192 & 0.160 & 0.127 & 0.74\\
-1.16 (183) & 0.625 & 0.391 & 0.222 & 0.262 & 0.125 & 0.79\\
-1.43 (225) & 0.643 & 0.413 & 0.223 & 0.220 & 0.144 & 0.75\\
-1.71 (270) & 0.593 & 0.352 & 0.231 & 0.255 & 0.163 & 0.75\\
-2.01 (317) & 0.558 & 0.311 & 0.198 & 0.274 & 0.217 & 0.69\\
+0.67 (106) & 0.70(11) & 0.51(15) & 0.22(11) & 0.13(16) & 0.14(7) & 0.66(25) & 0.83\\
+0.92 (146) & 0.61(16) & 0.40(19) & 0.19(9) & 0.23(20) & 0.18(9) & 0.64(27) & 0.52\\
+1.16 (183) & 0.55(13) & 0.32(14) & 0.20(9) & 0.27(16) & 0.21(10) & 0.64(24) & 0.39\\
+1.43 (225) & 0.48(11) & 0.25(11) & 0.21(9) & 0.29(13) & 0.25(11) & 0.64(20) & 0.41\\
+1.71 (270) & 0.43(7) & 0.19(6) & 0.20(6) & 0.31(10) & 0.30(10) & 0.63(16) & 0.35\\
+2.01 (317) & 0.40(4) & 0.16(4) & 0.19(4) & 0.31(9) & 0.34(10) & 0.59(13) & 0.31\\
 \end{tabular}
 \end{ruledtabular}
-\end{table}
+\end{table*}
 
-Aparecen tres regímenes.
-\emph{(I) Casi elástico, $v\lesssim0.7$:} el cúmulo recupera el 83\% de $E_0$; del 17\% perdido,
-un 10\% va al sustrato y solo un 7\% al cúmulo ($f_{\rm ball}=0.40$).
-\emph{(II) Calentamiento interno, $0.9\lesssim v\lesssim1.4$:} $e_1$ baja a cerca de $0.6$ y la
-fracción cinética interna se estabiliza en una meseta, $\alpha_{T_B}=0.22$ (rango 0.19--0.23),
-que no depende de la velocidad dentro de la incertidumbre de una trayectoria; la fracción
-potencial, $\alpha_{\Delta V_B}=0.16$--$0.26$, es del mismo tamaño, como se espera del teorema
-del virial para un sólido casi armónico, y cerca de tres cuartos de la energía disipada queda
-en el cúmulo ($f_{\rm ball}=0.74$--$0.79$). \emph{(III) Cúmulo caliente, $v\gtrsim1.7$:}
+En promedio sobre orientaciones, la fracción cinética interna no depende de la velocidad. Antes
+de medir fijamos un ajuste lineal ponderado de $\langle\alpha_{T_B}\rangle$ contra $v$ entre
+$0.92$ y $1.71$, con el veredicto ``meseta'' si la pendiente es compatible con cero y su efecto
+en ese intervalo es menor que $0.03$: la pendiente es $+0.014\pm0.028$ y la meseta vale
+$\alpha_{T_B}=0.20$ (medias entre 0.19 y 0.21)~[O]. La media de $v=0.67$ (0.22) está en el mismo
+nivel. Al crecer $v$, $e_1$ baja de $0.70$ a $0.40$, la fracción del sustrato sube de 0.14 a 0.34 y
+la potencial interna de 0.13 a 0.31, del mismo tamaño que la cinética, como se espera del
+teorema del virial para un sólido casi armónico; cerca de dos tercios de la energía disipada
+queda en el cúmulo ($\langle f_{\rm ball}\rangle=0.59$--$0.66$).
+
+La orientación cambia la partición tanto como la velocidad (Fig.~\ref{fig:particion}b). A cada
+velocidad la fracción del sustrato y la cinética interna están anticorrelacionadas entre
+orientaciones (coeficiente de $-0.70$ a $-0.95$), y una orientación conserva su lugar en la
+ordenación de $\alpha_{\rm surf}$ en todas las velocidades (correlación de rangos 0.96--1.00
+entre alturas). Un análisis exploratorio, no fijado de antemano, sugiere la causa: el número de
+átomos del cúmulo a menos de $1\,\sigma$ de su punto más bajo, es decir, lo plana que es la
+cara que toca primero, ordena las orientaciones según $\alpha_{\rm surf}$ (correlación de
+rangos 0.85). Una cara plana empuja muchos átomos del sustrato a la vez, cede más energía a la
+losa y rebota de forma más elástica; un vértice concentra la deformación en el cúmulo. La
+orientación de referencia, con las redes alineadas, es la más elástica: su $\alpha_{\rm CM}$
+está a más de dos desviaciones estándar sobre la media en $v=0.67$, 1.71 y 2.01, y su
+$\alpha_{\rm surf}$ está bajo la media en todas las velocidades~[O].
+
+En la orientación de referencia aparecen tres regímenes~[T].
+\emph{(I) Casi elástico, $v\lesssim0.7$:} el cúmulo recupera el 83\% de $E_0$ y solo un 2\% queda
+como energía cinética interna. Promediando sobre orientaciones este régimen desaparece
+($\alpha_{T_B}=0.22\pm0.11$ en $v=0.67$): es propio de un contacto entre redes alineadas.
+\emph{(II) Calentamiento interno, $0.9\lesssim v\lesssim1.4$:} $e_1\approx0.6$--$0.7$ y
+$\alpha_{T_B}=0.19$--$0.22$. \emph{(III) Cúmulo caliente, $v\gtrsim1.7$:}
 $\alpha_{T_B}$ deja de crecer, la fracción potencial sigue creciendo y la del sustrato sube de
 $0.16$ a $0.22$. El límite entre II y III lo fija un criterio declarado antes de medir:
 el cúmulo se considera sólido si su temperatura efectiva $T_{\rm eff}=2T_B/(3N-3)$ no supera
 $0.30\,\varepsilon/k_B$ y si, después del contacto, sobrevive al menos el 88\% de sus enlaces
-iniciales ($r<1.35\,\sigma$) (Tabla~\ref{tab:enlaces})~[N]. Hasta $v=1.43$ se cumplen ambas
+iniciales ($r<1.35\,\sigma$) (Tabla~\ref{tab:enlaces} y Fig.~\ref{fig:estructura})~[N]. Hasta $v=1.43$ se cumplen ambas
 condiciones. En $v=1.71$ y $2.01$, $T_{\rm eff}$ llega a $0.325$ y $0.42$, en el nivel o por encima de la
 temperatura de fusión informada para cúmulos LJ de 147 átomos ($0.33$)~\cite{Awasthi2007}.
 Sin embargo, la red de enlaces se conserva: durante el contacto se rompe hasta un cuarto de los
 enlaces, pero después sobreviven el 99.5\% y el 96\%. El cúmulo del régimen III está caliente
 y deformado transitoriamente, pero no fundido en la escala de un rebote.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig8_estructura}
+\caption{\label{fig:estructura}Estructura del cúmulo ($N=79$). (a) Fracción $S$ de los 336
+enlaces iniciales ($r<1.35\,\sigma$) que sobrevive, desde el primer contacto, para las seis
+velocidades. (b) Temperatura efectiva máxima $T_{\rm eff}^{\max}=\max\,2T_B/(3N-3)$; los rótulos
+dan $S$ medio después del contacto. Línea discontinua: umbral del criterio de cúmulo sólido,
+fijado antes de medir; punteada: temperatura de fusión de cúmulos LJ de 147
+átomos~\cite{Awasthi2007}. Símbolos abiertos: no cumplen el criterio (régimen III).}
+\end{figure*}
 
 \begin{table}
 \caption{\label{tab:enlaces}Estructura del cúmulo ($N=79$, losa $24\times24\times14$; 336
@@ -250,12 +358,15 @@ $v$ & $S$ (media) & $S$ (mín.) & $T_{\rm eff}^{\max}$\\
 \end{ruledtabular}
 \end{table}
 
-La intuición macroscópica de que la energía perdida ``se va al piso'' falla en los regímenes II
-y III: el sustrato se lleva el 13--22\% de $E_0$, mientras el cúmulo retiene el 35--49\%.
+La intuición macroscópica de que la energía perdida ``se va al piso'' falla: para
+$v\geq0.92$ el sustrato se lleva en promedio el 18--34\% de $E_0$, mientras el cúmulo retiene el
+42--52\%~[O].
 
 \subsection{El contacto no es hertziano}
+\label{sec:contacto}
 
-Con la fuerza directa cúmulo--losa registrada en cada paso ($0.005\,\tau$)~[F], la fuerza máxima
+Con la fuerza directa cúmulo--losa registrada en cada paso ($0.005\,\tau$)~[F]
+(Fig.~\ref{fig:contacto}), la fuerza máxima
 va de $39.5$ a $207.6\,\varepsilon/\sigma$ y crece como $v^{1.59\pm0.13}$, frente a $v^{6/5}$ en
 Hertz~\cite{Johnson1985}. El intervalo con energía de contacto no nula se acorta de $7.8\,\tau$ a
 $5.1\,\tau$~[T], pero la fuerza no es un pulso suave: a $v\gtrsim1.7$ se compone de picos de
@@ -264,6 +375,14 @@ Muestrear la fuerza cada $0.1\,\tau$ subestima el máximo hasta en 16\% y produc
 distintos ($v^{1.39}$ para el máximo); por eso aquí usamos solo la fuerza fina. El contacto
 se comporta como una sucesión de choques entre unas pocas capas atómicas con una repulsión
 empinada, no como la indentación de un continuo elástico.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig4_contacto}
+\caption{\label{fig:contacto}Fuerza de contacto registrada en cada paso. (a) $F_z(t)$ para las
+seis velocidades; $t_c$ es el primer instante con $F_z>0.5\,\varepsilon/\sigma$. (b) Fuerza máxima
+en escala logarítmica, con el ajuste de potencia (continua) y la pendiente de Hertz $6/5$
+(discontinua) por el punto de menor velocidad.}
+\end{figure*}
 
 \subsection{Fracción del sustrato y radiación de ondas elásticas}
 
@@ -292,9 +411,19 @@ las componentes rápidas de la fuerza y suprime su radiación.
 \pend{probar la hipótesis del contacto extendido: fuerza resuelta por átomo de la superficie
 y su espectro en número de onda.}
 
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig5_hunter}
+\caption{\label{fig:hunter}Radiación de contacto puntual frente a la energía medida en el
+sustrato. (a) $R=\alpha_{\rm surf}/(W_H/E_0)$ con la Ec.~(\ref{eq:hunter}) integrada sobre todo el
+espectro ($R_{\rm full}$, círculos abiertos) y solo hasta $\omega=c_L/a$ ($R_{\rm low}$, cuadrados);
+$R=1$ sería acuerdo. (b) Densidad espectral $\omega^2|f(\omega)|^2$, normalizada a área unidad,
+para la menor y la mayor velocidad; las líneas marcan $c_L/a=4.77\,\tau^{-1}$ y la frecuencia
+máxima aproximada de la red, $\omega_{\rm red}\approx27\,\tau^{-1}$.}
+\end{figure*}
+
 \subsection{Criterio de losa finita}
 
-La fracción del sustrato depende fuertemente del espesor de la losa (Fig.~\pend{fig. tamaño}).
+La fracción del sustrato depende fuertemente del espesor de la losa (Fig.~\ref{fig:losa}).
 Respecto de la losa $24\times24\times14$, la losa $8\times8\times6$ subestima $\alpha_{\rm surf}$
 en 28--47\% en las seis velocidades, y la $16\times16\times10$ en 1--9\% para $v\ge0.92$ y en
 23\% en $v=0.67$~[H]. La diferencia entre las dos losas mayores disminuye monótonamente con la
@@ -312,12 +441,28 @@ muestreo y deja de medir la duración del contacto a alta velocidad (D-014).} La
 dinámico finito necesitan $L\gtrsim c_L\tau_c/2$, o una frontera absorbente, para que la
 fracción del sustrato sea confiable.
 
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig6_losa}
+\caption{\label{fig:losa}Convergencia en el tamaño de la losa ($N=79$). (a) $\alpha_{\rm surf}(v)$
+para cuatro losas (celdas convencionales). (b) Déficit relativo respecto de la losa
+$24\times24\times14$ en función del número de recorridos de ida y vuelta de la onda longitudinal
+por el espesor móvil durante el contacto, $N_e=\tau_c c_L/(2L)$, con $\tau_c$ el intervalo con
+energía de contacto no nula (definición declarada en D-013).}
+\end{figure*}
+
 \subsection{Tamaño del cúmulo}
-Repetimos las seis velocidades para $N=13$, 55 y 87 con la losa $24\times24\times14$~[N]. Si la
+\label{sec:tamano}
+Repetimos las seis velocidades para $N=13$, 55 y 87 con la losa $24\times24\times14$~[N]
+(Fig.~\ref{fig:tamano}). Si la
 energía disipada se repartiera por equipartición entre los $3N-3$ grados internos del cúmulo y
 un número efectivo $3N_c^{\rm ef}$ de grados del sustrato, $f_{\rm ball}=(3N-3)/(3N-3+3N_c^{\rm ef})$
 con $N_c^{\rm ef}$ independiente de $N$. Promediando las cuatro velocidades entre 0.9 y 1.75,
 $N_c^{\rm ef}=443\pm297$, $35.5\pm8.6$, $24.9\pm1.7$ y $23.1\pm3.6$ para $N=13$, 55, 79 y 87.
+Estos valores son de la orientación de referencia. Para $N=79$, el promedio sobre las 20
+orientaciones en esas cuatro velocidades da $N_c^{\rm ef}=79\pm16$ (desviación estándar 139,
+distribución muy asimétrica porque $N_c^{\rm ef}$ diverge cuando $f_{\rm ball}\to1$)~[O]: el
+valor absoluto depende de la orientación, y la comparación entre tamaños que sigue vale solo
+para la orientación de referencia.
 Antes de medir fijamos un ajuste ponderado $N_c^{\rm ef}\propto N^{\beta}$ con dos versiones,
 con y sin $N=13$, y la regla de informar ambas si no coinciden. Con los cuatro tamaños
 $\beta=-1.42\pm0.32$ (decrece con $N$); sin $N=13$, $\beta=-0.95\pm0.62$, que no distingue
@@ -333,6 +478,15 @@ para $N=55$ $\alpha_{T_B}$ pasa de $0.09$ en $v=0.93$ a $0.21$--$0.28$, y para $
 creciendo. Con la losa de $8\times8\times6$ celdas, $\alpha_{\rm surf}$ en el régimen II era
 casi la mitad para $N=79$ y 87 (0.08 frente a 0.14), pero casi igual para $N=13$ y 55.
 
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig7_tamano}
+\caption{\label{fig:tamano}Dependencia con el tamaño del cúmulo (losa $24\times24\times14$).
+(a) Fracción cinética interna; la banda marca las cuatro velocidades usadas en (b).
+(b) Capacidad efectiva del sustrato, media $\pm$ error estándar sobre esas cuatro velocidades,
+con los dos ajustes $N_c^{\rm ef}\propto N^\beta$ declarados antes de medir: con los cuatro
+tamaños (continua) y sin $N=13$ (discontinua).}
+\end{figure*}
+
 % =============================================================================
 \section{Discusión}
 % =============================================================================
@@ -341,9 +495,11 @@ casi la mitad para $N=79$ y 87 (0.08 frente a 0.14), pero casi igual para $N=13$
 sobre una pared estática, Jung \textit{et~al.} encontraron que la energía perdida va
 principalmente a rotación a baja velocidad, y a energía potencial y térmica de la partícula a
 alta velocidad~\cite{Jung2010}. En nuestro impacto normal no hay rotación, y con un sustrato
-dinámico el cúmulo sigue reteniendo la mayor parte de la energía disipada en el régimen II
-($f_{\rm ball}\approx0.75$). El sustrato no es, por tanto, el sumidero principal, pero tampoco
-es despreciable (10--22\% de $E_0$). \pend{comparar con la estimación macroscópica de Hunter,
+dinámico el cúmulo sigue reteniendo la mayor parte de la energía disipada
+($\langle f_{\rm ball}\rangle\approx0.6$--$0.66$). El sustrato no es, por tanto, el sumidero
+principal, pero tampoco es despreciable (en promedio, 14--34\% de $E_0$). La fuerte dependencia
+con la orientación indica que, a esta escala, la geometría atómica del contacto controla el
+reparto: los modelos que tratan el cúmulo como una esfera continua no pueden capturarla. \pend{comparar con la estimación macroscópica de Hunter,
 Ec.~(44) de la Ref.~\cite{Hunter1957}, evaluada con nuestro $v/C_0$ y nuestra razón de masas.}
 
 \emph{Validez de los conceptos del continuo.} Saitoh \textit{et~al.} concluyeron que la
@@ -368,7 +524,10 @@ excitación del propio sustrato pierde coherencia más rápido a mayor velocidad
 $\tau_{\rm th}$) no forma parte de este artículo.}
 
 \emph{Limitaciones.} Cuatro tamaños de cúmulo, solo dos de ellos ($N=79$, 87) con meseta;
-una trayectoria por velocidad; interacción cúmulo--sustrato puramente repulsiva (sin adhesión); temperatura
+el contacto, la comparación con Hunter, el estudio de losas, el de tamaño y el de estructura
+usan una sola orientación, la de referencia, que es más elástica y cede menos energía al
+sustrato que la orientación típica; la relación entre la forma de la cara de contacto y la
+partición es exploratoria; interacción cúmulo--sustrato puramente repulsiva (sin adhesión); temperatura
 inicial nula; un continuo isótropo para un cristal cúbico en la Ec.~(\ref{eq:hunter}).
 
 % =============================================================================
@@ -378,12 +537,14 @@ inicial nula; un continuo isótropo para un cristal cúbico en la Ec.~(\ref{eq:h
 Para un cúmulo LJ de 79 átomos que rebota sobre un sustrato LJ dinámico, con el balance de
 energía cerrado a $3\times10^{-4}E_0$:
 \begin{enumerate}
-\item Para $v\lesssim0.7\,\sigma/\tau$ el impacto es casi elástico ($e_1=0.91$) y la pequeña
-  pérdida va principalmente al sustrato.
-\item Para $0.9\lesssim v\lesssim1.4\,\sigma/\tau$ el cúmulo retiene cerca del 75\% de la
-  energía disipada, con una fracción cinética interna $\alpha_{T_B}\approx0.22$ que no depende
-  de la velocidad y una fracción potencial del mismo tamaño.
-\item Para $v\gtrsim1.7\,\sigma/\tau$ la temperatura efectiva del cúmulo alcanza o supera la de fusión
+\item Promediada sobre orientaciones, la fracción cinética interna del cúmulo no depende de la
+  velocidad ($\alpha_{T_B}\approx0.20$ entre $0.67$ y $2.0\,\sigma/\tau$), la potencial es del
+  mismo tamaño, y el cúmulo retiene cerca de dos tercios de la energía disipada.
+\item La orientación del cúmulo cambia la partición tanto como la velocidad: las orientaciones
+  que apoyan una cara plana ceden más energía al sustrato y calientan menos el cúmulo. Con las
+  redes alineadas el impacto es casi elástico a $v\lesssim0.7\,\sigma/\tau$ ($e_1=0.91$), pero
+  ese régimen desaparece en el promedio.
+\item En la orientación de referencia, para $v\gtrsim1.7\,\sigma/\tau$ la temperatura efectiva del cúmulo alcanza o supera la de fusión
   de cúmulos LJ, pero su red de enlaces se recupera tras el contacto (sobrevive el 96--99.5\%);
   la fracción del sustrato sube a 0.16--0.22.
 \item La partición depende del tamaño del cúmulo: $N=13$ casi no se calienta y cede la mayor

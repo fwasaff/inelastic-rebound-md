@@ -430,7 +430,7 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
 - **Estado:** registrada. Se ajustan el borrador v4 (§III.A régimen III, §III.E, discusión,
   conclusiones) y CLAUDE.md.
 
-## D-016 — 2026-12-14 — Conjunto de orientaciones de la bola, losa 24×24×14 (MD nueva, en curso)
+## D-016 — 2026-12-14 — Conjunto de orientaciones de la bola, losa 24×24×14 (MD nueva, terminada 2026-12-15)
 
 - **Declaración previa:** `docs/protocolo/2026-12-14_orientaciones_S24_declaracion_previa.md`
   (sha256 `d359faad294a4136…`, escrita ~17:22 antes de lanzar). La línea «Autorización:
@@ -438,4 +438,38 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   orientaciones y haz el commit»).
 - **Corridas:** 20 orientaciones (`lammps/clusters/orientaciones_D016.txt`) × 6 alturas, N = 79,
   `scripts/run_orientaciones_S24.sh --go --jobs 6`, lanzado 17:25. Fin estimado ~08:30–09:30.
-- **Estado:** en curso; el análisis se escribe según la declaración cuando terminen.
+- **Estado:** 120/120 terminadas 2026-12-15 07:54. Hash de la declaración verificado sin cambios
+  antes de analizar. Análisis: `scripts/analizar_orientaciones_S24.py` →
+  `resultados/superficie/orientaciones_S24.log`.
+- **C8/C9:** PASAN; ninguna exclusión, máx |cierre| = 3.2×10⁻⁴ E₀; las 120 tienen primer apogeo.
+  Comprobación de la rotación: Z(0), V_B(0) y v idénticos a la canónica en todas.
+- **Medias ± sd (n = 20):**
+  | v | e₁ | α_CM | α_TB | α_ΔVB | α_surf | f_ball |
+  |---|----|------|------|-------|--------|--------|
+  | 0.67 | 0.70±0.11 | 0.51±0.15 | 0.22±0.11 | 0.13±0.16 | 0.14±0.07 | 0.66±0.25 |
+  | 0.92 | 0.61±0.16 | 0.40±0.19 | 0.19±0.09 | 0.23±0.20 | 0.18±0.09 | 0.64±0.27 |
+  | 1.16 | 0.55±0.13 | 0.32±0.14 | 0.20±0.09 | 0.27±0.16 | 0.21±0.10 | 0.64±0.24 |
+  | 1.43 | 0.48±0.11 | 0.25±0.11 | 0.21±0.09 | 0.29±0.13 | 0.25±0.11 | 0.64±0.20 |
+  | 1.71 | 0.43±0.07 | 0.19±0.06 | 0.20±0.06 | 0.31±0.10 | 0.30±0.10 | 0.63±0.16 |
+  | 2.01 | 0.40±0.04 | 0.16±0.04 | 0.19±0.04 | 0.31±0.09 | 0.34±0.10 | 0.59±0.13 |
+- **Q1:** la sd por orientación supera a D-012 en todas las alturas y canales: α_CM 0.04–0.19,
+  α_TB 0.04–0.11, α_ΔVB 0.09–0.20, α_surf 0.07–0.10 (D-012: ±0.03 y ±0.004). La incertidumbre de
+  «una trayectoria» de D-012 (dt y ruido térmico) era muy optimista: la orientación domina.
+- **P6:** «MESETA». Principal (4 alturas 18.64–58.6): b = +0.014 ± 0.028, ⟨α_TB⟩ = 0.199
+  (0.191–0.206). Secundario (3 alturas): b = +0.032 ± 0.056, también «MESETA».
+- **P7:** la orientación canónica es atípica en α_CM: |z| > 2 en 3 de 30 (α_CM en v = 0.67,
+  1.71 y 2.01: z = +2.1, +2.6, +4.2); α_surf canónico bajo en todas (z −0.5 a −1.3).
+- **P8:** ⟨N_c^ef⟩ ± SEM = 98 ± 49, 109 ± 50, 86 ± 33, 64 ± 17, 57 ± 10, 61 ± 7; régimen II
+  (80 corridas) 79 ± 16 (sd 139), frente a 24.9 ± 1.7 de la canónica (D-015). La distribución es
+  muy asimétrica (N_c^ef diverge cuando f_ball → 1). No cambia el veredicto de P4, que usa solo
+  orientaciones canónicas para los cuatro N.
+- **Exploratorio (no declarado):** la orientación fija la partición a todas las velocidades
+  (Spearman de α_surf entre alturas 0.96–1.00); r(α_TB, α_surf) = −0.70 a −0.95 por altura. El
+  número de átomos de la bola a menos de 1σ de su punto más bajo predice ⟨α_surf⟩ por
+  orientación (ρ = 0.85; 0.83 con 0.6σ): cara de contacto plana → más energía a la losa y
+  rebote más elástico; vértice → más calentamiento interno.
+- **Consecuencias:** (1) el régimen I «casi elástico» (v ≲ 0.7) es propio de la orientación
+  canónica: promediado, α_TB ≈ 0.2 ya en v = 0.67; (2) la meseta α_TB ≈ 0.20 se confirma en
+  promedio; (3) f_ball medio ≈ 0.6–0.66, no 0.75; α_surf medio 0.14–0.34; (4) todo lo demás con
+  N = 79 (contacto D-014, Hunter D-013/14, losas D-012/13, sweep N y estructura D-015) es de la
+  orientación canónica, que deposita menos energía en la losa que la típica.
