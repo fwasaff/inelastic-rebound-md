@@ -634,3 +634,22 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   pasar de 0.10 a 0.5 tomaría ≳ 700 τ.
 - **Estado:** K2 terminado (NO CONCLUYENTE según la regla). Pendiente: llevarlo al borrador de
   superficie (E3–E4) y a la pregunta activa.
+
+## D-020 — 2026-12-16 — F1: paquete de onda superficial de amplitud controlada (línea B, MD nueva)
+
+- **Autorización (D-004):** Felipe, 2026-12-16: «quiero que dejes esto corriendo toda la noche»,
+  sobre el plan `docs/protocolo/2026-12-16_plan_lineaB_MD_nueva.md`. Se corre la ruta corta del
+  plan (F0 + F1); F2 y F3 no.
+- **Declaración previa:** `docs/protocolo/2026-12-16_F1_paquete_onda_declaracion_previa.md`
+  (sha256 `8291c4cddfd298ec…`), escrita antes de correr ninguna dinámica del paquete.
+- **F0.1 (sin MD):** amplitud de la cresta de Rayleigh a r = 15 σ en los dumps viejos
+  (`resultados/superficie/amplitud_onda_lineaB.log`): ε = A/c_R = 0.003–0.012 en [100] y
+  0.003–0.027 en [110] (h10 → h140).
+- **Sistema:** losa periódica de 24 × 24 × 40 celdas (92 160 átomos; 5 capas fijas), sin bola.
+  El estado inicial es el modo de Rayleigh de la base de K2: [100] con |k| = 0.338 (c = 5.19) y
+  [110] con |k| = 0.478 (c = 5.81). ε ∈ {0.0004, 0.004, 0.012, 0.027, 0.060}, 500 τ, más el
+  control con N = 36.
+- **Prueba de humo** (4 τ, T_seed = 0, ε = 0.004 en [110]; antes de la declaración del hash,
+  sin mirar nada más que el cierre): f0 = 0.998, E_proj/E_true = 0.996.
+- **Cambio menor antes del hash:** thermo con formato %.15g para resolver E_true con ε = 0.0004.
+- **Corridas:** `scripts/run_paquete_F1.sh todo` → `data/outputs/activo/paquete_F1/`.
