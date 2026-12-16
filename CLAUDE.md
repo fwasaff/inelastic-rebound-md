@@ -36,9 +36,11 @@ P6 «MESETA», D-016), ya desde v = 0.67 (N=79, losa 24×24×14).
 bola cambia la partición tanto como v (sd 0.04–0.20 por canal, no ±0.03). La orientación
 canónica (redes alineadas, S24_h*) es atípica: la más elástica, α_surf bajo la media. Medias:
 α_surf 0.14→0.34, α_CM 0.51→0.16, f_ball 0.59–0.66, N_c^ef ≈ 79 ± 16 (no 25). r(α_TB, α_surf)
-≈ −0.9; la orientación conserva su rango en todas las v; exploratorio: cara de contacto plana
-(átomos a < 1σ del punto más bajo, ρ = 0.85) → más α_surf. El régimen I «casi elástico» es solo
-de la canónica. Contacto, Hunter, losas, sweep N y estructura son SOLO de la canónica.
+≈ −0.9; la orientación conserva su rango en todas las v. **Cara plana CONFIRMADA (D-017, prueba
+declarada en 20 orientaciones nuevas):** n_c = átomos a < 1σ del punto más bajo, ρ(n_c, α_surf) =
+0.83, p < 1e-4 → más α_surf, menos α_TB. El régimen I «casi elástico» es solo de la canónica.
+Losas y estructura son SOLO de la canónica; contacto y Hunter tienen además O11, O20, O09; sweep
+N tiene además O01–O10 (D-017, `resultados/superficie/D017.log`).
 El canal potencial α_VB ≈ α_TB (virial de sólido casi armónico; el exceso
 α_VB − α_TB crece con v y es la parte genuinamente anarmónica).
 
@@ -54,7 +56,10 @@ con N_c^ef ≈ 25 ± 8 «constante» ajustado con la losa 8×8×6. **Con la losa
 24.9 ± 1.7 (79), 23.1 ± 3.6 (87); β = −1.42 ± 0.32 con los 4 N («decrece»), −0.95 ± 0.62
 sin N=13 («no determinado»). N=13 casi no se calienta (α_TB ≤ 0.06, f_ball ≤ 0.39: cúmulo
 casi rígido). Meseta de α_TB solo para N=79 (0.22) y N=87 (0.25). La consecuencia
-«f_ball → 1 para N grande» queda sin respaldo.
+«f_ball → 1 para N grande» queda sin respaldo. **Con 10 orientaciones (D-017):** N_c^ef = 30 ± 3
+(N=13), 85 ± 13 (55), 62 ± 18 (79), 32 ± 4 (87): NO monótono; β(4 N) = +0.18 ± 0.08 con χ²/ν =
+16.5 (ninguna ley de potencia), β(sin 13) = −2.0 ± 0.4. El 443 de N=13 era de la canónica. Meseta
+de α_TB también solo en N=79 y 87.
 N_c medido en el dump (losa 8×8×6) da TRES escalas:
 N_c^ef≈25 << N_c^geom≈45-90 << N_c^part≈300-410 (la superficie es un
 reservorio ancho pero casi elástico). El viejo N_c≈290 coincidía por
@@ -64,11 +69,13 @@ v ≳ 1.7. Pero los enlaces se recuperan tras el contacto (S medio 0.995 y 0.96;
 durante el contacto): caliente, no fundida. El «≈30 % de enlaces rotos a v≈2» de B.4 antiguo
 no se reproduce.
 
-**Hunter (D-013, D-014):** con la fuerza de contacto muestreada cada paso, la
+**Hunter (D-013, D-014, D-017):** con la fuerza de contacto muestreada cada paso, la
 radiación de contacto puntual NO predice α_surf: con el espectro completo la
-sobreestima hasta ×10 (v=2); en su banda válida (ω ≤ c_L/a) la subestima ×1.3–2.0.
-El «R ≈ 1» de D-013 era un efecto del muestreo cada 0.1 τ. El contacto no es
-hertziano (F_max ∝ v^1.59).
+sobreestima (×10 a v=2 solo en la canónica; en O11/O20/O09 R_full = 0.46–1.18); en su banda
+válida (ω ≤ c_L/a) la subestima ×1.0–2.0 según la orientación (R_low crece levemente con v en
+las orientaciones típicas: la regla de D-017 da «NO SE REPITE»). El «R ≈ 1» de D-013 era un
+efecto del muestreo cada 0.1 τ. **Contacto:** no hertziano SOLO en la canónica (F_max ∝ v^1.59);
+en O11, O20 hertziano (s = 1.37, 1.23), en O09 s = 1.10.
 
 Manuscrito activo: docs/manuscritos/investigacion/borrador_v4.tex (artículo de
 investigación, español, formato PRE). El v3 de la RBEF queda como versión docente.
@@ -141,8 +148,8 @@ trayectoria por altura; sin dumps). Incertidumbre de una trayectoria: ±0.03 en 
 | 58.6        | 1.711   | 0.593 | 0.352 | 0.231 | 0.255 | 0.163  | 0.486  | 0.75   | 26     |
 | 79.53       | 2.006   | 0.558 | 0.311 | 0.198 | 0.274 | 0.217  | 0.472  | 0.69   | 36     |
 
-Contacto (fuerza fina, D-014, `resultados/superficie/fuerza_fina.log`): F_max = 39.5 →
-207.6 ε/σ, ∝ v^(1.59 ± 0.13); intervalo con Uc > 0: 7.8 → 5.1 τ. Regímenes: casi
+Contacto (fuerza fina, D-014, `resultados/superficie/fuerza_fina.log`; solo canónica, ver D-017):
+F_max = 39.5 → 207.6 ε/σ, ∝ v^(1.59 ± 0.13); intervalo con Uc > 0: 7.8 → 5.1 τ. Regímenes: casi
 elástico (v ≲ 0.7), calentamiento interno en meseta (0.9–1.4), bola caliente (v ≳ 1.7,
 T_eff > 0.30 pero enlaces recuperados; D-015).
 
@@ -175,9 +182,19 @@ y dumps de la bola `D79_h*`).
 ### Corridas pendientes para el borrador v4 (requieren autorización, D-004)
 1. ~~Sweep N ∈ {13, 55, 87} × 6 alturas con losa 24×24×14~~ HECHO (D-015).
 2. ~~Conjunto de orientaciones de la bola (20 × 6 alturas, N=79, 24×24×14)~~ HECHO (D-016).
+2b. ~~Cara plana, fuerza fina en 3 orientaciones, sweep N con 10 orientaciones~~ HECHO (D-017).
 3. Losa mayor que 24×24×14 a v=0.67 (convergencia en tamaño a v baja).
 4. ~~N=79 × 6 alturas con dumps de la bola~~ HECHO (D-015).
 5. Fuerza resuelta por átomo de superficie (hipótesis del contacto extendido, D-014).
+
+### Línea B — onda o calor en la superficie (pedido de Gonzalo; losas profundas 80×80×40)
+Borrador: `docs/manuscritos/superficie/borrador_superficie_v1.tex`. K1 (D-018, k–ω): la
+Rayleigh existe y va a la velocidad de la red (la cresta lenta en [100] es dispersión de red).
+K2 (D-019, energía por modo): NO CONCLUYENTE por la regla; la alta frecuencia la fija el
+contacto (f_hi 0.0001 → 0.10 con v) y no se redistribuye en ~15 τ (h10 deriva igual: suelo
+lineal). Videos: `docs/reuniones/gonzalo/videos_reunion/03_lineaB_onda_calor_2026-12/`.
+Siguiente: decidir con Gonzalo (qué del contacto fija f_hi; bordes absorbentes o T > 0, que
+serían MD nueva; o cerrar la línea).
 
 ### (Histórico) Extender sweep a N más pequeños — N ∈ {1, 2, 7}, losa 8×8×6
 

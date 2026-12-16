@@ -10,6 +10,8 @@
 %   [P3] resultados/superficie/p3_constantes_elasticas.log (constantes elásticas; D-010)
 %   [N]  resultados/superficie/sweepN_S24.log               (sweep N y enlaces, 24x24x14; D-015)
 %   [O]  resultados/superficie/orientaciones_S24.log        (20 orientaciones, 24x24x14; D-016)
+%   [D]  resultados/superficie/D017.log                     (cara plana, fuerza fina y sweep N con
+%        orientaciones, 24x24x14; D-017)
 % Figuras: figuras/fig*.pdf, generadas por scripts/figuras_v4/fig*.py (estilo común en comun.py);
 % la Fig. 1 (esquema) es TikZ en este archivo.
 % Lo marcado con \pend{...} requiere datos que aún no existen con la losa convergida.
@@ -54,20 +56,24 @@ potencial interna del cúmulo y la excitación del sustrato. Promediada sobre 20
 velocidad ($\alpha_{T_B}=0.20$; medias entre 0.19 y 0.22), y cerca de dos tercios de la energía
 disipada queda en el cúmulo, no en el sustrato. La orientación pesa tanto como la velocidad:
 cada fracción varía con una desviación estándar de 0.04 a 0.20 entre orientaciones, y las que
-apoyan una cara plana ceden más energía al sustrato y calientan menos el cúmulo. En la
+apoyan una cara plana ceden más energía al sustrato y calientan menos el cúmulo (prueba
+declarada en 20 orientaciones nuevas: correlación de rangos 0.83). En la
 orientación de referencia, la fracción del sustrato no la predice la teoría de Hunter de radiación por una fuerza
 puntual evaluada con la fuerza de contacto medida en cada paso de integración: con el espectro
 completo la predicción excede la energía medida por un factor que crece con la velocidad, hasta
 diez veces en $v=2$; restringida a su banda de validez ($\omega a/c_L<1$) la subestima por un
-factor 1.3--2.0 sin tendencia resoluble con la velocidad. La fuerza de contacto no es hertziana:
-su máximo crece como $v^{1.59\pm0.13}$, frente a $v^{6/5}$ en Hertz, y a alta velocidad se
-fragmenta en picos de duración menor que $1\,\tau$. El tamaño finito de la losa importa: una losa
+factor 1.3--2.0 sin tendencia resoluble con la velocidad; en tres orientaciones típicas ese
+factor es 1.0--1.5 y crece levemente con la velocidad. En la orientación de referencia la
+fuerza de contacto no es hertziana: su máximo crece como $v^{1.59\pm0.13}$, frente a $v^{6/5}$
+en Hertz, y a alta velocidad se fragmenta en picos de duración menor que $1\,\tau$; en las
+orientaciones típicas el exponente queda entre 1.10 y 1.37, cerca del de Hertz. El tamaño finito de la losa importa: una losa
 de $8\times8\times6$ celdas subestima la fracción del sustrato en 28--47\%, y el déficit
 disminuye con la velocidad, como se espera si la onda reflejada en el fondo de la losa vuelve
 al contacto antes de que termine el impacto. Con cúmulos de 13, 55 y 87 átomos la partición
 cambia: el de 13 átomos casi no se calienta y cede al sustrato la mayor parte de lo disipado, y
 la capacidad efectiva del sustrato que describe el reparto por equipartición no resulta
-independiente del tamaño.
+independiente del tamaño: promediada sobre orientaciones ni siquiera varía de forma monótona
+con él.
 \end{abstract}
 
 \maketitle
@@ -303,10 +309,13 @@ La orientación cambia la partición tanto como la velocidad (Fig.~\ref{fig:part
 velocidad la fracción del sustrato y la cinética interna están anticorrelacionadas entre
 orientaciones (coeficiente de $-0.70$ a $-0.95$), y una orientación conserva su lugar en la
 ordenación de $\alpha_{\rm surf}$ en todas las velocidades (correlación de rangos 0.96--1.00
-entre alturas). Un análisis exploratorio, no fijado de antemano, sugiere la causa: el número de
-átomos del cúmulo a menos de $1\,\sigma$ de su punto más bajo, es decir, lo plana que es la
-cara que toca primero, ordena las orientaciones según $\alpha_{\rm surf}$ (correlación de
-rangos 0.85). Una cara plana empuja muchos átomos del sustrato a la vez, cede más energía a la
+entre alturas). La causa es lo plana que es la cara que toca primero. Lo sugirió un análisis
+exploratorio de estas 20 orientaciones: el número $n_c$ de átomos del cúmulo a menos de
+$1\,\sigma$ de su punto más bajo ordena las orientaciones según $\alpha_{\rm surf}$
+(correlación de rangos 0.85). Lo probamos después con 20 orientaciones nuevas, con $n_c$
+calculado y la regla de decisión fijada antes de correr ($\rho\ge0.5$ y $p<0.01$, en $v=1.43$):
+la correlación de rangos es $0.83$ ($p<10^{-4}$, permutación), y en el sentido esperado con la
+cinética interna ($-0.70$) y con la del centro de masa ($+0.84$)~[D]. Una cara plana empuja muchos átomos del sustrato a la vez, cede más energía a la
 losa y rebota de forma más elástica; un vértice concentra la deformación en el cúmulo. La
 orientación de referencia, con las redes alineadas, es la más elástica: su $\alpha_{\rm CM}$
 está a más de dos desviaciones estándar sobre la media en $v=0.67$, 1.71 y 2.01, y su
@@ -362,7 +371,7 @@ La intuición macroscópica de que la energía perdida ``se va al piso'' falla: 
 $v\geq0.92$ el sustrato se lleva en promedio el 18--34\% de $E_0$, mientras el cúmulo retiene el
 42--52\%~[O].
 
-\subsection{El contacto no es hertziano}
+\subsection{Fuerza de contacto}
 \label{sec:contacto}
 
 Con la fuerza directa cúmulo--losa registrada en cada paso ($0.005\,\tau$)~[F]
@@ -375,6 +384,16 @@ Muestrear la fuerza cada $0.1\,\tau$ subestima el máximo hasta en 16\% y produc
 distintos ($v^{1.39}$ para el máximo); por eso aquí usamos solo la fuerza fina. El contacto
 se comporta como una sucesión de choques entre unas pocas capas atómicas con una repulsión
 empinada, no como la indentación de un continuo elástico.
+
+Ese exponente es de la orientación de referencia. Repetimos la fuerza fina en tres
+orientaciones típicas, elegidas antes de correr como las de $\alpha_{\rm surf}$ mínimo, mediano y
+máximo entre las 20 (O11, O20, O09), con la regla de llamar ``hertziano'' a un exponente
+compatible con $6/5$ dentro de dos errores~[D]. El máximo de la fuerza crece como
+$v^{1.37\pm0.09}$, $v^{1.23\pm0.01}$ y $v^{1.10\pm0.02}$: hertziano en las dos primeras y algo
+por debajo de Hertz en la tercera, la de cara más plana, que es también la de fuerza mayor
+($73$--$243\,\varepsilon/\sigma$). El exponente $1.59$ es propio de las redes alineadas, la
+orientación más elástica; en una orientación típica el máximo de la fuerza escala como en
+Hertz, aunque el contacto siga siendo de unas pocas capas.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{fig4_contacto}
@@ -410,6 +429,18 @@ $\omega a/c_L>1$ para la mayor parte del espectro), de modo que el área de cont
 las componentes rápidas de la fuerza y suprime su radiación.
 \pend{probar la hipótesis del contacto extendido: fuerza resuelta por átomo de la superficie
 y su espectro en número de onda.}
+
+En las tres orientaciones típicas el resultado cualitativo se repite solo en parte~[D]. Con el
+espectro completo $R$ vuelve a caer con la velocidad, pero mucho menos: de $1.17$ a $0.46$
+(O11), de $1.18$ a $1.10$ (O20) y de $1.01$ a $0.63$ (O09). La sobreestimación de hasta diez
+veces es, por tanto, de la orientación de referencia, cuya fuerza tiene más componentes rápidas.
+Restringida a $\omega\le c_L/a$, $R$ va de $1.19$ a $1.51$, de $1.19$ a $1.42$ y de $1.00$ a
+$1.19$, y en las tres crece levemente con la velocidad ($R\propto v^{0.13}$ a $v^{0.19}$, más de
+dos errores), en vez de no tener tendencia. La regla declarada pedía los mismos veredictos que
+en la orientación de referencia, y no se cumple en ninguna de las tres. Lo que sí vale para
+todas es la conclusión de la regla original: la dependencia de $R$ con $v$ depende de la banda
+de frecuencias, y la radiación de baja frecuencia de un contacto puntual explica entre la mitad
+y toda la energía medida en el sustrato.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{fig5_hunter}
@@ -461,26 +492,37 @@ $N_c^{\rm ef}=443\pm297$, $35.5\pm8.6$, $24.9\pm1.7$ y $23.1\pm3.6$ para $N=13$,
 Estos valores son de la orientación de referencia. Para $N=79$, el promedio sobre las 20
 orientaciones en esas cuatro velocidades da $N_c^{\rm ef}=79\pm16$ (desviación estándar 139,
 distribución muy asimétrica porque $N_c^{\rm ef}$ diverge cuando $f_{\rm ball}\to1$)~[O]: el
-valor absoluto depende de la orientación, y la comparación entre tamaños que sigue vale solo
-para la orientación de referencia.
+valor absoluto depende de la orientación.
 Antes de medir fijamos un ajuste ponderado $N_c^{\rm ef}\propto N^{\beta}$ con dos versiones,
 con y sin $N=13$, y la regla de informar ambas si no coinciden. Con los cuatro tamaños
 $\beta=-1.42\pm0.32$ (decrece con $N$); sin $N=13$, $\beta=-0.95\pm0.62$, que no distingue
-entre constante y decreciente. La constancia de $N_c^{\rm ef}$ en $N$ queda, por tanto, sin
-demostrar.
+entre constante y decreciente.
+
+Para saber si esa dependencia es de la orientación de referencia repetimos los cuatro tamaños
+con diez orientaciones en las mismas cuatro velocidades (160 corridas), con $N_c^{\rm ef}$
+calculado del $f_{\rm ball}$ medio y el mismo ajuste declarado~[D]. Resulta
+$N_c^{\rm ef}=30\pm3$, $85\pm13$, $62\pm18$ y $32\pm4$ para $N=13$, 55, 79 y 87 (medias
+directas por corrida: 40, 128, 116 y 34). La dependencia no es monótona: con los cuatro tamaños
+$\beta=+0.18\pm0.08$, pero con $\chi^2/\nu=16.5$ una ley de potencia no describe los datos, y
+sin $N=13$ $\beta=-2.0\pm0.4$. El $N_c^{\rm ef}=443$ de $N=13$ era propio de la orientación de
+referencia. La constancia de $N_c^{\rm ef}$ en $N$ queda descartada como descripción, y no hay
+una ley de escala que la reemplace.
 
 El caso $N=13$ es cualitativamente distinto: el cúmulo casi no se calienta
 ($\alpha_{T_B}\le0.06$ hasta $v=1.7$, $0.11$ en $v=2$) y el sustrato se lleva el 15--43\% de
-$E_0$, la mayor parte de lo disipado ($f_{\rm ball}\le0.39$). Un cúmulo de 13 átomos se comporta
+$E_0$, la mayor parte de lo disipado ($f_{\rm ball}\le0.39$). Con orientaciones pasa lo mismo:
+$\langle\alpha_{T_B}\rangle=0.02$--$0.08$ y $\langle f_{\rm ball}\rangle=0.29$~[D]. Un cúmulo de 13 átomos se comporta
 como un cuerpo casi rígido, y su $N_c^{\rm ef}$ grande no mide una capacidad del sustrato. La meseta
 de $\alpha_{T_B}$ aparece solo para $N=79$ ($0.22$, rango 0.04) y $N=87$ ($0.25$, rango 0.05);
 para $N=55$ $\alpha_{T_B}$ pasa de $0.09$ en $v=0.93$ a $0.21$--$0.28$, y para $N=13$ sigue
-creciendo. Con la losa de $8\times8\times6$ celdas, $\alpha_{\rm surf}$ en el régimen II era
+creciendo. Promediando sobre diez orientaciones la meseta también aparece solo para $N=79$ y
+87 ($0.17$ y $0.25$)~[D]. Con la losa de $8\times8\times6$ celdas, $\alpha_{\rm surf}$ en el régimen II era
 casi la mitad para $N=79$ y 87 (0.08 frente a 0.14), pero casi igual para $N=13$ y 55.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{fig7_tamano}
-\caption{\label{fig:tamano}Dependencia con el tamaño del cúmulo (losa $24\times24\times14$).
+\caption{\label{fig:tamano}Dependencia con el tamaño del cúmulo (losa $24\times24\times14$,
+orientación de referencia).
 (a) Fracción cinética interna; la banda marca las cuatro velocidades usadas en (b).
 (b) Capacidad efectiva del sustrato, media $\pm$ error estándar sobre esas cuatro velocidades,
 con los dos ajustes $N_c^{\rm ef}\propto N^\beta$ declarados antes de medir: con los cuatro
@@ -506,11 +548,12 @@ Ec.~(44) de la Ref.~\cite{Hunter1957}, evaluada con nuestro $v/C_0$ y nuestra ra
 elasticidad, la viscosidad y la tensión superficial del continuo siguen valiendo para cúmulos
 de unos cientos de átomos~\cite{Saitoh2010}, y Valentini y Dumitric\u{a} encontraron contacto
 hertziano bajo 500~m/s en esferas de Si de 5~nm~\cite{Valentini2007}. Nuestros resultados
-matizan esa afirmación para un cúmulo de 79 átomos con sustrato dinámico: ni el
-\emph{contacto} es hertziano ni la \emph{radiación} de energía al sustrato sigue la teoría de
-contacto puntual cuando se usa la historia real de la fuerza. Solo la parte de baja
-frecuencia de la fuerza, donde esa teoría es válida, da el orden de magnitud correcto, y
-queda por debajo de la energía medida por un factor 1.3--2.0. Reducir el canal del sustrato a
+matizan esa afirmación para un cúmulo de 79 átomos con sustrato dinámico. El máximo de la
+fuerza escala como en Hertz en una orientación típica, pero no con las redes alineadas, y la
+\emph{radiación} de energía al sustrato no sigue la teoría de contacto puntual cuando se usa la
+historia real de la fuerza. Solo la parte de baja frecuencia de la fuerza, donde esa teoría es
+válida, da el orden de magnitud correcto, y queda por debajo de la energía medida por un factor
+1.0--2.0 según la orientación. Reducir el canal del sustrato a
 una propiedad del pulso de fuerza exige, por tanto, una teoría que tenga en cuenta la
 extensión espacial del contacto.
 
@@ -524,10 +567,10 @@ excitación del propio sustrato pierde coherencia más rápido a mayor velocidad
 $\tau_{\rm th}$) no forma parte de este artículo.}
 
 \emph{Limitaciones.} Cuatro tamaños de cúmulo, solo dos de ellos ($N=79$, 87) con meseta;
-el contacto, la comparación con Hunter, el estudio de losas, el de tamaño y el de estructura
-usan una sola orientación, la de referencia, que es más elástica y cede menos energía al
-sustrato que la orientación típica; la relación entre la forma de la cara de contacto y la
-partición es exploratoria; interacción cúmulo--sustrato puramente repulsiva (sin adhesión); temperatura
+el contacto y la comparación con Hunter usan cuatro orientaciones y el tamaño diez, pero el
+estudio de losas y el de estructura usan solo la de referencia, que es más elástica y cede menos
+energía al sustrato que la orientación típica; una trayectoria por orientación y velocidad;
+interacción cúmulo--sustrato puramente repulsiva (sin adhesión); temperatura
 inicial nula; un continuo isótropo para un cristal cúbico en la Ec.~(\ref{eq:hunter}).
 
 % =============================================================================
@@ -541,20 +584,22 @@ energía cerrado a $3\times10^{-4}E_0$:
   velocidad ($\alpha_{T_B}\approx0.20$ entre $0.67$ y $2.0\,\sigma/\tau$), la potencial es del
   mismo tamaño, y el cúmulo retiene cerca de dos tercios de la energía disipada.
 \item La orientación del cúmulo cambia la partición tanto como la velocidad: las orientaciones
-  que apoyan una cara plana ceden más energía al sustrato y calientan menos el cúmulo. Con las
+  que apoyan una cara plana ceden más energía al sustrato y calientan menos el cúmulo (prueba
+  declarada en orientaciones nuevas, correlación de rangos 0.83). Con las
   redes alineadas el impacto es casi elástico a $v\lesssim0.7\,\sigma/\tau$ ($e_1=0.91$), pero
   ese régimen desaparece en el promedio.
 \item En la orientación de referencia, para $v\gtrsim1.7\,\sigma/\tau$ la temperatura efectiva del cúmulo alcanza o supera la de fusión
   de cúmulos LJ, pero su red de enlaces se recupera tras el contacto (sobrevive el 96--99.5\%);
   la fracción del sustrato sube a 0.16--0.22.
 \item La partición depende del tamaño del cúmulo: $N=13$ casi no se calienta y cede la mayor
-  parte de lo disipado al sustrato. La capacidad efectiva del sustrato $N_c^{\rm ef}$ no resulta
-  constante en $N$ con los cuatro tamaños, y sin $N=13$ queda indeterminada.
-\item El contacto no es hertziano ($F_{\max}\propto v^{1.59}$; a alta velocidad la fuerza se
-  fragmenta en picos de duración menor que $1\,\tau$). La teoría de Hunter de radiación por
-  una fuerza puntual, evaluada con la fuerza medida en cada paso, no predice la fracción del
-  sustrato: con el espectro completo la sobreestima hasta diez veces, y en su banda de
-  validez la subestima por un factor 1.3--2.0.
+  parte de lo disipado al sustrato. La capacidad efectiva del sustrato $N_c^{\rm ef}$ no es
+  constante en $N$, y promediada sobre orientaciones no sigue una ley de potencia.
+\item Con las redes alineadas el contacto no es hertziano ($F_{\max}\propto v^{1.59}$; a alta
+  velocidad la fuerza se fragmenta en picos de duración menor que $1\,\tau$); en orientaciones
+  típicas el exponente es 1.10--1.37, cerca de Hertz. La teoría de Hunter de radiación por una
+  fuerza puntual, evaluada con la fuerza medida en cada paso, no predice la fracción del
+  sustrato: con el espectro completo la sobreestima, hasta diez veces con las redes alineadas, y
+  en su banda de validez la subestima por un factor 1.0--2.0 según la orientación.
 \item Las losas finitas subestiman la fracción del sustrato a menos que su espesor móvil supere
   aproximadamente $c_L\tau_c/2$.
 \end{enumerate}
