@@ -16,7 +16,7 @@ Uso:
     ~/ovito_env/bin/python scripts/render_video_eta.py \\
         --traj data/outputs/activo/ondas_N79_libre/traj.lammpstrj \\
         --bounce data/outputs/activo/ondas_N79_libre/bounce.dat \\
-        --out docs/reuniones/gonzalo/videos_reunion/eta_superficie.mp4 \\
+        --out docs/reuniones/gonzalo/videos_reunion/02_ondas_superficie_2026-07/eta_superficie.mp4 \\
         --cell 4.0
 """
 

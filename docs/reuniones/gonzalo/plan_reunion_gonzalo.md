@@ -189,7 +189,7 @@ existe y puede ir después a una revista de física computacional — decisión 
 ## 5. Checklist del día anterior
 
 - [ ] Compilar `presentacion_gonzalo.pdf` y probarla en el proyector/notebook.
-- [ ] Probar los 2 videos (`docs/videos_reunion/`) con sonido/reproductor.
+- [ ] Probar los 2 videos (`docs/reuniones/gonzalo/videos_reunion/01_canales_energia_2026-07/`) con sonido/reproductor.
 - [ ] Imprimir `borrador_rbef_v2.pdf` (9 págs) y esta pauta.
 - [ ] `git push` — repo al día por si revisa desde su oficina.
 - [ ] Tener a mano: `tabla_orient.txt`, `fig_conservacion.pdf`,

@@ -1,0 +1,568 @@
+% =============================================================================
+% borrador_superficie_v1.tex — BORRADOR DE TRABAJO de la línea B (no para enviar).
+% «Frente coherente, estela térmica» (hipótesis de Gonzalo): qué llevamos y qué falta.
+% Estado a 2026-12-15. Sustituye a borrador_superficie_v0.tex (2026-10-29, queda como registro).
+% Formato: el mismo del borrador de la línea A (revtex4-2, PRE, dos columnas).
+% Procedencia de los números:
+%   [K1]  resultados/superficie/kw_superficie.log                 (D-018)
+%   [LD]  resultados/superficie/dispersion_red_superficie_001.log (dinámica de red)
+%   [EX]  resultados/superficie/kw_cresta_100_exploratorio.log    (cresta [100], exploratorio)
+%   [K2]  resultados/superficie/energia_modos_k2a.log             (D-019; resultados pendientes)
+%   [P1]  docs/auditoria/2026-10-15_p1_escala_fuente.md, D-003, D-009 (τ_th, τ_c, b')
+%   [P2]  docs/auditoria/2026-10-15_p2_validacion_observables.md, D-008 (qué mide ξ)
+%   [P3]  resultados/superficie/p3_constantes_elasticas.log       (D-010)
+% Figuras: figuras/figB*.pdf, generadas por scripts/figuras_lineaB/figB*.py (estilo de
+% scripts/figuras_v4/comun.py). Las Figs. 1, 2 y 7 son TikZ en este archivo.
+% \pend{...} marca lo que falta.
+% =============================================================================
+\documentclass[pre,twocolumn,superscriptaddress,amsmath,amssymb]{revtex4-2}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta,positioning,calc}
+\graphicspath{{figuras/}}
+\newcommand{\pend}[1]{\textcolor{red!70!black}{[FALTA: #1]}}
+\newcommand{\estado}[1]{\textsc{[#1]}}
+\newcommand{\lammps}{\textsc{lammps}}
+\newcommand{\tth}{\tau_{\rm th}}
+\newcommand{\tc}{\tau_{c}}
+\AtBeginDocument{\def\andname{y}}
+% colores de estado (los mismos de la Fig. 2)
+\definecolor{okverde}{HTML}{009E73}
+\definecolor{okambar}{HTML}{E69F00}
+\definecolor{okazul}{HTML}{0072B2}
+\definecolor{okrojo}{HTML}{D55E00}
+
+\begin{document}
+
+\title{Un impacto, ¿onda o calor? La hipótesis «frente coherente, estela térmica» en la
+superficie tras el impacto de un nanocúmulo: qué está establecido y qué falta}
+
+\author{Felipe Wasaff}
+\affiliation{Instituto de Matemáticas, Pontificia Universidad Católica de Valparaíso, Valparaíso, Chile}
+\affiliation{Dirección de Docencia Experimental, Facultad de Ciencias, Universidad de Chile, Santiago, Chile}
+\author{Gonzalo Gutiérrez}
+\affiliation{Departamento de Física, Facultad de Ciencias, Universidad de Chile, Santiago, Chile}
+
+\date{Borrador de trabajo v1, 15 de diciembre de 2026 (no para enviar)}
+
+\begin{abstract}
+Tras el impacto de un cúmulo Lennard-Jones de 79 átomos sobre la cara (001) de un cristal fcc,
+¿la energía que entra a la superficie viaja como sonido coherente o se convierte en calor? La
+hipótesis de trabajo es que se separa en un frente coherente y una estela que termaliza, y que
+la termalización se acelera con la velocidad de impacto porque la anarmonicidad crece con la
+amplitud. Un primer intento midió un tiempo de decaimiento de correlación que se acorta como
+$\varepsilon^{-0.27}$, pero la duración del contacto se acorta igual ($\varepsilon^{-0.24}$), y
+el observable resultó no medir coherencia, así que esa lectura se retiró. Sobre las mismas
+trayectorias aplicamos ahora técnicas estándar. La dispersión $k$--$\omega$ de la capa superior
+identifica la onda que lleva la energía como Rayleigh: dispersión, polarización elíptica y
+localización en 7 de 7 corridas en [110] y 5 de 7 en [100]. Las dos excepciones se explican por
+la dispersión de la red y los bordes libres de la losa. A $v\gtrsim2\,\sigma/\tau$ el frente de
+energía avanza 6--9\% más rápido que cualquier onda superficial lineal del cristal. La parte
+térmica la decide la energía por modo normal \emph{después} del contacto, cuando la fuente ya
+no actúa: en un cristal armónico es constante, y todo reparto entre frecuencias mide
+anarmonicidad. Ese análisis está declarado, su control con modos sintéticos pasa y se está
+calculando.
+\end{abstract}
+
+\maketitle
+
+% =============================================================================
+\section{La pregunta y su estado}
+% =============================================================================
+
+Cuando un nanocúmulo golpea un cristal, una fracción $\alpha_{\rm surf}\approx0.10$--$0.35$ de
+la energía de impacto queda en el sustrato (línea A). Aquí se pregunta en qué forma: como un
+frente balístico que conserva coherencia mecánica o como calor repartido entre muchos modos.
+
+\paragraph*{H1 (Gonzalo).} La energía entregada a la superficie se separa en un frente
+balístico coherente y una estela que termaliza detrás. La firma que la hace falsable es que
+\emph{la termalización se acelera al aumentar la velocidad de impacto}, porque la anarmonicidad
+crece con la amplitud.
+
+\paragraph*{H0.} En la ventana accesible no hay termalización: todo es transitorio elástico
+lineal más un campo difuso. El tiempo característico no depende de $v$.
+
+\paragraph*{El obstáculo.} La fuente, es decir el contacto, también cambia con $v$: se acorta y
+se endurece. Todo lo que se mida \emph{durante} el contacto, o como consecuencia directa de su
+forma, hereda esa dependencia y puede imitar la firma de H1.
+
+H1 es una cadena de afirmaciones, y cada eslabón necesita su propia prueba. La
+Fig.~\ref{fig:cadena} resume el estado de cada uno; el resto del documento lo justifica.
+
+\begin{figure*}
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  caja/.style={draw=#1, line width=0.9pt, rounded corners=2pt, fill=#1!6, text width=27.5mm,
+               align=left, inner sep=3pt, minimum height=27mm, anchor=north},
+  flecha/.style={-{Latex[length=2mm]}, line width=0.7pt, color=black!65}]
+  \node[caja=okverde] (e1) at (0,0) {%
+    {\color{okverde}\textbf{E1. Hay una onda identificable}}\\[2pt]
+    \textbf{Tenemos:} Rayleigh por $k$--$\omega$ (K1): [110] 7/7, [100] 5/7; las 2 excepciones,
+    red discreta $+$ bordes (exploratorio).\\[2pt]
+    \textbf{Falta:} nada esencial; una losa periódica las cerraría.};
+  \node[caja=okambar] (e2) at (36mm,0) {%
+    {\color{okambar!80!black}\textbf{E2. El frente es balístico y coherente}}\\[2pt]
+    \textbf{Tenemos:} frente lineal en $t$; hasta $v\approx1.7$ coincide con Rayleigh; a
+    $v\gtrsim2$ va 6--9\,\% más rápido.\\[2pt]
+    \textbf{Falta:} ¿no linealidad, velocidad de grupo u ondas rasantes?};
+  \node[caja=okazul] (e3) at (72mm,0) {%
+    {\color{okazul}\textbf{E3. Detrás, la energía se reparte entre modos}}\\[2pt]
+    \textbf{Tenemos:} $\eta$, $\chi$, $\xi$ retirados. K2 (energía por modo tras el contacto)
+    declarado; K2a pasa.\\[2pt]
+    \textbf{Falta:} el resultado de K2.};
+  \node[caja=okrojo] (e4) at (108mm,0) {%
+    {\color{okrojo}\textbf{E4. El reparto se acelera con $v$}}\\[2pt]
+    \textbf{Tenemos:} $b=0.27$, pero la fuente da $b_c=0.24$; residuo $b'$ no determinado.\\[2pt]
+    \textbf{Falta:} pendiente del reparto contra $v$ \emph{sin} la fuente (K2, R2).};
+  \node[caja=okambar] (e5) at (144mm,0) {%
+    {\color{okambar!80!black}\textbf{E5. Referencia lineal}}\\[2pt]
+    \textbf{Tenemos:} constantes elásticas, dinámica de red; Hunter puntual falla.\\[2pt]
+    \textbf{Falta:} respuesta armónica de la losa a la fuerza medida, modo por modo.};
+  \foreach \a in {e1,e2,e3}{
+    \draw[flecha] ($(\a.north east)+(0,-13.5mm)$) -- ++(2.5mm,0);}
+  \draw[flecha, dashed] (e5.south) -- ++(0,-4mm) -| (e3.south);
+  \draw[flecha, dashed] ($(e5.south)+(0,-4mm)$) -| (e4.south);
+  \node[font=\scriptsize, anchor=north west] at ($(e3.south)+(2mm,-4.6mm)$)
+       {la referencia lineal separa lo lineal de lo anarmónico};
+  % leyenda de estados
+  \begin{scope}[shift={(-14mm,-44mm)}, font=\scriptsize]
+    \foreach \c/\t/\x in {okverde/establecido/0, okambar/{número firme o parcial; causa abierta}/28,
+                            okazul/en curso/96, okrojo/no demostrado/124}{
+      \fill[\c] (\x mm,0) rectangle ++(3mm,2mm);
+      \node[anchor=west] at (\x mm+3.5mm,1mm) {\t};}
+  \end{scope}
+\end{tikzpicture}
+\caption{\label{fig:cadena}La hipótesis H1 como cadena de eslabones, con lo que tenemos y lo
+que falta en cada uno. La parte «onda» (E1, E2) está razonablemente establecida, con una
+sorpresa en E2. La parte «calor» (E3, E4) depende de K2, que está en curso. La referencia
+lineal (E5) permitiría separar lo lineal de lo anarmónico también durante el contacto.}
+\end{figure*}
+
+% =============================================================================
+\section{Sistema}
+% =============================================================================
+
+\begin{figure}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\scriptsize]
+  % losa
+  \fill[gray!10] (0,0) rectangle (76,36);
+  \fill[pattern=north east lines,pattern color=gray!70] (0,0) rectangle (76,3.4);
+  \draw[line width=0.5pt] (0,0) rectangle (76,36);
+  \draw (0,3.4) -- (76,3.4);
+  \node[anchor=west,fill=white,inner sep=0.8pt] at (1.2,1.7) {5 capas fijas};
+  % capas superiores
+  \foreach \i in {0,...,37} {\foreach \j in {0,...,2} {
+      \fill[gray!60] ({1+2*\i+mod(\j,2)},{35-1.6*\j}) circle (0.42);}}
+  % frentes de volumen
+  \begin{scope}
+    \clip (0,3.4) rectangle (76,36);
+    \draw[okrojo!80, line width=0.6pt, dash pattern=on 2pt off 1pt] (38,36) circle (28.6);
+    \draw[okazul!80, line width=0.6pt, dash pattern=on 2pt off 1pt] (38,36) circle (21.6);
+  \end{scope}
+  \node[okrojo!90!black, fill=gray!10, inner sep=0.5pt] at (38,10.4) {L ($c_L$)};
+  \node[okazul, fill=gray!10, inner sep=0.5pt] at (38,17.4) {T ($c_T$)};
+  % onda de Rayleigh: oscilación en superficie y zona de localización
+  \foreach \s in {-1,1}{
+    \fill[okverde!25, opacity=0.7] ({38+\s*10},36) -- ({38+\s*22},36) -- ({38+\s*22},30.5) --
+      ({38+\s*10},30.5) -- cycle;
+    \draw[okverde!80!black, line width=0.8pt, domain=0:12, samples=60, smooth]
+      plot ({38+\s*(10+\x)}, {36.6+1.2*sin(\x*60)});
+    \draw[-{Latex[length=1.5mm]}, okverde!80!black, line width=0.6pt] ({38+\s*23},38.8) -- ({38+\s*27},38.8);}
+  \node[okverde!60!black, anchor=south] at (64,39.6) {Rayleigh ($c_R$)};
+  % cúmulo
+  \fill[orange!25] (38,43.2) circle (4.2);
+  \foreach \x/\y in {0/0,1.6/0,-1.6/0,3.2/0,-3.2/0,0/1.6,1.6/1.6,-1.6/1.6,0/-1.6,1.6/-1.6,
+                     -1.6/-1.6,0.8/3.1,-0.8/3.1,0.8/-3.1,-0.8/-3.1}{
+      \fill[orange!80!black] ({38+\x},{43.2+\y}) circle (0.42);}
+  \draw[orange!80!black] (38,43.2) circle (4.2);
+  \draw[-{Latex[length=1.8mm]}, line width=0.8pt] (45,48) -- (45,42) node[midway,right] {$v$};
+  \node[anchor=east] at (33,46) {$N=79$};
+  % bordes libres
+  \node[anchor=east, align=center, font=\tiny] at (-0.5,24) {borde\\libre};
+  \node[anchor=west, align=center, font=\tiny] at (76.5,24) {borde\\libre};
+  % cotas
+  \draw[{Latex[length=1.3mm]}-{Latex[length=1.3mm]}] (0,-2.2) -- (76,-2.2)
+     node[midway,below] {$124\,\sigma$ (80 celdas)};
+  \draw[{Latex[length=1.3mm]}-{Latex[length=1.3mm]}] (76.5,0) -- (76.5,16)
+     node[midway,right,align=left] {$62\,\sigma$};
+\end{tikzpicture}}
+\caption{\label{fig:esquema}Corte de la losa profunda (no a escala; los frentes de volumen
+corresponden a un mismo instante, con $c_T/c_L=0.75$ en [100]). El cúmulo golpea la cara (001)
+de una losa fcc de $80\times80\times40$ celdas ($1\,036\,840$ átomos) con bordes laterales libres
+y las 5 capas inferiores fijas. La energía sale como una onda de Rayleigh, localizada en una
+profundidad del orden de su longitud de onda (sombreado), y como frentes de volumen
+longitudinal (L) y transversal (T).}
+\end{figure}
+
+Dinámica molecular con \lammps{} en unidades LJ ($\sigma$, $\epsilon$, $\tau$, $m$), como en la
+línea A, pero con una losa mucho mayor (Fig.~\ref{fig:esquema}):
+\begin{itemize}
+  \item \textbf{Losa:} fcc (001), $a_0=1.5496\,\sigma$, $80\times80\times40$ celdas
+        ($124\times124\times62\,\sigma$). LJ con $r_c=2.5\,\sigma$ y energía desplazada.
+        Bordes laterales libres (\texttt{boundary s s f}, 81 columnas de átomos) y 5 capas
+        inferiores fijas (región $z\le2$ celdas, $64\,803$ átomos). Se minimiza y queda a
+        $T=0$.
+  \item \textbf{Cúmulo:} $N=79$ en la orientación canónica (redes alineadas), con interacción
+        cúmulo--losa puramente repulsiva.
+  \item \textbf{Dinámica:} NVE con $\Delta t=0.005\,\tau$; la gravedad actúa solo sobre el
+        cúmulo.
+  \item \textbf{Corridas:} siete alturas de caída, $h_0=10$, 17, 28.15, 56.93, 79.03, 109 y
+        $140\,\sigma$, con una trayectoria por altura.
+  \item \textbf{Dump:} toda la losa cada $0.25\,\tau$, 88 cuadros (unos $22\,\tau$) desde poco
+        antes del contacto.
+\end{itemize}
+Las velocidades de impacto son $v=0.55$--$2.66\,\sigma/\tau$, con
+$\max|V_{{\rm cm},z}|$ antes de $U_c>0$. \pend{Unificar la definición de $v$: conviven tres
+que difieren hasta en 8\% en $h_0=10$ y en menos de 1\% desde $v\approx1.1$. Ninguna conclusión
+depende de ello.}
+
+\paragraph*{Velocidades de onda.} El cálculo estático de la red [P3] da $C_{11}=97.72$ y
+$C_{12}=C_{44}=55.63\,\epsilon/\sigma^3$ (se cumple la relación de Cauchy), con $\rho=1.075$ y
+anisotropía 2.64:
+\begin{itemize}
+  \item \textbf{[100]:} $c_L=9.534$, $c_T=7.194$ y $c_R=5.258$.
+  \item \textbf{[110]:} $c_L=11.094$, $c_T=7.194$ (SV) y 4.424 (SH), y $c_R=5.876$. Esta
+        última es la pseudo-onda superficial sagital~\cite{tamura1994,maznev2003}.
+\end{itemize}
+La dinámica de red armónica de la misma losa reproduce exactamente las velocidades de volumen
+[LD]. Su onda de Rayleigh, ajustada en los $k$ de K1, vale 5.105 en [100] y 5.745 en [110]:
+la red discreta baja la velocidad de fase un 2--3\%.
+
+% =============================================================================
+\section{Lo que ya no se sostiene}\label{sec:octubre}
+% =============================================================================
+
+El primer intento midió una longitud de correlación $\xi$ del campo de velocidades en anillos
+que el frente ya atravesó, y su tiempo de decaimiento $\tth$. Con el modelo declarado antes,
+$\tth=A\varepsilon^{-b}$, resultó $b=0.275\pm0.037$ \estado{confirmado como número}. Pero la
+duración del contacto se acorta igual: $b_c=0.24$ con cualquier envolvente (Fig.~\ref{fig:tau}).
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figB2_contacto}
+\caption{\label{fig:tau}La fuente se acorta igual que $\tth$ [P1]. (a)~Fuerza de contacto
+normalizada y reescalada por su duración $\tc$, de $v=0.60$ (claro) a $2.67$ (oscuro): con
+$v\gtrsim1.7$ las curvas colapsan. (b)~$\tth$ con los dos estimadores y $\tc$ frente a
+$\varepsilon\propto v^2$: las tres pendientes son del mismo tamaño. (c)~El cociente $\tth/\tc$
+tiene una pendiente residual $b'$ compatible con cero con la definición principal de $\tc$.
+Velocidades con la definición del v0.}
+\end{figure*}
+
+El residuo $b'$ de $\tth/\tc$ depende de cómo se definan $\tc$, el umbral del frente y el ancho
+del anillo. En una malla de 60 definiciones declarada de antemano va de $-0.05$ a $+0.16$, con
+dos celdas por encima de $3\sigma$, de modo que queda \emph{no determinado}
+(Fig.~\ref{fig:malla}). Además, la validación del observable [P2] mostró que $\xi$ no es una
+longitud de coherencia: confunde escala con fracción coherente, y un pulso sin pérdida de fase
+da un $\tth$ finito. Por eso \textbf{se retiró la lectura de $\tth$ como tiempo de
+termalización}. Antes habían caído otros dos candidatos: $\eta$, que medía polarización, y
+$\chi$, que no converge con el tamaño de celda.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figB3_malla}
+\caption{\label{fig:malla}Exponente residual $b'$ en las 60 celdas de la malla declarada
+(D-009): dos estimadores, tres umbrales $u$, dos anchos de anillo y cinco definiciones de
+$\tc$. Marcadores rellenos: $|z|\ge3$. Ninguna celda se acerca a $b=0.275$; un residuo positivo
+de hasta $\sim0.15$ no se descarta.}
+\end{figure*}
+
+\paragraph*{Lección.} Los estimadores caían porque eran inventados. La literatura define
+«coherente» como el promedio sobre réplicas y cuantifica el reparto con la densidad espectral
+de energía o la energía por modo~\cite{larkin2013,feng2017,latour2017}. Con la losa a $T=0$ no
+hay réplicas, pero sí modos. De ahí los análisis K1 y K2.
+
+% =============================================================================
+\section{E1--E2: qué onda lleva la energía (K1)}
+% =============================================================================
+
+\paragraph*{Método} (declaración previa D-018). Para cada capa se calcula
+$V_\alpha(\mathbf k,t)=\sum_j v_{\alpha,j}(t)\,e^{-i\mathbf k\cdot\mathbf r_j}$ en los cortes
+[100] y [110]. Luego se hace la transformada temporal con ventana de Hann y se obtiene
+$P_z(k,\omega)$. La cresta $\omega_c(k)$ se busca en $k\in[0.15,0.8]\,\sigma^{-1}$ y se ajusta
+$\omega_c=ck$. Una cresta es «Rayleigh» si cumple tres condiciones~\cite{stamper2026}:
+\begin{itemize}
+  \item su velocidad está a menos del 10\% de $c_R$ y más cerca de $c_R$ que de $c_T$;
+  \item su polarización es elíptica: la fase entre $V_\parallel$ y $V_z$ es $90\pm25^\circ$;
+  \item está localizada: a profundidad $\lambda$ queda menos del 30\% de la potencia de la capa
+        superior.
+\end{itemize}
+Antes de mirar los datos pasaron dos controles: una onda plana sintética se recupera al 0.00\%,
+y Parseval da 0.97.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figB4_kw}
+\caption{\label{fig:kw}Densidad espectral $P_z(k,\omega)$ de la capa superior (escala
+logarítmica, normalizada) para la velocidad mínima y la máxima. Líneas: Rayleigh del continuo
+(continua), Rayleigh de la dinámica de red (trazos y puntos), $c_T$ (trazos), $c_L$ (puntos) y,
+en [110], la SH. Círculos: cresta medida, con $k\le0.6$. La cresta sigue la rama de Rayleigh en
+las dos direcciones; en [100] queda por debajo de la recta del continuo
+(Sec.~\ref{sec:lenta}).}
+\end{figure*}
+
+\paragraph*{E1: la onda es Rayleigh} \estado{confirmado}. Resultados por dirección
+(Figs.~\ref{fig:kw} y~\ref{fig:vel}):
+\begin{itemize}
+  \item \textbf{[110]:} 7 de 7 corridas, con $c=5.69$--$5.71=0.97\,c_R$, fase de
+        $88$--$94^\circ$ y una potencia a profundidad $\lambda$ de solo 2\% de la superficial.
+  \item \textbf{[100]:} 5 de 7, con fase de $86$--$105^\circ$ y 3--4\% de la potencia a
+        profundidad $\lambda$. Las corridas h17 y h28.15 quedan «no identificadas» por
+        velocidad: 0.87 y $0.89\,c_R$.
+\end{itemize}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figB5_velocidades}
+\caption{\label{fig:vel}Velocidades. (a)~Cresta de K1 en [100] (círculos llenos) y [110]
+(cuadrados); cresta [100] con la ventana anterior a la llegada del frente al borde (círculos
+vacíos, exploratorio); y frente de energía (triángulos). Líneas: $c_R$ del continuo
+(continuas) y de la red (trazos y puntos). A $v\gtrsim2$ el frente supera a toda cresta.
+(b)~Velocidad de fase de la onda superficial en la dinámica de red armónica: la dispersión
+de la red la baja con $k$. (c)~Barrido angular a $k=0.4$: la onda superficial es más lenta
+justo en [100], así que una fuga angular subiría la cresta, no la bajaría. Cerca de [110] el
+modo más bajo pasa a ser la SH, que una fuerza normal casi no excita~\cite{maznev2003}.}
+\end{figure*}
+
+\paragraph*{Por qué la cresta en [100] va lenta}\label{sec:lenta} \estado{exploratorio}. El
+déficit de 8--9\% respecto del continuo se descompone así:
+\begin{itemize}
+  \item \textbf{$-3$\% por la red discreta} [LD]: la dinámica de red da 5.105
+        (Fig.~\ref{fig:vel}b).
+  \item \textbf{$-4$ a $-6$\% por los bordes laterales libres.} Antes de que el frente los
+        alcance, la cresta [100] da 4.95--5.04 (Fig.~\ref{fig:vel}a, círculos vacíos).
+  \item \textbf{Un resto de 1--3\%,} dentro del sesgo de una ventana corta, que también aparece
+        en [110].
+\end{itemize}
+Las constantes elásticas están bien, la fuga angular sube la cresta en vez de bajarla
+(Fig.~\ref{fig:vel}c), y la ventana posterior al contacto da una cresta aún más baja. Las dos
+corridas «no identificadas» vienen de la contaminación por los bordes. El veredicto declarado no
+cambia \pend{probarlo con una losa periódica (MD)}.
+
+\paragraph*{E2: a $v$ alta el frente va más rápido que toda onda lineal}
+\estado{confirmado como número}. El frente de energía medido por umbral ($u=0.15$) vale
+5.66--6.18. Hasta $v=1.66$ queda dentro del $\pm5$\% de la cresta más rápida (5.70, en [110]).
+A $v=1.97$, 2.34 y 2.66 la supera en $+6.1$, $+6.6$ y $+8.5$\%. Hay tres lecturas, sin
+decidir:
+\begin{itemize}
+  \item \textbf{No linealidad:} la onda superficial intensa se empina y
+        acelera~\cite{shugaev2020}.
+  \item \textbf{Frente de grupo con cúspides:} en un cristal anisótropo, el frente desde una
+        fuente puntual sigue la velocidad de grupo~\cite{maznev2003}.
+  \item \textbf{Ondas de volumen rasantes:} en campo cercano llegan antes que
+        Rayleigh~\cite{bescond1998}. Aquí $r/\lambda\sim3$--6.
+\end{itemize}
+Solo la primera depende de la amplitud, y el exceso crece con $v$. Es el primer indicio de no
+linealidad que no pasa por $\xi$. \pend{Separar las tres: velocidad del frente contra el umbral
+y contra la amplitud, y el frente lineal exacto con la referencia de la Sec.~\ref{sec:falta}.}
+
+\paragraph*{Reparto por rama.} En [110], la fracción de la potencia en el sector de Rayleigh es
+del 65--76\% (Fig.~\ref{fig:ramas}). Con las 7 corridas, esa fracción sube con $v$ en [100] y
+baja en [110]; con la bola sólida (4 corridas, $v\le1.67$) no hay tendencia en ninguna
+dirección. Es inconcluso para H1. Como referencia, Miller y Pursey dan 67\% de Rayleigh para
+una fuerza puntual en un medio isótropo, en campo lejano.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figB6_ramas}
+\caption{\label{fig:ramas}Fracción de la potencia $P_\parallel+P_\perp+P_z$ en
+$k\in[0.15,0.8]$ por sector de $\omega/k$: Rayleigh $[0.9c_R,(c_R+c_T)/2)$, T, L y el resto
+(«otro»). Sombreado: cúmulo caliente ($v>1.67$).}
+\end{figure}
+
+% =============================================================================
+\section{E3--E4: ¿se reparte la energía entre modos? (K2)}
+% =============================================================================
+
+\paragraph*{Idea.} En un cristal armónico, una vez que el contacto termina, la energía de cada
+modo normal es constante. Las reflexiones en bordes o en el fondo y las conversiones de modo no
+la cambian, porque son lineales. Por eso \emph{todo reparto entre frecuencias posterior al
+contacto es anarmonicidad}, y en esa ventana la fuente ya no actúa
+(Fig.~\ref{fig:ventanas}). Esto ataca directamente el obstáculo de la
+Sec.~\ref{sec:octubre}.
+
+\begin{figure}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=3.2mm,y=1mm,font=\scriptsize]
+  \draw[-{Latex[length=1.6mm]}] (-2,0) -- (24,0);
+  \node[anchor=north east] at (24,-3.2) {$t-t_0$ [$\tau$]};
+  \foreach \t in {0,5,10,15,20} {\draw (\t,0) -- (\t,-0.8) node[below] {\t};}
+  \foreach \y/\nom/\cf/\di/\df in {13/{h10}/6.3/0.95/22.7, 5/{h140}/3.3/-1.25/20.5}{
+    \node[anchor=east] at (-2.2,\y) {\nom};
+    \draw[gray!55, line width=3.2pt] (\di,\y) -- (\df,\y);
+    \fill[okrojo!85] (0,{\y-1.7}) rectangle (\cf,{\y+1.7});
+    \fill[okazul!75] ({\cf+1},{\y-1.0}) rectangle (\df,{\y+1.0});
+  }
+  \draw[okverde, dashed, line width=0.6pt] (10.3,-0.5) -- (10.3,19);
+  \node[okverde!70!black, anchor=south, align=center] at (8.6,19) {frente llega\\al borde};
+  \draw[black!55, dotted, line width=0.8pt] (12.0,-0.5) -- (12.0,19);
+  \node[black!60, anchor=south, align=center] at (13.8,19) {eco L\\del fondo};
+  \begin{scope}[shift={(-1,-11)}]
+    \fill[okrojo!85] (0,0) rectangle (0.9,2.6); \node[anchor=west] at (1,1.3) {contacto};
+    \fill[okazul!75] (7,0.3) rectangle (7.9,2.3); \node[anchor=west] at (8,1.3) {ventana de K2};
+    \draw[gray!55, line width=3.2pt] (16.3,1.3) -- (17.2,1.3); \node[anchor=west] at (17.3,1.3) {dump};
+  \end{scope}
+\end{tikzpicture}}
+\caption{\label{fig:ventanas}Ventanas de tiempo para la velocidad mínima (h10, $v=0.55$) y la
+máxima (h140, $v=2.66$), con $t_0$ el inicio del contacto ($U_c>0.01\,\epsilon$). K2 mide desde
+$t_c+1\,\tau$ hasta el fin del dump, unos $15\,\tau$ por corrida, cuando la fuente ya no actúa.
+Hacia $t-t_0\approx10\,\tau$ el frente llega a los bordes libres, y hacia $12\,\tau$ vuelve el
+eco longitudinal del fondo. En un sistema lineal ninguno de los dos cambia la energía de cada
+frecuencia; sí contaminan la cresta de K1 (Sec.~\ref{sec:lenta}).}
+\end{figure}
+
+\paragraph*{Estimador} (declaración previa D-019).
+\begin{itemize}
+  \item \textbf{Proyección:} en cada cuadro, las velocidades de toda la losa se proyectan sobre
+        los modos normales armónicos de la losa (001), calculados con el mismo potencial: 225
+        grados de libertad por $\mathbf k_\parallel$ y 6562 clases de $\mathbf k_\parallel$, unos
+        $3\times10^6$ modos.
+  \item \textbf{Energía por modo:} $K_\lambda=|\dot Q_\lambda|^2$, cuyo promedio temporal es la
+        energía del modo en un sistema armónico~\cite{feng2017,larkin2013}.
+  \item \textbf{Observables:} $f_{hi}(t)$, la fracción de energía en modos por encima de la
+        frecuencia mediana de la red, que vale $1/2$ en equipartición (es decir, como calor a
+        cualquier temperatura); y $f_S(t)$, la fracción en modos superficiales.
+\end{itemize}
+
+\paragraph*{Reglas escritas antes.} Se ajusta la pendiente $s$ de $f_{hi}(t)$ en la ventana,
+con su error por bootstrap de bloques de $2\,\tau$.
+\begin{itemize}
+  \item \textbf{Por corrida:} $s>3\,{\rm se}$ es «reparte». Si $f_{hi}$ no se mueve, se da una
+        cota inferior del tiempo de equipartición.
+  \item \textbf{Veredicto global:} hay tres posibles.
+  \begin{itemize}
+    \item \textbf{«apoya H1»:} $s$ crece con $v$, al menos 3 de las 4 corridas con $v\ge1.6$
+          reparten, y h10, la más lineal, no reparte;
+    \item \textbf{«compatible con H0»:} al menos 6 de 7 corridas conservan la energía por modo;
+    \item \textbf{«no concluyente»:} cualquier otro caso.
+  \end{itemize}
+  \item \textbf{Superficie:} lo mismo para $f_S$, que pone a prueba el mecanismo de
+        Shugaev~\cite{shugaev2020}: la onda superficial intensa emite paquetes de fonones hacia
+        el volumen.
+\end{itemize}
+
+\paragraph*{Estado} \estado{en curso}.
+\begin{itemize}
+  \item \textbf{El control con un modo sintético (K2a) falló primero.} Con la energía completa
+        $\tfrac12|\dot Q|^2+\tfrac12\omega^2|Q|^2$ solo 0.77--0.94 de la energía caía en el modo
+        correcto. La malla periódica sobre una losa con bordes libres crea una «costura» que
+        infla el término potencial.
+  \item \textbf{Se corrigió el estimador antes de mirar datos,} como prevé la declaración. Con
+        la forma cinética, K2a pasa: 0.982--0.988 de la energía en el modo correcto, y la suma
+        varía menos del 1.2\% a lo largo del periodo.
+  \item \textbf{La proyección de h10 está corriendo.} Es la puerta del control de armonicidad.
+        \pend{Proyectar las 7 corridas, controles K2b--K2d, reglas R1--R4 y figura.}
+\end{itemize}
+
+\paragraph*{Lo que K2 no cubre.}
+\begin{itemize}
+  \item «Calor» significa aquí reparto hacia la equipartición, no promedio sobre réplicas.
+  \item Una anarmonicidad débil puede no notarse en unos $15\,\tau$; por eso se da una cota.
+  \item No dice \emph{dónde} está la frontera entre frente y estela.
+\end{itemize}
+
+% =============================================================================
+\section{Qué falta}\label{sec:falta}
+% =============================================================================
+
+\paragraph*{Sin dinámica nueva} (post-proceso de los dumps existentes).
+\begin{enumerate}
+  \item \textbf{Terminar K2.} Decide E3 y E4 dentro de la ventana disponible.
+  \item \textbf{Respuesta armónica a la fuerza medida, modo por modo (E5).} La base de K2 ya
+        contiene los modos de la losa. La energía que un cristal armónico recibiría en cada modo
+        con la fuerza medida es
+        $E^{\rm lin}_\lambda=\tfrac12\bigl|\int\mathbf F(t)\cdot\mathbf e_\lambda
+        e^{i\omega_\lambda t}\,dt\bigr|^2$. Compararla con lo medido en $t_c$ separa lo lineal de
+        lo anarmónico también \emph{durante} el contacto, y da el frente lineal exacto para E2.
+        Requiere la fuerza por átomo de superficie, o una hipótesis sobre cómo se reparte
+        \pend{declarar}.
+  \item \textbf{Frente rápido (E2):} medir su velocidad contra el umbral y contra la amplitud.
+  \item \textbf{Si K2 muestra reparto, localizarlo:} la densidad espectral de energía local o la
+        coherencia resuelta en frecuencia, $l_c(\omega)=1/(2\,{\rm Im}\,k)$~\cite{latour2017}.
+        Es lo que ubicaría la frontera frente/estela.
+  \item \textbf{Flujo de energía por tipo de onda} (P, S, Rayleigh) a través de semiesferas,
+        para compararlo con Miller y Pursey.
+  \item \textbf{Higiene:} unificar la definición de $v$ y corregir el $c_L=8.28$ que aún usan
+        seis scripts (la red da 9.534).
+\end{enumerate}
+
+\paragraph*{Con dinámica nueva} (requiere autorización).
+\begin{enumerate}
+  \item \textbf{Losa periódica} del mismo tamaño: elimina la contaminación de los bordes en K1 y
+        la costura de la base en K2, y alarga la ventana útil.
+  \item \textbf{Réplicas con la losa a $T>0$:} la parte coherente es
+        $\langle\mathbf u\rangle$ sobre réplicas y la incoherente, la fluctuación. Es la
+        definición de la literatura.
+  \item \textbf{Paquete de onda de Rayleigh de amplitud controlada}~\cite{schelling2002}: medir
+        su reparto contra la amplitud. Es la prueba más limpia de la firma de H1, sin ningún
+        contacto.
+  \item \textbf{Una orientación típica del cúmulo en la losa profunda.} Todas las corridas de la
+        línea B usan la orientación canónica, que es la más elástica (línea A, D-016).
+\end{enumerate}
+
+% =============================================================================
+\section{Qué se puede decir hoy}
+% =============================================================================
+
+\paragraph*{Sí:}
+\begin{itemize}
+  \item La energía viaja por la superficie como una onda de Rayleigh, identificada con el
+        criterio estándar (dispersión, polarización y localización).
+  \item A $v\gtrsim2$ el frente va más rápido que cualquier onda superficial lineal del
+        cristal: un posible primer signo de no linealidad.
+  \item Hay en curso una medida directa de si la energía se reparte entre modos después del
+        contacto, que no depende de la duración del contacto.
+\end{itemize}
+
+\paragraph*{Todavía no:}
+\begin{itemize}
+  \item Que la estela termalice.
+  \item Que la termalización se acelere con $v$: el $b=0.27$ de octubre es del tamaño del
+        efecto de la fuente.
+  \item Que $\xi$ mida coherencia.
+\end{itemize}
+
+\appendix
+\section{Declaraciones previas y estado de los resultados}
+
+\begin{table}[h]
+\caption{\label{tab:estado}Estado de los resultados de la línea B. Las declaraciones están en
+\texttt{docs/protocolo/} y las decisiones en \texttt{decisions.md}.}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Resultado & Estado & Registro\\
+\hline
+$b=0.275\pm0.037$ & confirmado (número) & D-003\\
+$b_c=0.24$ (contacto) & confirmado & D-003\\
+$b'$ & no determinado & D-009\\
+$b>0\Rightarrow$ anarmonicidad & no sostenido & D-009\\
+$\xi$ mide coherencia & no demostrado & D-008\\
+Onda de Rayleigh & confirmado & D-018\\
+Cresta [100]: red $+$ bordes & exploratorio & D-018\\
+Frente $>c$ lineal ($v\gtrsim2$) & confirmado (número) & D-018\\
+Reparto entre modos & en curso & D-019\\
+Termalización & no demostrado & ---\\
+$c_L=8.28$ & no verificado & D-010\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{tamura1994} S.~Tamura \emph{et al.}, Phys. Rev. B \textbf{49}, 17378 (1994).
+\bibitem{maznev2003} A.~A. Maznev \emph{et al.}, Eur. Phys. J. B (2003),
+  doi:10.1140/epjb/e2003-00295-y.
+\bibitem{bescond1998} C.~Bescond \emph{et al.}, J. Acoust. Soc. Am. (1998), doi:10.1121/1.421071.
+\bibitem{shugaev2020} M.~V. Shugaev \emph{et al.}, J. Appl. Phys. (2020), doi:10.1063/5.0013302.
+\bibitem{stamper2026} Stamper \emph{et al.}, Appl. Phys. Rev. (2026), doi:10.1063/5.0325718.
+\bibitem{larkin2013} J.~M. Larkin \emph{et al.}, J. Comput. Theor. Nanosci. (2014),
+  doi:10.1166/jctn.2014.3345.
+\bibitem{feng2017} T.~Feng \emph{et al.}, Phys. Rev. B \textbf{95}, 195202 (2017).
+\bibitem{latour2017} B.~Latour \emph{et al.}, Phys. Rev. B \textbf{95}, 214310 (2017).
+\bibitem{schelling2002} P.~K. Schelling \emph{et al.}, Appl. Phys. Lett. (2002),
+  doi:10.1063/1.1465106.
+\end{thebibliography}
+
+\end{document}

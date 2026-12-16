@@ -11,7 +11,7 @@ Uso:
     LD_LIBRARY_PATH=~/ovito_env/lib/python3.12/site-packages/PySide6/Qt/lib:$LD_LIBRARY_PATH \\
     ~/ovito_env/bin/python scripts/render_video_canales.py \\
         --traj data/outputs/activo/viz_N79_h28/traj.lammpstrj \\
-        --out docs/videos_reunion/video_N79_v116_solido.mp4 \\
+        --out docs/reuniones/gonzalo/videos_reunion/01_canales_energia_2026-07/video_N79_v1.16_solido_canales.mp4 \\
         --t0 30 --t1 95 --kemax 0.5 --pemax 0.5
 """
 

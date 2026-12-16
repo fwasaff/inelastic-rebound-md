@@ -24,7 +24,7 @@ Uso:
         --traj data/outputs/activo/viz_N79_h28/traj.lammpstrj \\
         --bounce data/outputs/activo/viz_N79_h28/bounce.dat \\
         --channel TB --N 79 \\
-        --out docs/reuniones/gonzalo/videos_reunion/canal_TB.mp4 \\
+        --out docs/reuniones/gonzalo/videos_reunion/01_canales_energia_2026-07/canal_alpha_TB.mp4 \\
         --t0 30 --t1 95 --vmax 0.9
 """
 

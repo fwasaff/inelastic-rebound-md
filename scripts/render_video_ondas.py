@@ -13,7 +13,7 @@ Uso:
     ~/ovito_env/bin/python scripts/render_video_ondas.py \\
         --traj data/outputs/activo/ondas_N79_grande/traj.lammpstrj \\
         --bounce data/outputs/activo/ondas_N79_grande/bounce.dat \\
-        --out docs/reuniones/gonzalo/videos_reunion/ondas_superficie_grande.mp4 \\
+        --out docs/reuniones/gonzalo/videos_reunion/02_ondas_superficie_2026-07/ondas_superficie_grande.mp4 \\
         --vmax 0.003
 """
 
