@@ -1,0 +1,45 @@
+K2 (D-019) — energía por modo. Declaración: docs/protocolo/2026-12-15_K2_energia_por_modo_declaracion_previa.md
+Base: 75 capas móviles (5 fijas; la declaración decía 2, ver docstring), 225 g.d.l. por k∥, M = 162, Δk = 0.0501
+ω_h (mediana de la base) = 17.454 τ⁻¹; ω_max = 26.902; autovalores negativos = 0; fracción de modos superficiales = 0.0072
+
+Controles
+  h10: t_c = 28.6, ventana 29.75–45.00 (62 cuadros); 1 − E_harm/E_true = -0.0016; K2c E_harm(0)/max E_true = 0.0005; K2d variación de E_true = 0.00 %; fracción en bordes: inicio -0.030, fin 0.475
+  h17: t_c = 38.3, ventana 39.50–54.00 (59 cuadros); 1 − E_harm/E_true = -0.0007; K2c E_harm(0)/max E_true = 0.0000; K2d variación de E_true = 0.00 %; fracción en bordes: inicio -0.012, fin 0.446
+  h28.15: t_c = 49.3, ventana 50.50–65.00 (59 cuadros); 1 − E_harm/E_true = -0.0006; K2c E_harm(0)/max E_true = 0.0000; K2d variación de E_true = 0.01 %; fracción en bordes: inicio -0.008, fin 0.428
+  h56.93: t_c = 68.6, ventana 69.75–85.00 (62 cuadros); 1 − E_harm/E_true = +0.0000; K2c E_harm(0)/max E_true = 0.0000; K2d variación de E_true = 0.00 %; fracción en bordes: inicio -0.000, fin 0.437
+  h79.03: t_c = 80.3, ventana 81.50–97.00 (63 cuadros); 1 − E_harm/E_true = -0.0000; K2c E_harm(0)/max E_true = 0.0000; K2d variación de E_true = 0.00 %; fracción en bordes: inicio 0.000, fin 0.418
+  h109: t_c = 93.6, ventana 94.75–111.00 (66 cuadros); 1 − E_harm/E_true = -0.0001; K2c E_harm(0)/max E_true = 0.0000; K2d variación de E_true = 0.00 %; fracción en bordes: inicio 0.000, fin 0.409
+  h140: t_c = 105.8, ventana 107.00–123.00 (65 cuadros); 1 − E_harm/E_true = +0.0001; K2c E_harm(0)/max E_true = 0.0000; K2d variación de E_true = 0.00 %; fracción en bordes: inicio 0.000, fin 0.402
+  K2b (h10, |1 − E_harm/E_true| < 5 %): PASA
+  K2c (< 1 %): 7/7 pasan
+  K2d (< 1 %): 7/7 pasan
+
+R1 y R3 (pendientes en la ventana, se por bootstrap de bloques de 2 τ)
+  h10 v=0.554 f_hi: 0.0001 → 0.0094, s = +8.11e-04 ± 1.6e-04 τ⁻¹ → HACIA ARRIBA
+  h10 v=0.554 f_S: 0.5424 → 0.2877, s = -2.18e-02 ± 3.7e-03 τ⁻¹ → HACIA ABAJO
+  h17 v=0.819 f_hi: 0.0022 → 0.0112, s = +8.05e-04 ± 1.8e-04 τ⁻¹ → HACIA ARRIBA
+  h17 v=0.819 f_S: 0.5191 → 0.2940, s = -2.16e-02 ± 4.6e-03 τ⁻¹ → HACIA ABAJO
+  h28.15 v=1.118 f_hi: 0.0191 → 0.0271, s = +7.30e-04 ± 1.9e-04 τ⁻¹ → HACIA ARRIBA
+  h28.15 v=1.118 f_S: 0.4473 → 0.2544, s = -1.99e-02 ± 4.7e-03 τ⁻¹ → HACIA ABAJO
+  h56.93 v=1.656 f_hi: 0.0618 → 0.0692, s = +6.93e-04 ± 1.2e-04 τ⁻¹ → HACIA ARRIBA
+  h56.93 v=1.656 f_S: 0.3942 → 0.2078, s = -1.75e-02 ± 3.3e-03 τ⁻¹ → HACIA ABAJO
+  h79.03 v=1.973 f_hi: 0.0861 → 0.0928, s = +6.23e-04 ± 1.2e-04 τ⁻¹ → HACIA ARRIBA
+  h79.03 v=1.973 f_S: 0.3278 → 0.1747, s = -1.42e-02 ± 2.5e-03 τ⁻¹ → HACIA ABAJO
+  h109 v=2.335 f_hi: 0.1006 → 0.1075, s = +5.83e-04 ± 1.2e-04 τ⁻¹ → HACIA ARRIBA
+  h109 v=2.335 f_S: 0.2848 → 0.1553, s = -1.15e-02 ± 2.0e-03 τ⁻¹ → HACIA ABAJO
+  h140 v=2.657 f_hi: 0.0968 → 0.1068, s = +5.67e-04 ± 9.6e-05 τ⁻¹ → HACIA ARRIBA
+  h140 v=2.657 f_S: 0.2536 → 0.1346, s = -1.06e-02 ± 1.7e-03 τ⁻¹ → HACIA ABAJO
+
+R2 (f_hi): s = a + b·v, b = -1.26e-04 ± 9.0e-06 → BAJA CON v; con v ≤ 1.67 (n=4): b = -1.16e-04 ± 2.5e-05 → BAJA CON v
+R3 (f_S): s = a + b·v, b = +5.86e-03 ± 4.3e-04 → SUBE CON v; con v ≤ 1.67 (n=4): b = +4.15e-03 ± 5.8e-04 → SUBE CON v
+
+VEREDICTO GLOBAL: NO CONCLUYENTE (R2 = BAJA CON v; h10 HACIA ARRIBA (suelo lineal); 0/7 CONSERVADO)
+
+R4 (en t_c + 1 τ): v, f_hi, f_S, T(ω) bajo/alto (energía media por modo en ω < ω_h y ω > ω_h)
+  h10 v=0.554: f_hi = 0.0001, f_S = 0.5424 (Miller–Pursey isótropo: 0.67)
+  h17 v=0.819: f_hi = 0.0022, f_S = 0.5191 (Miller–Pursey isótropo: 0.67)
+  h28.15 v=1.118: f_hi = 0.0191, f_S = 0.4473 (Miller–Pursey isótropo: 0.67)
+  h56.93 v=1.656: f_hi = 0.0618, f_S = 0.3942 (Miller–Pursey isótropo: 0.67)
+  h79.03 v=1.973: f_hi = 0.0861, f_S = 0.3278 (Miller–Pursey isótropo: 0.67)
+  h109 v=2.335: f_hi = 0.1006, f_S = 0.2848 (Miller–Pursey isótropo: 0.67)
+  h140 v=2.657: f_hi = 0.0968, f_S = 0.2536 (Miller–Pursey isótropo: 0.67)

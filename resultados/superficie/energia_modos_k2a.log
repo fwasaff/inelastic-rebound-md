@@ -1,0 +1,5 @@
+K2a: malla de 6562 clases k (peso total 13122 = M²/2); geometría ideal 972038 átomos móviles en 75 capas
+  superficial [100]: λ₀=0 ω₀=2.071 |k₀|=0.400  [K = |Q̇|²] fracción en λ₀±vecinos (mín. en 8 fases) = 0.9855; variación de Σ K en el periodo = 0.47 % → PASA  | diagnóstico [E con ω²|Q|²]: fracción 0.7742, variación 2.46 %, E/(2⟨KE⟩) = 1.2606
+  volumen [100]: λ₀=33 ω₀=5.256 |k₀|=0.400  [K = |Q̇|²] fracción en λ₀±vecinos (mín. en 8 fases) = 0.9822; variación de Σ K en el periodo = 1.19 % → PASA  | diagnóstico [E con ω²|Q|²]: fracción 0.9223, variación 3.30 %, E/(2⟨KE⟩) = 1.0541
+  volumen [110]: λ₀=33 ω₀=5.403 |k₀|=0.425  [K = |Q̇|²] fracción en λ₀±vecinos (mín. en 8 fases) = 0.9878; variación de Σ K en el periodo = 0.01 % → PASA  | diagnóstico [E con ω²|Q|²]: fracción 0.9387, variación 0.06 %, E/(2⟨KE⟩) = 1.0520
+K2a: PASA

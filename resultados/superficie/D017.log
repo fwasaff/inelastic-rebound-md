@@ -1,0 +1,104 @@
+D-017 — análisis declarado (declaración sha256 bb6d3f417ee00c83…)
+
+=== Bloque A — P9: cara plana (N = 79, h0 = 41.47) ===
+n_c recalculado = valores fijados en la declaración: SÍ
+C8/C9: válidas 20 de 20; excluidas 0; max |cierre| = 2.5e-04
+  k nc1.0 nc0.6  a_surf   a_TB   a_CM
+  1    14     6   0.261  0.222  0.258
+  2    11     6   0.220  0.279  0.241
+  3     9     5   0.143  0.363  0.133
+  4    14     7   0.290  0.136  0.332
+  5    16     8   0.340  0.168  0.346
+  6    17     9   0.330  0.175  0.330
+  7    10     4   0.131  0.327  0.107
+  8     9     5   0.162  0.284  0.159
+  9    12     6   0.296  0.142  0.300
+ 10     9     5   0.161  0.267  0.139
+ 11    15     8   0.339  0.150  0.328
+ 12    16     8   0.322  0.159  0.337
+ 13    11     7   0.179  0.251  0.196
+ 14     9     4   0.175  0.239  0.164
+ 15     9     4   0.173  0.238  0.163
+ 16    10     7   0.152  0.244  0.143
+ 17     9     5   0.146  0.297  0.123
+ 18    15     7   0.294  0.147  0.362
+ 19    10     4   0.136  0.288  0.130
+ 20    10     5   0.213  0.269  0.226
+P9: ρ(n_c(1.0σ), α_surf) = +0.834, p = 1.00e-05 (n = 20) -> «CONFIRMADA»
+Secundarios:
+   ρ(n_c(0.6σ), α_surf) = +0.795, p = 7.00e-05
+   ρ(n_c(1.0σ), α_TB)   = -0.704 (esperado < 0)
+   ρ(n_c(1.0σ), α_CM)   = +0.840 (esperado > 0)
+   juntas con D-016 (h0 = 41.47, n = 40): ρ = +0.838, p = 1.00e-05; solo D-016 (n = 20): ρ = +0.861
+
+=== Bloque B — P10 contacto y P11 Hunter (O11, O20, O09) ===
+
+-- O11 --
+[C5'] α_surf vs O11 de D-016: max |Δ| = 0.0008 (< 0.005): PASA
+[C4] 1 vs 2 pasos: max = 3.10e-06 (< 2e-2): PASA
+[C2'] FFT vs Parseval: max = 4.07e-03 (< 1e-2): PASA
+[C10] contacto dentro de la ventana: 6 de 6
+    h0      v  a_surf  a_D016 R_full  R_low  F_max
+ 11.03  0.668   0.065   0.065   1.17   1.19   37.8
+ 18.64  0.919   0.074   0.074   1.11   1.39   48.6
+ 28.15  1.154   0.090   0.089   0.94   1.45   67.9
+ 41.47  1.425   0.119   0.119   0.77   1.51   90.8
+  58.6  1.712   0.163   0.163   0.57   1.51  126.0
+ 79.53  2.006   0.202   0.202   0.46   1.46  164.4
+P10: F_max ∝ v^s, s = 1.365 ± 0.093 (n = 6) -> «HERTZIANO» (canónica: 1.59 ± 0.13)
+P11: R_full s = -0.866 ± 0.138 -> DEFICIT QUE CRECE CON v; rango 0.46–1.17
+P11: R_low  s = +0.185 ± 0.056 -> EXCESO QUE CRECE CON v; rango 1.19–1.51
+     => DEPENDE DE LA BANDA DE FRECUENCIAS (no se elige)
+
+-- O20 --
+[C5'] α_surf vs O20 de D-016: max |Δ| = 0.0015 (< 0.005): PASA
+[C4] 1 vs 2 pasos: max = 2.69e-06 (< 2e-2): PASA
+[C2'] FFT vs Parseval: max = 1.02e-03 (< 1e-2): PASA
+[C10] contacto dentro de la ventana: 6 de 6
+    h0      v  a_surf  a_D016 R_full  R_low  F_max
+ 11.03  0.670   0.132   0.132   1.18   1.19   51.7
+ 18.64  0.919   0.169   0.169   1.17   1.19   76.6
+ 28.15  1.163   0.204   0.206   1.17   1.22  100.4
+ 41.47  1.428   0.263   0.264   1.12   1.31  128.1
+  58.6  1.710   0.323   0.322   1.14   1.41  162.6
+ 79.53  2.003   0.378   0.377   1.10   1.42  200.0
+P10: F_max ∝ v^s, s = 1.226 ± 0.014 (n = 6) -> «HERTZIANO» (canónica: 1.59 ± 0.13)
+P11: R_full s = -0.062 ± 0.016 -> DEFICIT QUE CRECE CON v; rango 1.10–1.18
+P11: R_low  s = +0.190 ± 0.036 -> EXCESO QUE CRECE CON v; rango 1.19–1.42
+     => DEPENDE DE LA BANDA DE FRECUENCIAS (no se elige)
+
+-- O09 --
+[C5'] α_surf vs O09 de D-016: max |Δ| = 0.0014 (< 0.005): PASA
+[C4] 1 vs 2 pasos: max = 9.55e-07 (< 2e-2): PASA
+[C2'] FFT vs Parseval: max = 7.69e-04 (< 1e-2): PASA
+[C10] contacto dentro de la ventana: 6 de 6
+    h0      v  a_surf  a_D016 R_full  R_low  F_max
+ 11.03  0.671   0.290   0.290   1.01   1.03   72.8
+ 18.64  0.923   0.366   0.366   0.95   1.00  106.8
+ 28.15  1.160   0.411   0.412   0.90   1.01  138.5
+ 41.47  1.432   0.430   0.432   0.82   1.04  172.7
+  58.6  1.712   0.444   0.445   0.72   1.11  207.4
+ 79.53  2.004   0.457   0.456   0.63   1.19  243.0
+P10: F_max ∝ v^s, s = 1.099 ± 0.021 (n = 6) -> «NO DETERMINADO» (canónica: 1.59 ± 0.13)
+P11: R_full s = -0.418 ± 0.064 -> DEFICIT QUE CRECE CON v; rango 0.63–1.01
+P11: R_low  s = +0.133 ± 0.050 -> EXCESO QUE CRECE CON v; rango 1.00–1.19
+     => DEPENDE DE LA BANDA DE FRECUENCIAS (no se elige)
+
+P11 global: NO SE REPITE (igual a D-014 en 0 de 3 orientaciones; D-014: R_full déficit, R_low lineal)
+
+=== Bloque C — P12: N_c^ef(N) con orientaciones O01–O10 ===
+C8/C9: excluidas 0; orientaciones completas en los 4 N y 4 alturas: 10 de 10
+  N     <f>    SEM    Nc_ef      ±   <Nc> directa              <α_TB> por altura
+ 13   0.285  0.022     30.1    3.3    39.5±  5.4 0.021  0.033  0.052  0.080
+ 55   0.390  0.035     84.5   12.5   128.1± 19.7 0.060  0.067  0.121  0.160
+ 79   0.556  0.072     62.3   18.1   115.5± 29.1 0.164  0.172  0.185  0.176
+ 87   0.727  0.023     32.4    3.7    33.9±  2.2 0.261  0.252  0.249  0.238
+P12 4 N (principal): β = +0.176 ± 0.079 (χ²/ν = 16.50) -> «CRECE»  [D-015 canónica: −1.42 ± 0.32 / −0.95 ± 0.62]
+P12 sin N = 13: β = -2.034 ± 0.406 (χ²/ν = 2.20) -> «DECRECE»  [D-015 canónica: −1.42 ± 0.32 / −0.95 ± 0.62]
+     las dos versiones difieren: se informan ambas (como D-015)
+
+Secundario: meseta de α_TB por N (regla P6 de D-016: |b|·0.79 < 0.03 y |b| < 2·se)
+   N = 13: b = +0.0744 ± 0.0070; <α_TB> = 0.046 -> «CRECE»
+   N = 55: b = +0.1362 ± 0.0254; <α_TB> = 0.102 -> «CRECE»
+   N = 79: b = +0.0126 ± 0.0431; <α_TB> = 0.174 -> «MESETA»
+   N = 87: b = -0.0268 ± 0.0242; <α_TB> = 0.250 -> «MESETA»

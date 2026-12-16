@@ -23,7 +23,7 @@ hay unas 100 referencias `scripts/<nombre>` en `.sh` y docstrings. Clasificació
 ## Análisis — línea B (superficie, τ_th)
 | Grupo | Scripts |
 |---|---|
-| Observables | `medir_coherencia_frente_estela.py`, `medir_eco_fondo.py`, `medir_frente_onda.py`, `medir_polarizacion_frente.py`, `medir_pulso_contacto.py`, `medir_reflexion_borde.py`, `medir_coherencia_radial.py`, `medir_longitud_correlacion.py`, `hunter_lineal.py` (D-013), `analizar_fuerza_fina.py` (D-014), `tabla_articulo_S24.py` (números del borrador v4), `analizar_sweepN_S24.py` (D-015), `analizar_orientaciones_S24.py` (D-016) |
+| Observables | `medir_coherencia_frente_estela.py`, `medir_eco_fondo.py`, `medir_frente_onda.py`, `medir_polarizacion_frente.py`, `medir_pulso_contacto.py`, `medir_reflexion_borde.py`, `medir_coherencia_radial.py`, `medir_longitud_correlacion.py`, `hunter_lineal.py` (D-013), `analizar_fuerza_fina.py` (D-014), `tabla_articulo_S24.py` (números del borrador v4), `analizar_sweepN_S24.py` (D-015), `analizar_orientaciones_S24.py` (D-016), `analizar_D017.py` (D-017: cara plana, fuerza fina con orientaciones, N_c^ef(N) con orientaciones) |
 | Ondas de superficie (k–ω) | `analizar_kw_superficie.py` (K1, D-018), `dispersion_red_superficie_001.py` (dinámica de red de la losa (001), c_R de la red), `explorar_cresta_kw_100.py` (exploratorio: cresta lenta en [100]) |
 | Figuras del borrador v4 | `figuras_v4/comun.py` (estilo PRE y lectura), `figuras_v4/fig2_historia.py` … `fig8_estructura.py` → `docs/manuscritos/investigacion/figuras/` |
 | Observables retirados | `medir_anisotropia_eta.py` (η), `medir_chi_coherencia.py` (χ) |

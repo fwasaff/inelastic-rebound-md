@@ -474,7 +474,7 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   N = 79 (contacto D-014, Hunter D-013/14, losas D-012/13, sweep N y estructura D-015) es de la
   orientación canónica, que deposita menos energía en la losa que la típica.
 
-## D-017 — 2026-12-15 — Cara plana, fuerza fina en orientaciones típicas y sweep N con orientaciones (MD nueva, en curso)
+## D-017 — 2026-12-15 — Cara plana, fuerza fina en orientaciones típicas y sweep N con orientaciones (MD nueva, terminada y analizada)
 
 - **Declaración previa:** `docs/protocolo/2026-12-15_D017_declaracion_previa.md` (sha256
   `bb6d3f417ee00c83…`, escrita antes de lanzar). Autorización: Felipe, ~10:00 («Sigamos con las
@@ -484,7 +484,28 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   B = fuerza fina en O11, O20, O09 × 6 alturas (P10 contacto, P11 Hunter);
   C = N ∈ {13, 55, 87} × O01–O10 × 4 alturas (P12 N_c^ef(N)).
   `scripts/run_D017.sh --go --jobs 6` → `data/outputs/activo/D017/`. Fin estimado ~06:30 del 16-12.
-- **Estado:** en curso.
+- **Corridas:** 158/158 terminadas el 2026-12-16 08:37, sin fallos. Hash de la declaración
+  verificado antes de analizar. Análisis: `scripts/analizar_D017.py` →
+  `resultados/superficie/D017.log`. Controles: C8/C9 0 exclusiones (A, C); C5' (|Δα_surf| ≤
+  0.0015), C4, C2', C10 (6/6) pasan en B; n_c recalculado = valores fijados.
+- **P9 (cara plana): CONFIRMADA.** ρ(n_c(1.0σ), α_surf) = +0.834, p < 1e-4 (n = 20, piso de la
+  permutación). Secundarios en el sentido esperado: n_c(0.6σ) +0.80; con α_TB −0.70; con α_CM
+  +0.84; juntando las 20 de D-016 (n = 40) +0.84. La frase de la cara plana pasa de exploratoria
+  a resultado.
+- **P10 (contacto):** O11 s = 1.37 ± 0.09 «HERTZIANO»; O20 1.23 ± 0.01 «HERTZIANO»; O09 1.10 ±
+  0.02 «NO DETERMINADO» (bajo 1.2; la regla no tiene categoría para eso). La canónica (1.59,
+  «NO HERTZIANO») es la atípica: el contacto «no hertziano» de D-014 es de la orientación de
+  referencia.
+- **P11 (Hunter): NO SE REPITE** (0 de 3). En las tres: R_full «déficit que crece con v» (como
+  D-014; en O20 s = −0.06 ± 0.02, casi plano) y R_low «exceso que crece con v» (s = +0.13 a
+  +0.19), no «lineal». Combinado: «depende de la banda» en las tres, como D-014. Rango de R_low:
+  O11 1.19–1.51, O20 1.19–1.42, O09 1.00–1.19 (canónica 1.25–2.0).
+- **P12 (N_c^ef(N), 10 orientaciones × 4 alturas):** N_c^ef = 30 ± 3 (N=13), 85 ± 13 (55),
+  62 ± 18 (79), 32 ± 4 (87): no monótono. β(4 N) = +0.18 ± 0.08 «CRECE» pero χ²/ν = 16.5 (una
+  ley de potencia no describe los datos); β(sin 13) = −2.03 ± 0.41 «DECRECE»; difieren, se
+  informan ambas. El N_c^ef = 443 de N = 13 (D-015) era de la canónica: con orientaciones N = 13
+  da 30. Secundario: meseta de α_TB solo en N = 79 y 87 (como D-015); N = 13 y 55 crecen.
+- **Estado:** terminado. Pendiente: llevar P9–P12 al borrador v4 y a CLAUDE.md.
 
 ## D-018 — 2026-12-15 — Declaración previa K1: dispersión k–ω de la superficie (línea B, post-proceso)
 
@@ -577,4 +598,39 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   - R4: reparto en t_c + 1 τ, descriptivo.
   - Controles: K2a (un modo sintético), K2b (armonicidad en h10, 5 %), K2c (referencia),
     K2d (conservación), más el diagnóstico de bordes.
-- **Estado:** declarada; código sin escribir.
+- **Corrección a la descripción de los datos (al escribir el código, antes de proyectar):** la losa
+  tiene **5 capas fijas**, no 2 (región z ≤ 2 celdas; 64 803 átomos fijos según `lammps.log`). La base
+  tiene 3 × 75 = 225 g.d.l. por k∥, no 234. Las reglas no cambian. (La dinámica de red de K1 usó 2
+  fijas; para las crestas superficiales de K1 no importa.)
+- **K2a y corrección del estimador (antes de proyectar datos):** con E_λ = ½|Q̇|² + ½ω²|Q|², K2a
+  **NO PASA** (fracción en λ₀: 0.77 superficial [100], 0.92 y 0.94 volumen; E/2⟨KE⟩ = 1.26 en el
+  superficial). Causa: la FFT de periodo 162 sobre 161 columnas con bordes libres trata la columna
+  vacía como átomos clavados y la «costura» infla la energía potencial. Se corrige el estimador como
+  prevé la declaración: **K_λ = |Q̇_λ|²** (2 × cinética del modo; su promedio temporal es E_λ en un
+  sistema armónico, Parseval exacto, sin desplazamientos ni referencia). Con él K2a **PASA**: 0.986,
+  0.982, 0.988; Σ K varía ≤ 1.2 % en el periodo (`resultados/superficie/energia_modos_k2a.log`).
+  K2b pasa a ser el virial: ⟨Σ K⟩ en la ventana frente a E_true. K2c queda como diagnóstico.
+- **Referencia de E_true corregida en la puerta K2b (2026-12-16, antes de mirar R1–R4):** con
+  Σ(ke + pe − pe₀) del dump, K2b daba −12.6 % en h10 (NO PASA) y K2d 18 %. Causa: (1) el primer
+  cuadro del dump de h10 ya está en contacto (U_c = 0.37), y la losa ya tenía 0.197 ε (13 % de su
+  energía final); (2) el dump guarda pe con 6 cifras, más grueso que la variación por átomo en
+  h10. La declaración prevé corregir la referencia si K2b no pasa: E_true pasa a ser el balance
+  de thermo (KS + PE_surf de bounce.dat, toda la losa, respecto de t = 0, antes del contacto),
+  interpolado en los cuadros. Con eso, en h10: K2b −0.16 % PASA, K2c 0.0005, K2d < 0.01 %. La
+  suma del dump queda como diagnóstico. Desfase de la referencia en las otras: h17 0.025 ε,
+  h28.15 0.001, el resto 0.
+- **Resultado K2 (2026-12-16, `resultados/superficie/energia_modos.log`, `fig_energia_modos.png`):**
+  controles K2b, K2c y K2d 7/7. **Veredicto global: NO CONCLUYENTE** (R2 «BAJA CON v»; h10 da
+  «HACIA ARRIBA», el suelo lineal; 0/7 «CONSERVADO»). R1: f_hi «HACIA ARRIBA» en las 7, con
+  pendientes casi iguales (8.1e-4 en h10 → 5.7e-4 τ⁻¹ en h140), así que la deriva no distingue la
+  corrida más armónica de las demás. R3: f_S «HACIA ABAJO» en las 7; b > 0 (cae más lento a v
+  alta), al revés de lo que predice Shugaev. R4: f_hi en t_c + 1 τ crece con v (0.0001 → 0.10;
+  equipartición 0.5); f_S 0.54 → 0.25 (Miller–Pursey 0.67).
+  Lectura (no regla): el contenido de alta frecuencia lo fija el contacto y crece con v; en los
+  ~15 τ siguientes no se redistribuye por encima del suelo lineal (T(ω) de h140 en t_c + 1 τ y al
+  final casi iguales). La caída de f_S ocurre a la vez en todas las corridas (~7–9 τ tras t_c),
+  cuando la Rayleigh llega a los bordes libres (la fracción en bordes sube de 0 a ~0.4): es del
+  borde y de la base periódica, no de la física. Aunque toda la deriva de f_hi fuera física,
+  pasar de 0.10 a 0.5 tomaría ≳ 700 τ.
+- **Estado:** K2 terminado (NO CONCLUYENTE según la regla). Pendiente: llevarlo al borrador de
+  superficie (E3–E4) y a la pregunta activa.
