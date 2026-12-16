@@ -36,6 +36,17 @@ CANAL = {
 }
 TINTA, TINTA2 = "#191919", "#666666"
 
+# D-016/D-017: conjunto de orientaciones y las tres orientaciones típicas de la fuerza fina
+ORI = DATA / "orientaciones_S24"
+D17 = DATA / "D017"
+# orientación -> (color, marcador, etiqueta). Paleta validada (dataviz): CVD peor 19.3; el
+# contraste bajo con el fondo se compensa con marcador propio y etiqueta en cada panel.
+ORIENT = {
+    "O11": ("#56B4E9", "^", r"O11 ($\alpha_{\rm surf}$ bajo)"),
+    "O20": ("#E69F00", "D", r"O20 (mediano)"),
+    "O09": ("#CC79A7", "v", r"O09 (alto)"),
+}
+
 
 def rampa(n, lo=0.45, hi=0.95):
     """n tonos de un solo matiz (azules), de claro a oscuro."""
