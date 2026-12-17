@@ -193,8 +193,13 @@ Rayleigh existe y va a la velocidad de la red (la cresta lenta en [100] es dispe
 K2 (D-019, energía por modo): NO CONCLUYENTE por la regla; la alta frecuencia la fija el
 contacto (f_hi 0.0001 → 0.10 con v) y no se redistribuye en ~15 τ (h10 deriva igual: suelo
 lineal). Videos: `docs/reuniones/gonzalo/videos_reunion/03_lineaB_onda_calor_2026-12/`.
-Siguiente: decidir con Gonzalo (qué del contacto fija f_hi; bordes absorbentes o T > 0, que
-serían MD nueva; o cerrar la línea).
+F1 (D-020, MD nueva: modo de Rayleigh plano sin bola en losa periódica 24×24×40, 500 τ):
+con amplitudes de impacto real (ε ≤ 0.027, medidas en los dumps) la onda NO pierde nada a modos
+incoherentes en 500 τ (f_inc = semilla 1e-4); a ε = 0.060 se vuelve inestable (umbral entre 0.027
+y 0.060; f_inc 0.28 en [100], 0.033 en [110]). R3: IRRELEVANTE EN EL REBOTE (τ_imp > 7e3 τ).
+C1 (caja 36) no converge cerca del umbral. Lectura: el calor del sustrato lo deja el contacto; la
+onda no termaliza en la escala del rebote. Plan: `docs/protocolo/2026-12-16_plan_lineaB_MD_nueva.md`.
+Siguiente: decidir con Gonzalo (cerrar la línea o F1b: T > 0 puede bajar el umbral; MD nueva).
 
 ### (Histórico) Extender sweep a N más pequeños — N ∈ {1, 2, 7}, losa 8×8×6
 

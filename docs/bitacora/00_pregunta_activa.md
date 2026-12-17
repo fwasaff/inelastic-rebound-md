@@ -3,7 +3,11 @@
 > Este archivo tiene UNA pregunta. Si hay dos, una de las dos es un desvío.
 > Se actualiza cuando la pregunta se responde o cuando Gonzalo cambia el rumbo.
 
-**Última actualización:** 2026-12-15 (ver «Estado — 2026-12-15»: la línea B vuelve a ser la
+**Última actualización:** 2026-12-17 (ver «Estado — 2026-12-17»: K1 identifica la Rayleigh; K2 y
+F1 dicen que la onda no termaliza en la escala del rebote: hay un umbral de amplitud por encima
+de todo impacto real; el calor del sustrato lo deja el contacto. Propuesta: cerrar la línea o
+correr F1b con T > 0).
+Anterior: 2026-12-15 (ver «Estado — 2026-12-15»: la línea B vuelve a ser la
 prioridad; la pregunta no cambia; la forma operativa pasa a buscarse con técnicas estándar de la
 literatura —dispersión k–ω y densidad espectral de energía— sobre los dumps existentes).
 Anterior: 2026-10-29 (ver «Estado — 2026-10-29»: la lectura de b > 0 como
@@ -61,6 +65,37 @@ Candidato vivo: **C_amp(d) = Σ(v_i·v_j)/Σ(|v_i||v_j|)**, que pesa por amplitu
 sigue acotada en [−1,1] (Cauchy-Schwarz término a término). Es el único
 estimador que ha sobrevivido a su propia objeción. Con él, en esta corrida:
 **ξ = 2.12 σ** (~2 vecinos), C ≈ 0 más allá de 4 σ, y plano en el tiempo.
+
+## Estado — 2026-12-17
+
+**Respuesta provisional a la pregunta: sonido coherente; la frontera con el calor la fija el
+contacto, no la propagación.**
+
+- **K1 (D-018, sin MD nueva):** dispersión k–ω de la capa superior. La onda dominante es Rayleigh
+  (7/7 en [110] a 0.97 c_R; 5/7 en [100], cresta lenta por dispersión de red). Objeción 8 cerrada.
+- **K2 (D-019, sin MD nueva):** energía por modo de la losa entera en el tiempo. NO CONCLUYENTE
+  por la regla; la fracción de alta frecuencia la fija el contacto (f_hi 0.0001 → 0.10 de
+  v = 0.55 a 2.66, equipartición 0.5) y no se mueve en ~15 τ.
+- **F1 (D-020, MD nueva autorizada el 2026-12-16):** un modo de Rayleigh plano sin bola ni bordes
+  (losa periódica 24×24×40), 500 τ, con ε = deformación superficial. Amplitudes de impacto real
+  medidas en los dumps (F0.1): ε = 0.003–0.027. Resultado:
+  - ε ≤ 0.027: f_inc (energía fuera de la familia coherente de k₀) queda en la semilla (1e-4)
+    en 500 τ, en [100] y [110]. Solo hay armónicos coherentes (hasta 9 %).
+  - ε = 0.060: inestabilidad tras ~150–250 τ; f_inc = 0.28 ([100]) y 0.033 ([110]).
+  - R2 «APOYA H1» por la regla, pero es un UMBRAL entre 0.027 y 0.060, no una ley τ ∝ ε^(−p).
+    R3: «IRRELEVANTE EN EL REBOTE» (τ_imp > 1.5e4 τ en [100], > 6.9e3 τ en [110]).
+  - C1 (caja 36×36) no converge cerca del umbral (f(500) ×0.72): el retardo de la inestabilidad
+    depende de la caja; no afecta a ε ≤ 0.027.
+
+**Qué se puede decir a Gonzalo.** La onda existe y es Rayleigh. A T = 0 no se convierte en calor
+mientras se propaga: su amplitud está por debajo del umbral anarmónico en todo impacto real (y
+baja más al abrirse). La parte «térmica» del sustrato es la de alta frecuencia que emite el
+contacto, y crece con v. **No se puede decir:** que la losa a temperatura finita se comporte
+igual (el umbral puede bajar), ni que no haya conversión en una losa sin caja periódica.
+
+**Lo que queda (decisión de Gonzalo):** cerrar la línea con esta respuesta, o F1b (T = 0.05,
+3 réplicas, ~6 h) para ver si la temperatura baja el umbral. F2 (esponja, ~100 τ de ventana) y F3
+(réplicas a T > 0) quedan como opcionales en el plan.
 
 ## Estado — 2026-12-15
 
