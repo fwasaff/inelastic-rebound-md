@@ -653,3 +653,26 @@ Ver la lista en `docs/protocolo/roadmap.md` §6. Se registran aquí cuando se to
   sin mirar nada más que el cierre): f0 = 0.998, E_proj/E_true = 0.996.
 - **Cambio menor antes del hash:** thermo con formato %.15g para resolver E_true con ε = 0.0004.
 - **Corridas:** `scripts/run_paquete_F1.sh todo` → `data/outputs/activo/paquete_F1/`.
+- **V3 PASA** (`resultados/superficie/F1_v3.log`): f0 ≥ 0.998, cierre ≤ 0.5 %. Producción lanzada
+  a las 18:12; 11/11 corridas rc = 0, terminadas a las 23:27.
+- **Resultados** (`resultados/superficie/F1_paquete.log`, `fig_F1_paquete.png`):
+  - **R2: APOYA H1 (por la regla), pero como UMBRAL, no como ley de potencia.** Con ε = 0.004,
+    0.012 y 0.027, f_inc(500 τ) queda en el nivel de la semilla (≈ 1.0e-4, igual al suelo) en
+    las dos direcciones. Con ε = 0.060 sale de golpe: 0.28 en [100] (τ₁₀ = 400 τ) y 0.033 en [110].
+    El crecimiento de 0.004 a 0.027 que hace pasar la regla es del orden de 1e-6 (≈ ruido).
+  - **R3: IRRELEVANTE EN EL REBOTE en las dos direcciones.** τ_imp > 1.5e4 τ en [100] y
+    > 6.9e3 τ en [110] (cotas con p = 2). Medido sin extrapolar: con la amplitud máxima de un
+    impacto real, la onda no pierde nada detectable a calor en 500 τ (33 veces la ventana de K2).
+  - **C1 NO CONVERGE:** f(500) con N = 36 / N = 24 = 0.72 a ε = 0.060. Lectura: la salida es una
+    inestabilidad (crecimiento exponencial tras un retardo) y su retardo depende de la caja. No
+    afecta a ε ≤ 0.027, donde no hay salida en ninguna caja medida.
+  - **C2 PASA** en las 11 corridas (|ΔE/E| ≤ 2.5e-4). C3: E_proj/E_true = 0.997–1.002.
+  - **R4:** a ε = 0.060 la energía va primero a armónicos coherentes (2ω₀ en [100]) y luego a la
+    zona alta del espectro (ω ≈ 11, 18, 25). Con ε ≤ 0.027 hay armónicos coherentes (hasta 9 % en
+    [100] con 0.027), pero ningún calor.
+- **Lectura (no es regla):** a T = 0, la conversión anarmónica de la onda de Rayleigh tiene un
+  umbral de amplitud entre ε = 0.027 y 0.060. Todo impacto real (ε ≤ 0.027, y menor lejos del
+  contacto porque la onda se abre) queda por debajo. La imagen «frente coherente, estela que
+  termaliza» no tiene mecanismo en la escala del rebote: el calor del sustrato es el que deja el
+  contacto (K2). Pendientes: (i) T > 0 (F1b) puede bajar el umbral; (ii) losa sin caja periódica
+  (más canales de decaimiento).

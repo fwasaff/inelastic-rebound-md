@@ -1,0 +1,43 @@
+# ==============================================================================
+# in.paquete_onda -- F1 de la línea B: evolución NVE de un paquete (modo plano)
+# Lee el estado inicial generado por scripts/generar_paquete.py (posiciones y
+# velocidades), corre NVE con las 5 capas del fondo fijas y vuelca x, v cada
+# dump_tau. Sin termostato, sin bola, sin gravedad.
+# Uso: lmp -in in.paquete_onda -var data paquete.data -var t_total 500
+# ==============================================================================
+units           lj
+atom_style      atomic
+boundary        p p f
+variable    data      index paquete.data
+variable    t_total   index 500.0
+variable    dt        index 0.005
+variable    dump_tau  index 2.0
+variable    seed      index 4242
+variable    T_seed    index 1.0e-5
+pair_style      lj/cut 2.5
+read_data       ${data}
+pair_coeff      1 1 1.0 1.0 2.5
+pair_modify     shift yes
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+region          reg_fixed block INF INF INF INF INF $(2.0*1.5496+0.01) units box
+group           fixed_surf region reg_fixed
+group           mobile_surf subtract all fixed_surf
+print "CONTEO: total=$(count(all)) fijos=$(count(fixed_surf)) moviles=$(count(mobile_surf))"
+# Semilla de ruido mínima (rompe la simetría exacta del modo plano; no cambia la
+# energía apreciablemente): se SUMA a las velocidades del paquete.
+if "${T_seed} > 0.0" then &
+    "velocity mobile_surf create ${T_seed} ${seed} sum yes mom yes rot no dist gaussian loop geom"
+velocity        fixed_surf set 0.0 0.0 0.0
+fix             f_fix fixed_surf setforce 0.0 0.0 0.0
+fix             f_nve mobile_surf nve
+timestep        ${dt}
+compute         ke_m mobile_surf ke
+compute         pe_a all pe/atom
+compute         pe_m mobile_surf reduce sum c_pe_a
+thermo_style    custom step time c_ke_m c_pe_m etotal
+thermo_modify   norm no format float %.15g
+thermo          200
+dump            d mobile_surf custom $(round(v_dump_tau/v_dt)) traj.lammpstrj id x y z vx vy vz
+dump_modify     d sort id format line "%d %.9g %.9g %.9g %.9g %.9g %.9g"
+run             $(round(v_t_total/v_dt))

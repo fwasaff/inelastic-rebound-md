@@ -1,0 +1,31 @@
+# ==============================================================================
+# in.paquete_relax -- F1 de la línea B (plan 2026-12-16): losa periódica relajada
+# Misma losa que in.bounce_cluster (FCC a0=1.5496, LJ rc=2.5 con shift, 5 capas
+# fijas z <= 2 celdas, superficie libre (001) arriba) pero periódica en x e y y
+# sin bola. Minimiza y escribe la geometría de referencia para el paquete de onda.
+# Uso: lmp -in in.paquete_relax -var N 24 -var out relax_N24.data
+# ==============================================================================
+units           lj
+atom_style      atomic
+boundary        p p f
+variable    N    index 24
+variable    Nz   index 40
+variable    out  index relax.data
+variable    a0   equal 1.5496
+lattice         fcc $(4.0/(v_a0*v_a0*v_a0))
+region          box_surf block 0 ${N} 0 ${N} 0 ${Nz} units lattice
+create_box      1 box_surf
+create_atoms    1 box
+mass            1 1.0
+change_box      all z final -0.5 $(zhi+10.0) units box
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0 2.5
+pair_modify     shift yes
+region          reg_fixed block INF INF INF INF 0 2.0 units lattice
+group           fixed_surf region reg_fixed
+group           mobile_surf subtract all fixed_surf
+fix             f_fix fixed_surf setforce 0.0 0.0 0.0
+thermo          100
+minimize        1.0e-15 1.0e-8 50000 500000
+print "CONTEO: total=$(count(all)) fijos=$(count(fixed_surf)) moviles=$(count(mobile_surf))"
+write_data      ${out}

@@ -1,0 +1,4 @@
+V3 (puerta de F1): paquete de ε = 0.0004, T_seed = 0, 100 τ
+  V3_100: f0 mín = 0.9981 (≥ 0.98), |E_proj/E_true − 1| máx = 0.0023 (< 0.02), f_inc máx = 6.11e-08 → PASA
+  V3_110: f0 mín = 0.9980 (≥ 0.98), |E_proj/E_true − 1| máx = 0.0048 (< 0.02), f_inc máx = 1.99e-07 → PASA
+V3: PASA
